@@ -31,7 +31,7 @@ export function HeroSection() {
           </Button>
           <Button size="lg" variant="outline" asChild className="rounded-full border-border text-muted-secondary-text hover:bg-accent hover:text-foreground hover:border-border/60">
             <Link href="#architecture">
-              Read Docs
+              Protocol Doc
               <BookOpen className="ml-2 h-5 w-5" />
             </Link>
           </Button>
