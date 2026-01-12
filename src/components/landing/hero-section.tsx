@@ -1,11 +1,11 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight, BookOpen, Map } from "lucide-react";
+import { ArrowRight, BookOpen, Map, Circle } from "lucide-react";
 import Link from 'next/link';
 import { WorldNetworkAnimation } from "./world-network-animation";
 
 export function HeroSection() {
   return (
-    <section id="home" className="relative flex items-center justify-center min-h-[calc(100dvh-5rem)] text-center px-4 overflow-hidden">
+    <section id="home" className="relative flex items-center justify-center min-h-[calc(100dvh-5rem-4rem)] text-center px-4 overflow-hidden">
       <WorldNetworkAnimation />
       <div className="z-10 flex flex-col items-center gap-4">
         <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white font-headline">
@@ -16,7 +16,7 @@ export function HeroSection() {
         <p className="max-w-2xl text-sm md:text-base text-primary-paragraph-text">
           A new paradigm for decentralized collaboration, rewarding contribution and fostering collective intelligence on-chain.
         </p>
-        <div className="flex flex-col sm:flex-row gap-4 mt-2">
+        <div className="flex flex-wrap justify-center gap-4 mt-2">
           <Button size="lg" asChild className="text-white bg-primary hover:bg-primary/90">
             <Link href="#about">
               Explore Protocol
@@ -33,6 +33,12 @@ export function HeroSection() {
             <Link href="/protocol-doc">
               Protocol Doc
               <BookOpen className="ml-2 h-5 w-5" />
+            </Link>
+          </Button>
+           <Button size="lg" variant="outline" asChild className="rounded-full border-border text-muted-secondary-text hover:bg-accent hover:text-foreground hover:border-border/60">
+            <Link href="#token">
+              Tokenomics
+              <Circle className="ml-2 h-5 w-5" />
             </Link>
           </Button>
         </div>
