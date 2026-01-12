@@ -65,7 +65,7 @@ export function WorldNetworkAnimation() {
             50% { stroke-opacity: 0.4; }
           }
         `}</style>
-      <svg viewBox="-300 -300 600 600" width="1200" height="1200" className="opacity-20">
+      <svg viewBox="-300 -300 600 600" width="1200" height="1200" className="opacity-80">
         <defs>
             <radialGradient id="grad-sphere" cx="50%" cy="50%" r="50%" fx="20%" fy="20%">
                 <stop offset="0%" style={{stopColor: 'hsl(var(--primary) / 0.5)', stopOpacity: 1}} />
