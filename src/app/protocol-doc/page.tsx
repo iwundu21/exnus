@@ -159,19 +159,19 @@ export default function ProtocolDocPage() {
                         </div>
                     </div>
                     <div className="absolute inset-0 w-full h-full text-center text-xs">
-                      <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-[calc(100%+1rem)] p-2 w-44 bg-card-background/50 rounded-lg border border-border/50 text-center">
+                      <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-[calc(100%_+_1rem)] p-2 w-44 bg-card-background/50 rounded-lg border border-border/50">
                         <h5 className="font-semibold text-white">Formal Verification</h5>
                         <p className="text-muted-secondary-text">Mathematical proof of contract correctness.</p>
                       </div>
-                       <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-[calc(100%+1rem)] p-2 w-44 bg-card-background/50 rounded-lg border border-border/50 text-center">
+                       <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-[calc(100%_+_1rem)] p-2 w-44 bg-card-background/50 rounded-lg border border-border/50">
                         <h5 className="font-semibold text-white">Sybil Attack Prevention</h5>
                         <p className="text-muted-secondary-text">Mechanisms to prevent fake identity exploits.</p>
                       </div>
-                      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-[calc(100%+1rem)] p-2 w-44 bg-card-background/50 rounded-lg border border-border/50 text-center">
+                      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-[calc(100%_+_1rem)] p-2 w-44 bg-card-background/50 rounded-lg border border-border/50">
                         <h5 className="font-semibold text-white">Third-Party Audits</h5>
                         <p className="text-muted-secondary-text">Identifying vulnerabilities before deployment.</p>
                       </div>
-                      <div className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-[calc(100%+1rem)] p-2 w-44 bg-card-background/50 rounded-lg border border-border/50 text-center">
+                      <div className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-[calc(100%_+_1rem)] p-2 w-44 bg-card-background/50 rounded-lg border border-border/50">
                         <h5 className="font-semibold text-white">Fail-Safe Controls</h5>
                         <p className="text-muted-secondary-text">Emergency pauses to mitigate active threats.</p>
                       </div>
