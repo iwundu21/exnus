@@ -117,7 +117,6 @@ export default function ProtocolDocPage() {
                             <span className="text-white font-medium">Solana Blockchain (L1)</span>
                         </div>
                     </div>
-                    <p className="text-xs text-muted-secondary-text text-center mt-6">Diagram: A sketch of the Exnus technical architecture, showing the flow from user dApps down to the Solana base layer.</p>
                 </div>
 
 
@@ -152,31 +151,32 @@ export default function ProtocolDocPage() {
                 <div className="my-8 p-6 bg-card border border-border rounded-2xl not-prose">
                   <h4 className="font-semibold text-center text-white mb-6">Smart Contract Security Approach</h4>
                    <div className="relative min-h-[320px] flex items-center justify-center">
-                    <div className="absolute w-[320px] h-[320px] text-center text-xs">
-                      <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-full flex flex-col items-center gap-1 p-2 w-36 bg-card-background/50 rounded-lg border border-border/50">
+                    <div className="absolute inset-0 flex items-center justify-center">
+                        <div className="relative z-10 flex flex-col items-center justify-center w-40 h-40 rounded-full bg-card border-2 border-primary shadow-lg shadow-primary/20">
+                            <Shield className="w-8 h-8 text-primary mb-2"/>
+                            <h5 className="font-bold text-white text-center">Secure Core</h5>
+                            <p className="text-xs text-primary-paragraph-text text-center">Exnus Smart Contracts</p>
+                        </div>
+                    </div>
+                    <div className="absolute inset-0 w-full h-full text-center text-xs">
+                      <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-[calc(100%+1rem)] p-2 w-44 bg-card-background/50 rounded-lg border border-border/50 text-center">
                         <h5 className="font-semibold text-white">Formal Verification</h5>
                         <p className="text-muted-secondary-text">Mathematical proof of contract correctness.</p>
                       </div>
-                       <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-full flex flex-col items-center gap-1 p-2 w-36 bg-card-background/50 rounded-lg border border-border/50">
+                       <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-[calc(100%+1rem)] p-2 w-44 bg-card-background/50 rounded-lg border border-border/50 text-center">
                         <h5 className="font-semibold text-white">Sybil Attack Prevention</h5>
                         <p className="text-muted-secondary-text">Mechanisms to prevent fake identity exploits.</p>
                       </div>
-                      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-full flex flex-col items-center gap-1 p-2 w-36 bg-card-background/50 rounded-lg border border-border/50">
+                      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-[calc(100%+1rem)] p-2 w-44 bg-card-background/50 rounded-lg border border-border/50 text-center">
                         <h5 className="font-semibold text-white">Third-Party Audits</h5>
                         <p className="text-muted-secondary-text">Identifying vulnerabilities before deployment.</p>
                       </div>
-                      <div className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-full flex flex-col items-center gap-1 p-2 w-36 bg-card-background/50 rounded-lg border border-border/50">
+                      <div className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-[calc(100%+1rem)] p-2 w-44 bg-card-background/50 rounded-lg border border-border/50 text-center">
                         <h5 className="font-semibold text-white">Fail-Safe Controls</h5>
                         <p className="text-muted-secondary-text">Emergency pauses to mitigate active threats.</p>
                       </div>
                     </div>
-                    <div className="relative z-10 flex flex-col items-center justify-center w-40 h-40 rounded-full bg-card border-2 border-primary shadow-lg shadow-primary/20">
-                      <Shield className="w-8 h-8 text-primary mb-2"/>
-                      <h5 className="font-bold text-white text-center">Secure Core</h5>
-                      <p className="text-xs text-primary-paragraph-text text-center">Exnus Smart Contracts</p>
-                    </div>
                   </div>
-                   <p className="text-xs text-muted-secondary-text text-center mt-6">Diagram: Exnus contracts are protected by a multi-layered security strategy, from formal verification to emergency fail-safes.</p>
                 </div>
 
                 <h3 className="text-xl font-semibold text-white mt-6 mb-3">Smart Contract Design Principles</h3>
@@ -228,7 +228,6 @@ export default function ProtocolDocPage() {
                       <h5 className="font-semibold text-white text-xs">Content</h5>
                     </div>
                   </div>
-                  <p className="text-xs text-muted-secondary-text text-center mt-6">Diagram: Exnus recognizes a wide range of contributions, from code and community support to governance and content creation.</p>
                 </div>
 
 
