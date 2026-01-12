@@ -7,11 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Gem, Menu, X } from 'lucide-react';
 
 const navItems = [
-  { name: 'Protocol', href: '/#about' },
-  { name: 'Contribute', href: '/#contribution' },
-  { name: 'Governance', href: '/#governance' },
-  { name: 'Staking', href: '/#staking' },
-  { name: 'Roadmap', href: '/roadmap' },
+  { name: 'Roadmap', href: '/#roadmap' },
   { name: 'FAQ', href: '/#faq' },
 ];
 
