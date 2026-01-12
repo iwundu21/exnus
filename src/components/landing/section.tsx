@@ -21,7 +21,7 @@ export function Section({
   return (
     <motion.section
       id={id}
-      className={cn("py-20 sm:py-28 relative", className)}
+      className={cn("py-12 sm:py-16 relative", className)}
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.2 }}
