@@ -141,25 +141,22 @@ export default function MarketPage() {
 
 
   useEffect(() => {
-    if (!searchQuery) {
+    if (searchQuery) {
+        // Debounced search
+        const handler = setTimeout(() => {
+            setPage(1); 
+            fetchSearchData(searchQuery);
+        }, 500);
+
+        return () => {
+            clearTimeout(handler);
+        };
+    } else {
+        // Fetch paginated data if not searching
         fetchPaginatedData(page);
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [page, searchQuery]);
-  
-  useEffect(() => {
-    const handler = setTimeout(() => {
-      if (searchQuery) {
-        setPage(1); 
-        fetchSearchData(searchQuery);
-      }
-    }, 500);
-
-    return () => {
-      clearTimeout(handler);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchQuery]);
+  }, [page, searchQuery, fetchPaginatedData, fetchSearchData]);
 
 
   useEffect(() => {
@@ -205,10 +202,6 @@ export default function MarketPage() {
   
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
       setSearchQuery(e.target.value);
-      if (!e.target.value.trim()) {
-        setPage(1);
-        fetchPaginatedData(1);
-      }
   };
 
 
@@ -438,5 +431,3 @@ export default function MarketPage() {
     </div>
   );
 }
-
-    
