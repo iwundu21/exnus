@@ -151,21 +151,21 @@ export default function ProtocolDocPage() {
 
                 <div className="my-8 p-6 bg-card border border-border rounded-2xl not-prose">
                   <h4 className="font-semibold text-center text-white mb-6">Smart Contract Security Approach</h4>
-                   <div className="relative min-h-[280px] flex items-center justify-center">
-                    <div className="absolute grid grid-cols-2 grid-rows-2 gap-x-12 gap-y-8 text-center text-xs w-full max-w-md">
-                      <div className="flex flex-col items-center gap-1 p-2 bg-card-background/50 rounded-lg border border-border/50">
+                   <div className="relative min-h-[320px] flex items-center justify-center">
+                    <div className="absolute w-[320px] h-[320px] text-center text-xs">
+                      <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1 p-2 w-36 bg-card-background/50 rounded-lg border border-border/50">
                         <h5 className="font-semibold text-white">Formal Verification</h5>
                         <p className="text-muted-secondary-text">Mathematical proof of contract correctness.</p>
                       </div>
-                       <div className="flex flex-col items-center gap-1 p-2 bg-card-background/50 rounded-lg border border-border/50">
+                       <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 flex flex-col items-center gap-1 p-2 w-36 bg-card-background/50 rounded-lg border border-border/50">
                         <h5 className="font-semibold text-white">Sybil Attack Prevention</h5>
                         <p className="text-muted-secondary-text">Mechanisms to prevent fake identity exploits.</p>
                       </div>
-                      <div className="flex flex-col items-center gap-1 p-2 bg-card-background/50 rounded-lg border border-border/50">
+                      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 flex flex-col items-center gap-1 p-2 w-36 bg-card-background/50 rounded-lg border border-border/50">
                         <h5 className="font-semibold text-white">Third-Party Audits</h5>
                         <p className="text-muted-secondary-text">Identifying vulnerabilities before deployment.</p>
                       </div>
-                      <div className="flex flex-col items-center gap-1 p-2 bg-card-background/50 rounded-lg border border-border/50">
+                      <div className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 flex flex-col items-center gap-1 p-2 w-36 bg-card-background/50 rounded-lg border border-border/50">
                         <h5 className="font-semibold text-white">Fail-Safe Controls</h5>
                         <p className="text-muted-secondary-text">Emergency pauses to mitigate active threats.</p>
                       </div>
