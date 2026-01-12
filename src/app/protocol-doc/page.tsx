@@ -57,6 +57,29 @@ export default function ProtocolDocPage() {
                 <p className="text-base text-primary-paragraph-text leading-relaxed">
                 As decentralized ecosystems continue to mature, protocols that effectively engage and reward their communities will capture significant market share. Exnus’s innovative approach positions it to become a leading model for sustainable network growth, driving value for presale investors and community members.
                 </p>
+
+                <h2 className="text-2xl font-semibold text-white mt-8 mb-4">Challenges & Solutions</h2>
+                <p className="text-base text-primary-paragraph-text leading-relaxed">The Web3 space, while brimming with potential, faces several inherent challenges that impede the growth and sustainability of decentralized ecosystems. The Exnus protocol is designed specifically to address these obstacles through innovative solutions that foster engagement, security, and scalability.</p>
+
+                <h3 className="text-xl font-semibold text-white mt-6 mb-3">Challenge 1: Low User Engagement</h3>
+                <p className="text-base text-primary-paragraph-text leading-relaxed"><strong>Problem:</strong> Many decentralized platforms experience low active participation, with users often adopting a passive role. This limits the network’s ability to evolve and adapt dynamically.</p>
+                <p className="text-base text-primary-paragraph-text leading-relaxed"><strong>Exnus Solution:</strong> The Exnus protocol introduces a reward system that incentivizes active contributions such as development, governance participation, and community support. By directly linking rewards to user actions, Exnus motivates continuous involvement and fosters a vibrant ecosystem.</p>
+                
+                <h3 className="text-xl font-semibold text-white mt-6 mb-3">Challenge 2: Fragmented Incentive Models</h3>
+                <p className="text-base text-primary-paragraph-text leading-relaxed"><strong>Problem:</strong> Current incentive structures are often siloed, rewarding specific actions without integrating the broader spectrum of contributions, leading to user confusion and reduced motivation.</p>
+                <p className="text-base text-primary-paragraph-text leading-relaxed"><strong>Exnus Solution:</strong> Exnus unifies diverse contribution types under a comprehensive reward framework. Whether through code commits, voting, or community engagement, all meaningful efforts are recognized and rewarded, creating a cohesive incentive environment.</p>
+
+                <h3 className="text-xl font-semibold text-white mt-6 mb-3">Challenge 3: Security Vulnerabilities</h3>
+                <p className="text-base text-primary-paragraph-text leading-relaxed"><strong>Problem:</strong> Reward mechanisms can be exploited through malicious activities such as sybil attacks or smart contract vulnerabilities, undermining trust and network integrity.</p>
+                <p className="text-base text-primary-paragraph-text leading-relaxed"><strong>Exnus Solution:</strong> Exnus employs robust smart contract designs with rigorous security audits and leverages Solana’s secure blockchain infrastructure. Permissioned functions, immutable logic, and fail-safe protocols ensure safe and reliable reward distribution.</p>
+
+                <h3 className="text-xl font-semibold text-white mt-6 mb-3">Challenge 4: Scalability Constraints</h3>
+                <p className="text-base text-primary-paragraph-text leading-relaxed"><strong>Problem:</strong> As user bases grow, many protocols face performance bottlenecks, high transaction costs, and latency issues that degrade user experience.</p>
+                <p className="text-base text-primary-paragraph-text leading-relaxed"><strong>Exnus Solution:</strong> By integrating with Solana, known for its high throughput and low fees, Exnus ensures scalable operations that accommodate increasing network activity without compromising speed or cost-efficiency.</p>
+
+                <h3 className="text-xl font-semibold text-white mt-6 mb-3">Challenge 5: Lack of User Ownership</h3>
+                <p className="text-base text-primary-paragraph-text leading-relaxed"><strong>Problem:</strong> Users often feel disconnected from the platforms they participate in, reducing their incentive to contribute meaningfully.</p>
+                <p className="text-base text-primary-paragraph-text leading-relaxed"><strong>Exnus Solution:</strong> Through token rewards and staking mechanisms, Exnus fosters a sense of ownership and alignment between individual contributions and the network’s success, promoting long-term commitment.</p>
             </div>
           </div>
         </Section>
