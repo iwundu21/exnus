@@ -1,21 +1,25 @@
 import { GitFork, PenSquare, Users } from "lucide-react";
 import { Section } from "./section";
+import Link from "next/link";
 
 const contributions = [
   {
     icon: <GitFork className="w-8 h-8 text-white" />,
     title: "Protocol Design",
     description: "Participate in discussions, propose improvements, and help shape the future of the Exnus architecture.",
+    href: "#governance",
   },
   {
     icon: <Users className="w-8 h-8 text-white" />,
     title: "Community Growth",
     description: "Grow the Exnus ecosystem by onboarding new users, creating content, and fostering a positive community environment.",
+    href: "#join",
   },
   {
     icon: <PenSquare className="w-8 h-8 text-white" />,
     title: "Content & Docs",
     description: "Create high-quality documentation, tutorials, and articles to make the protocol accessible to everyone.",
+    href: "#architecture",
   },
 ];
 
@@ -30,13 +34,15 @@ export function ContributionSection() {
       </div>
       <div className="grid md:grid-cols-3 gap-6">
         {contributions.map((item, index) => (
-          <div key={index} className="bg-card p-6 rounded-2xl border border-border flex flex-col items-start gap-4 transition-all duration-300 hover:-translate-y-2 hover:border-purple-accent/40">
-            <div className="bg-card-background p-3 rounded-full">
-              {item.icon}
+          <Link href={item.href} key={index} className="block">
+            <div className="bg-card p-6 h-full rounded-2xl border border-border flex flex-col items-start gap-4 transition-all duration-300 hover:-translate-y-2 hover:border-purple-accent/40">
+              <div className="bg-card-background p-3 rounded-full">
+                {item.icon}
+              </div>
+              <h3 className="text-xl font-semibold text-white">{item.title}</h3>
+              <p className="text-primary-paragraph-text">{item.description}</p>
             </div>
-            <h3 className="text-xl font-semibold text-white">{item.title}</h3>
-            <p className="text-primary-paragraph-text">{item.description}</p>
-          </div>
+          </Link>
         ))}
       </div>
     </Section>
