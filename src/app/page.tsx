@@ -7,7 +7,6 @@ import { GovernanceSection } from "@/components/landing/governance-section";
 import { Header } from "@/components/landing/header";
 import { HeroSection } from "@/components/landing/hero-section";
 import { RewardsSection } from "@/components/landing/rewards-section";
-import { RoadmapSection } from "@/components/landing/roadmap-section";
 import { StakingSection } from "@/components/landing/staking-section";
 import { TokenModelSection } from "@/components/landing/token-model-section";
 
@@ -24,7 +23,6 @@ export default function Home() {
         <StakingSection />
         <TokenModelSection />
         <ArchitectureSection />
-        <RoadmapSection />
         <FaqSection />
       </main>
       <Footer />

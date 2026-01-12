@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight, BookOpen } from "lucide-react";
+import { ArrowRight, BookOpen, Map } from "lucide-react";
 import Link from 'next/link';
 import { WorldNetworkAnimation } from "./world-network-animation";
 
@@ -21,6 +21,12 @@ export function HeroSection() {
             <Link href="#about">
               Explore the Protocol
               <ArrowRight className="ml-2 h-5 w-5" />
+            </Link>
+          </Button>
+           <Button size="lg" variant="outline" asChild className="rounded-full border-border text-muted-secondary-text hover:bg-accent hover:text-foreground hover:border-border/60">
+            <Link href="/roadmap">
+              View Roadmap
+              <Map className="ml-2 h-5 w-5" />
             </Link>
           </Button>
           <Button size="lg" variant="outline" asChild className="rounded-full border-border text-muted-secondary-text hover:bg-accent hover:text-foreground hover:border-border/60">
