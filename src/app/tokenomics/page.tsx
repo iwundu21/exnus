@@ -1,23 +1,36 @@
 
+'use client'
+
 import { Header } from "@/components/landing/header";
 import { Footer } from "@/components/landing/footer";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { ArrowLeft, Check, Shield, Layers, Database, Network, GitCommit, Users, Vote as VoteIcon, Lock, Award, BookOpen as DocsIcon, BrainCircuit, PieChart, BarChart, Percent, Calendar, Unlock, Users2, Rocket } from "lucide-react";
+import { ArrowLeft, Calendar, BarChart, Users } from "lucide-react";
 import { Section } from "@/components/landing/section";
 import { cn } from "@/lib/utils";
+import { Pie, PieChart, ResponsiveContainer, Cell, Legend } from "recharts";
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+} from "@/components/ui/chart"
 
 const allocations = [
-    { name: 'Staking Rewards', percentage: 68.12, color: 'text-primary' },
-    { name: 'Liquidity Provision', percentage: 10, color: 'text-purple-accent' },
-    { name: 'Community Airdrop', percentage: 4, color: 'text-teal-accent' },
-    { name: 'Team Allocation', percentage: 4, color: 'text-logo-gold' },
-    { name: 'DAO Treasury', percentage: 4, color: 'text-lavender-accent' },
-    { name: 'Launchpad Partnership', percentage: 4, color: 'text-cyan-accent' },
-    { name: 'Broader Ecosystem Grant', percentage: 3.28, color: 'text-muted-foreground' },
-    { name: 'Presale', percentage: 1.8, color: 'text-foreground' },
-    { name: 'Advisors Allocation', percentage: 0.8, color: 'text-primary-paragraph-text' },
+    { name: 'Staking Rewards', percentage: 68.12, color: 'hsl(var(--primary))' },
+    { name: 'Liquidity Provision', percentage: 10, color: 'hsl(var(--purple-accent))' },
+    { name: 'Community Airdrop', percentage: 4, color: 'hsl(var(--teal-accent))' },
+    { name: 'Team Allocation', percentage: 4, color: 'hsl(var(--logo-gold))' },
+    { name: 'DAO Treasury', percentage: 4, color: 'hsl(var(--lavender-accent))' },
+    { name: 'Launchpad Partnership', percentage: 4, color: 'hsl(var(--cyan-accent))' },
+    { name: 'Broader Ecosystem Grant', percentage: 3.28, color: 'hsl(var(--muted-foreground))' },
+    { name: 'Presale', percentage: 1.8, color: 'hsl(var(--foreground))' },
+    { name: 'Advisors Allocation', percentage: 0.8, color: 'hsl(var(--primary-paragraph-text))' },
 ];
+
+const chartConfig = allocations.reduce((acc, item) => {
+    acc[item.name] = { label: item.name, color: item.color };
+    return acc;
+}, {} as any);
 
 export default function TokenomicsPage() {
   return (
@@ -47,16 +60,33 @@ export default function TokenomicsPage() {
 
                 <h2 className="text-2xl font-semibold text-white mt-12 mb-4">Token Allocation Overview</h2>
                 <div className="my-8 p-6 bg-card border border-border rounded-2xl not-prose">
-                    <div className="flex flex-col gap-4">
-                        <div className="w-full bg-card-background rounded-full h-8 flex overflow-hidden">
-                            {allocations.map((item, index) => (
-                                <div key={index} className={cn("h-full", item.color.replace('text-','bg-'))} style={{ width: `${item.percentage}%` }}></div>
-                            ))}
-                        </div>
-                        <div className="grid grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-2 text-xs">
+                    <div className="grid md:grid-cols-2 gap-8 items-center">
+                        <ChartContainer config={chartConfig} className="mx-auto aspect-square h-[250px]">
+                            <ResponsiveContainer>
+                                <PieChart>
+                                <ChartTooltip content={<ChartTooltipContent nameKey="name" />} />
+                                <Pie
+                                    data={allocations}
+                                    dataKey="percentage"
+                                    nameKey="name"
+                                    innerRadius={60}
+                                    strokeWidth={5}
+                                >
+                                    {allocations.map((entry, index) => (
+                                    <Cell
+                                        key={`cell-${index}`}
+                                        fill={entry.color}
+                                        className="focus:outline-none"
+                                    />
+                                    ))}
+                                </Pie>
+                                </PieChart>
+                            </ResponsiveContainer>
+                        </ChartContainer>
+                        <div className="grid grid-cols-1 gap-x-4 gap-y-2 text-xs">
                              {allocations.map((item, index) => (
                                 <div key={index} className="flex items-center gap-2">
-                                    <div className={cn("w-2 h-2 rounded-full", item.color.replace('text-','bg-'))}></div>
+                                    <div className="w-2 h-2 rounded-full" style={{backgroundColor: item.color}}></div>
                                     <span className="text-white">{item.name}</span>
                                     <span className="text-muted-secondary-text">{item.percentage}%</span>
                                 </div>
@@ -149,5 +179,3 @@ export default function TokenomicsPage() {
     </div>
   );
 }
-
-    
