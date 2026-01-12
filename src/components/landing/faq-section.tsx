@@ -13,11 +13,11 @@ const faqs = [
   },
   {
     question: "What kind of contributions are rewarded?",
-    answer: "The protocol is designed to be flexible. Contributions can include code development, documentation, community management, marketing, design, and more. The community can define and weight different contribution types through governance.",
+    answer: "The protocol is designed to be flexible. Contributions can include documentation, community management, marketing, design, and more. The community can define and weight different contribution types through governance.",
   },
   {
     question: "How is my contribution measured?",
-    answer: "Contributions are evaluated through a combination of on-chain activity (e.g., merged pull requests on a linked repository), community validation, and eventually, AI-assisted analysis. The goal is to create a fair and objective measurement of value created.",
+    answer: "Contributions are evaluated through a combination of on-chain activity, community validation, and eventually, AI-assisted analysis. The goal is to create a fair and objective measurement of value created.",
   },
   {
     question: "Why is Exnus built on Solana?",
