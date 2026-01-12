@@ -82,7 +82,7 @@ export default function MarketPage() {
             }
             const data: CryptoData[] = await response.json();
             setCoins(data);
-            if (!selectedCoin) {
+            if (!selectedCoin && data.length > 0) {
                 setSelectedCoin(data[0]);
             }
         } catch (error) {
@@ -96,12 +96,15 @@ export default function MarketPage() {
     if (!searchQuery) {
         fetchMarketData();
     }
-  }, [page, searchQuery, selectedCoin]);
+  }, [page, searchQuery]);
 
   useEffect(() => {
     const handleSearch = async () => {
-        if (!searchQuery) {
+        if (!searchQuery.trim()) {
             setPage(1); // Reset to first page when search is cleared
+             // Trigger refetch of paginated data
+            const event = new Event('searchCleared');
+            window.dispatchEvent(event);
             return;
         }
 
@@ -128,7 +131,9 @@ export default function MarketPage() {
             const marketData: CryptoData[] = await marketResponse.json();
             setCoins(marketData);
             if (marketData.length > 0) {
-              setSelectedCoin(marketData[0]);
+              if(!selectedCoin || !marketData.find(c => c.id === selectedCoin.id)) {
+                setSelectedCoin(marketData[0]);
+              }
             } else {
               setSelectedCoin(null);
             }
@@ -143,10 +148,42 @@ export default function MarketPage() {
     
     const debounce = setTimeout(() => {
         handleSearch();
-    }, 300);
+    }, 500); // Increased debounce time
 
-    return () => clearTimeout(debounce);
-  }, [searchQuery]);
+    const onSearchCleared = () => {
+        if(!searchQuery) {
+            setPage(1);
+             const fetchMarketData = async () => {
+                setLoading(true);
+                try {
+                    const url = `https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&sparkline=false&per_page=${coinsPerPage}&page=1`;
+                    const response = await fetch(url);
+                    if (!response.ok) {
+                        throw new Error('Failed to fetch coin data');
+                    }
+                    const data: CryptoData[] = await response.json();
+                    setCoins(data);
+                    if (data.length > 0) {
+                        setSelectedCoin(data[0]);
+                    }
+                } catch (error) {
+                    console.error(error);
+                    setCoins([]);
+                } finally {
+                    setLoading(false);
+                }
+            };
+            fetchMarketData();
+        }
+    };
+
+    window.addEventListener('searchCleared', onSearchCleared);
+
+    return () => {
+        clearTimeout(debounce);
+        window.removeEventListener('searchCleared', onSearchCleared);
+    };
+  }, [searchQuery, selectedCoin]);
 
 
   useEffect(() => {
@@ -192,9 +229,6 @@ export default function MarketPage() {
   
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
       setSearchQuery(e.target.value);
-      if (e.target.value) {
-          setPage(1); // Reset page to 1 when starting a search
-      }
   };
 
 
