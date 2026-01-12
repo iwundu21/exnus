@@ -17,11 +17,6 @@ const roadmapPhases = [
     title: "Phase 3: Ecosystem Expansion",
     description: "Launch of grant program, integration with partner dApps, and development of advanced governance features.",
   },
-    {
-    status: "upcoming",
-    title: "Phase 4: Decentralized AI",
-    description: "Research and development into integrating AI for contribution analysis and protocol optimization.",
-  },
 ];
 
 export function RoadmapSection() {

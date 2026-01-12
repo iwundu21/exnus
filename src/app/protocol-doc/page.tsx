@@ -153,19 +153,19 @@ export default function ProtocolDocPage() {
                   <h4 className="font-semibold text-center text-white mb-6">Smart Contract Security Approach</h4>
                    <div className="relative min-h-[320px] flex items-center justify-center">
                     <div className="absolute w-[320px] h-[320px] text-center text-xs">
-                      <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1 p-2 w-36 bg-card-background/50 rounded-lg border border-border/50">
+                      <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-full flex flex-col items-center gap-1 p-2 w-36 bg-card-background/50 rounded-lg border border-border/50">
                         <h5 className="font-semibold text-white">Formal Verification</h5>
                         <p className="text-muted-secondary-text">Mathematical proof of contract correctness.</p>
                       </div>
-                       <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 flex flex-col items-center gap-1 p-2 w-36 bg-card-background/50 rounded-lg border border-border/50">
+                       <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-full flex flex-col items-center gap-1 p-2 w-36 bg-card-background/50 rounded-lg border border-border/50">
                         <h5 className="font-semibold text-white">Sybil Attack Prevention</h5>
                         <p className="text-muted-secondary-text">Mechanisms to prevent fake identity exploits.</p>
                       </div>
-                      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 flex flex-col items-center gap-1 p-2 w-36 bg-card-background/50 rounded-lg border border-border/50">
+                      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-full flex flex-col items-center gap-1 p-2 w-36 bg-card-background/50 rounded-lg border border-border/50">
                         <h5 className="font-semibold text-white">Third-Party Audits</h5>
                         <p className="text-muted-secondary-text">Identifying vulnerabilities before deployment.</p>
                       </div>
-                      <div className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 flex flex-col items-center gap-1 p-2 w-36 bg-card-background/50 rounded-lg border border-border/50">
+                      <div className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-full flex flex-col items-center gap-1 p-2 w-36 bg-card-background/50 rounded-lg border border-border/50">
                         <h5 className="font-semibold text-white">Fail-Safe Controls</h5>
                         <p className="text-muted-secondary-text">Emergency pauses to mitigate active threats.</p>
                       </div>
@@ -260,7 +260,7 @@ export default function ProtocolDocPage() {
                     <div className="mt-4 pl-4 border-l-2 border-border space-y-2 text-xs text-muted-secondary-text">
                         <p><strong className="text-white">Contribution_i:</strong> A quantifiable measure of a single contribution (e.g., lines of code, number of posts).</p>
                         <p><strong className="text-white">Weight_i:</strong> A governance-defined weight for each contribution type (e.g., Development=1.5, Community=1.0).</p>
-                        <p><strong className="text-white">ImpactFactor_i:</strong> A metric assessing the quality and impact, potentially derived from community reputation or AI analysis.</p>
+                        <p><strong className="text-white">ImpactFactor_i:</strong> A metric assessing the quality and impact, potentially derived from community reputation.</p>
                         <p><strong className="text-white">StakingMultiplier:</strong> A bonus multiplier based on the amount and duration of a user's staked tokens.</p>
                     </div>
                 </div>
