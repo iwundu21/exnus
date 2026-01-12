@@ -1,5 +1,8 @@
+'use client';
+
 import { Section } from "./section";
 import { CheckCircle2, Circle, Rocket } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 const roadmapPhases = [
   {
@@ -44,44 +47,64 @@ const roadmapPhases = [
   },
 ];
 
+// Helper function to get the end date of a quarter
+const getQuarterEndDate = (quarter: string): Date => {
+    const [q, year] = quarter.split(' ');
+    const quarterEndMonth = parseInt(q.substring(1)) * 3;
+    const date = new Date(parseInt(year), quarterEndMonth, 0); // Day 0 gives the last day of the previous month
+    return date;
+}
+
 export function RoadmapSection() {
-  return (
-    <>
-      <div className="text-center mb-12">
-        <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 font-headline">Our Roadmap</h2>
-        <p className="max-w-3xl mx-auto text-base text-primary-paragraph-text">
-          Follow our journey as we build the future of decentralized technology, one milestone at a time.
-        </p>
-      </div>
-      <div className="relative max-w-3xl mx-auto">
-        <div className="absolute left-4 top-0 h-full w-0.5 bg-border -z-10" />
-        <div className="flex flex-col gap-12">
-          {roadmapPhases.map((phase, index) => (
-            <div key={index} className="relative pl-16">
-              <div className="absolute top-0 left-0 flex items-center justify-center h-full">
-                <div className="h-8 w-8 rounded-full bg-card border-2 border-primary flex items-center justify-center">
-                    <Rocket className="w-4 h-4 text-primary" />
-                </div>
-              </div>
-              <p className="text-sm font-semibold text-primary mb-1">{phase.quarter}</p>
-              <h3 className="text-xl font-semibold text-white mb-2">{phase.title}</h3>
-              <p className="text-muted-secondary-text">{phase.description}</p>
+    const currentDate = new Date();
+
+    return (
+        <>
+            <div className="text-center mb-12">
+                <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 font-headline">Our Roadmap</h2>
+                <p className="max-w-3xl mx-auto text-base text-primary-paragraph-text">
+                    Follow our journey as we build the future of decentralized technology, one milestone at a time.
+                </p>
             </div>
-          ))}
-        </div>
-      </div>
-       <div className="max-w-3xl mx-auto mt-16 text-left p-8 bg-card border border-border rounded-2xl">
-          <h3 className="text-2xl font-bold text-white mb-4 font-headline">Beyond the Roadmap: Our Vision for the Future</h3>
-          <p className="text-primary-paragraph-text mb-6">The milestones outlined above represent the foundational steps in our journey to build a more equitable and decentralized digital future. However, our vision extends far beyond these initial phases. We are committed to continuous innovation, ecosystem growth, and empowering our community to shape the future of Web3.</p>
+            <div className="relative max-w-3xl mx-auto">
+                <div className="absolute left-4 top-0 h-full w-0.5 bg-border -z-10" />
+                <div className="flex flex-col gap-12">
+                    {roadmapPhases.map((phase, index) => {
+                        const isCompleted = getQuarterEndDate(phase.quarter) < currentDate;
+                        return (
+                            <div key={index} className={cn("relative pl-16", isCompleted && "opacity-60")}>
+                                <div className="absolute top-0 left-0 flex items-center justify-center h-full">
+                                    <div className={cn(
+                                        "h-8 w-8 rounded-full bg-card border-2 flex items-center justify-center",
+                                        isCompleted ? "border-teal-accent" : "border-primary"
+                                    )}>
+                                        {isCompleted ? (
+                                            <CheckCircle2 className="w-4 h-4 text-teal-accent" />
+                                        ) : (
+                                            <Rocket className="w-4 h-4 text-primary" />
+                                        )}
+                                    </div>
+                                </div>
+                                <p className={cn("text-sm font-semibold mb-1", isCompleted ? "text-teal-accent" : "text-primary")}>{phase.quarter}</p>
+                                <h3 className="text-xl font-semibold text-white mb-2">{phase.title}</h3>
+                                <p className="text-muted-secondary-text">{phase.description}</p>
+                            </div>
+                        )
+                    })}
+                </div>
+            </div>
+            <div className="max-w-3xl mx-auto mt-16 text-left p-8 bg-card border border-border rounded-2xl">
+                <h3 className="text-2xl font-bold text-white mb-4 font-headline">Beyond the Roadmap: Our Vision for the Future</h3>
+                <p className="text-primary-paragraph-text mb-6">The milestones outlined above represent the foundational steps in our journey to build a more equitable and decentralized digital future. However, our vision extends far beyond these initial phases. We are committed to continuous innovation, ecosystem growth, and empowering our community to shape the future of Web3.</p>
 
-          <h4 className="text-xl font-semibold text-white mt-6 mb-2">Ecosystem Expansion</h4>
-          <p className="text-primary-paragraph-text mb-6">We plan to forge strategic partnerships with other innovative projects and platforms to broaden the utility of the Exnus protocol. Our goal is to create a seamless, interconnected network of dApps that leverage our unique incentive models to foster vibrant and engaged communities across the Web3 space.</p>
+                <h4 className="text-xl font-semibold text-white mt-6 mb-2">Ecosystem Expansion</h4>
+                <p className="text-primary-paragraph-text mb-6">We plan to forge strategic partnerships with other innovative projects and platforms to broaden the utility of the Exnus protocol. Our goal is to create a seamless, interconnected network of dApps that leverage our unique incentive models to foster vibrant and engaged communities across the Web3 space.</p>
 
-          <h4 className="text-xl font-semibold text-white mt-6 mb-2">Decentralization & Autonomy</h4>
-          <p className="text-primary-paragraph-text mb-6">True decentralization is our ultimate objective. As the protocol matures, we will progressively hand over more control to the Exnus DAO. We envision a future where all protocol upgrades, treasury management, and strategic decisions are governed entirely by our community of token holders, creating a self-sustaining and autonomous organization.</p>
+                <h4 className="text-xl font-semibold text-white mt-6 mb-2">Decentralization & Autonomy</h4>
+                <p className="text-primary-paragraph-text mb-6">True decentralization is our ultimate objective. As the protocol matures, we will progressively hand over more control to the Exnus DAO. We envision a future where all protocol upgrades, treasury management, and strategic decisions are governed entirely by our community of token holders, creating a self-sustaining and autonomous organization.</p>
 
-           <p className="text-white font-semibold mt-8">Join us as we build the next generation of decentralized infrastructure. The future is collaborative, transparent, and community-owned.</p>
-       </div>
-    </>
-  );
+                <p className="text-white font-semibold mt-8">Join us as we build the next generation of decentralized infrastructure. The future is collaborative, transparent, and community-owned.</p>
+            </div>
+        </>
+    );
 }
