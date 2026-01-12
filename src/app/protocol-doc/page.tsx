@@ -9,7 +9,7 @@ export default function ProtocolDocPage() {
   return (
     <div className="flex flex-col min-h-dvh">
       <Header />
-      <main className="flex-1 pt-20">
+      <main className="flex-1">
         <Section id="protocol-doc-page">
           <div className="container mx-auto px-4 max-w-4xl">
             <Button

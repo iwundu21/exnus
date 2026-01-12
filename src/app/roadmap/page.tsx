@@ -10,7 +10,7 @@ export default function RoadmapPage() {
   return (
     <div className="flex flex-col min-h-dvh">
       <Header />
-      <main className="flex-1 pt-20">
+      <main className="flex-1">
           <Section id="roadmap-page">
              <div className="container mx-auto px-4 max-w-7xl">
                 <Button asChild variant="outline" className="mb-8 rounded-full border-border text-muted-secondary-text hover:bg-accent hover:text-foreground hover:border-border/60">
