@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { Section } from "@/components/landing/section";
+import { Check, Shield } from "lucide-react";
 
 export default function ProtocolDocPage() {
   return (
@@ -133,6 +134,65 @@ export default function ProtocolDocPage() {
                     <li><strong>Permissioned Access Controls:</strong> Restricts critical functions to authorized entities to prevent unauthorized manipulation.</li>
                     <li><strong>Automated Auditing Tools:</strong> Continuously monitor transactions and contract interactions to detect anomalies and potential exploits.</li>
                 </ul>
+
+                <h2 className="text-2xl font-semibold text-white mt-8 mb-4">Smart Contracts & Security</h2>
+                <p className="text-base text-primary-paragraph-text leading-relaxed">
+                The Exnus protocol’s smart contract framework is central to its ability to securely and transparently manage user rewards, staking, and governance. Designed with a multi-layered security approach, the contracts ensure trustless interactions and immutable enforcement of protocol rules.
+                </p>
+
+                <div className="my-8 p-6 bg-card border border-border rounded-lg">
+                  <h4 className="font-semibold text-center text-white mb-6">Smart Contract Security Layers</h4>
+                  <div className="relative flex items-center justify-center">
+                    <div className="absolute grid grid-cols-2 grid-rows-2 gap-x-8 gap-y-4 text-center text-sm w-full max-w-sm">
+                      <div className="p-3 bg-card-background/50 rounded-lg border border-border">
+                        <h5 className="font-semibold text-white">Formal Verification</h5>
+                        <p className="text-xs text-muted-secondary-text mt-1">Mathematical proof of contract correctness to prevent logical flaws.</p>
+                      </div>
+                      <div className="p-3 bg-card-background/50 rounded-lg border border-border">
+                        <h5 className="font-semibold text-white">Sybil Attack Prevention</h5>
+                        <p className="text-xs text-muted-secondary-text mt-1">Mechanisms to prevent manipulation via fake identities.</p>
+                      </div>
+                      <div className="p-3 bg-card-background/50 rounded-lg border border-border">
+                        <h5 className="font-semibold text-white">Comprehensive Audits</h5>
+                        <p className="text-xs text-muted-secondary-text mt-1">Third-party audits to identify and fix vulnerabilities before deployment.</p>
+                      </div>
+                      <div className="p-3 bg-card-background/50 rounded-lg border border-border">
+                        <h5 className="font-semibold text-white">Fail-Safe Mechanisms</h5>
+                        <p className="text-xs text-muted-secondary-text mt-1">Emergency controls like contract pauses to mitigate potential threats.</p>
+                      </div>
+                    </div>
+                    <div className="relative z-10 flex flex-col items-center justify-center w-40 h-40 rounded-full bg-card border-2 border-primary shadow-lg shadow-primary/20">
+                      <Shield className="w-8 h-8 text-primary mb-2"/>
+                      <h5 className="font-bold text-white text-center">Secure Core</h5>
+                      <p className="text-xs text-primary-paragraph-text text-center">Exnus Protocol Smart Contracts</p>
+                    </div>
+                  </div>
+                   <p className="text-xs text-muted-secondary-text text-center mt-6">Diagram: An overview of the multi-layered security approach for Exnus smart contracts.</p>
+                </div>
+
+                <h3 className="text-xl font-semibold text-white mt-6 mb-3">Smart Contract Design Principles</h3>
+                <ul className="list-disc pl-5 space-y-2 text-primary-paragraph-text">
+                    <li><strong>Modularity:</strong> The protocol is structured into discrete contract modules, each responsible for specific functions such as reward calculation, token distribution, staking management, and governance. This modularity facilitates easier upgrades, maintenance, and auditing.</li>
+                    <li><strong>Transparency:</strong> All contract logic and transactions are publicly verifiable on the Solana blockchain, promoting trust and accountability among users and stakeholders.</li>
+                    <li><strong>Efficiency:</strong> Contracts are optimized for Solana’s architecture, leveraging parallel processing and Proof of History (PoH) to minimize gas costs and latency.</li>
+                </ul>
+
+                <h3 className="text-xl font-semibold text-white mt-6 mb-3">Key Contract Modules</h3>
+                <ul className="list-disc pl-5 space-y-2 text-primary-paragraph-text">
+                    <li><strong>Reward Distribution Contract:</strong> Automates the calculation and transfer of native tokens to users based on validated contributions. It incorporates dynamic reward algorithms to fairly allocate tokens according to contribution type and impact.</li>
+                    <li><strong>Staking Contract:</strong> Enables users to lock their tokens to earn additional rewards and governance rights. It manages staking periods, reward accrual, and withdrawal mechanisms with built-in safeguards against premature unlocking.</li>
+                    <li><strong>Governance Contract:</strong> Facilitates decentralized decision-making by allowing token holders to submit proposals, vote, and implement changes to protocol parameters or upgrades. Our governance module is built upon the trusted and battle-tested Realms framework, ensuring a secure and feature-rich DAO experience.</li>
+                    <li><strong>Access Control Contract:</strong> Implements role-based permissions to restrict administrative functions and protect against unauthorized contract interactions.</li>
+                </ul>
+
+                <h3 className="text-xl font-semibold text-white mt-6 mb-3">Security Measures</h3>
+                <ul className="list-disc pl-5 space-y-2 text-primary-paragraph-text">
+                    <li><strong>Comprehensive Audits:</strong> All smart contracts undergo multiple rounds of security audits by reputable third-party firms specializing in blockchain vulnerabilities.</li>
+                    <li><strong>Formal Verification:</strong> Critical contract logic is subjected to formal verification processes to mathematically prove correctness and absence of common vulnerabilities.</li>
+                    <li><strong>Fail-safe Mechanisms:</strong> Contracts include emergency pause functions and rollback capabilities to mitigate the impact of detected anomalies or attacks.</li>
+                    <li><strong>Sybil Attack Prevention:</strong> The protocol incorporates identity verification and contribution validation techniques to prevent manipulation through fake accounts.</li>
+                    <li><strong>Immutable Logic:</strong> Once deployed, core contract logic is immutable, ensuring consistent and tamper-proof enforcement of reward and governance rules.</li>
+                </ul>
             </div>
           </div>
         </Section>
@@ -141,3 +201,5 @@ export default function ProtocolDocPage() {
     </div>
   );
 }
+
+    
