@@ -1,7 +1,22 @@
-import { CandlestickChart, Gem, Github, Send, Twitter } from "lucide-react";
+'use client';
+
+import { CandlestickChart, Gem, Github, Send, BookOpen, Map, Circle } from "lucide-react";
 import Link from "next/link";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
+
+// X logo SVG component
+const XLogo = () => (
+  <svg
+    className="h-5 w-5"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231L18.244 2.25zM16.91 19.63h1.96L7.034 4.28H4.92l11.99 15.35z" />
+  </svg>
+);
+
 
 export function Footer() {
   return (
@@ -9,7 +24,7 @@ export function Footer() {
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-12 mb-12">
             <div>
-                 <Link href="#home" className="flex items-center gap-2 text-xl font-bold mb-4">
+                 <Link href="/#home" className="flex items-center gap-2 text-xl font-bold mb-4">
                     <Gem className="h-6 w-6 text-logo-gold" />
                     <span className="text-foreground">Exnus</span>
                 </Link>
@@ -56,7 +71,7 @@ export function Footer() {
           </p>
           <div className="flex items-center gap-4">
             <a href="#" className="text-muted-secondary-text hover:text-white transition-colors">
-              <Twitter className="h-5 w-5" />
+              <XLogo />
             </a>
             <a href="#" className="text-muted-secondary-text hover:text-white transition-colors">
               <Github className="h-5 w-5" />
