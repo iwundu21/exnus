@@ -4,17 +4,17 @@
 
 @layer base {
   :root {
-    --background: 225 33% 8%; /* #0B0F1A */
+    --background: 222 37% 18%; /* #1d233a */
     --foreground: 215 14% 91%; /* #E5E7EB */
     
-    --card: 222 47% 11%; /* #111827 */
+    --card: 222 37% 24%; /* #283049 */
     --card-foreground: 215 14% 91%;
     
-    --popover: 225 33% 8%;
+    --popover: 222 37% 18%;
     --popover-foreground: 215 14% 91%;
     
     --primary: 262 90% 72%; /* #A78BFA - Lavender */
-    --primary-foreground: 225 33% 8%;
+    --primary-foreground: 222 37% 18%;
     
     --secondary: 174 58% 56%; /* #4FD1C5 - Teal */
     --secondary-foreground: 215 14% 91%;
@@ -22,28 +22,28 @@
     --muted: 220 13% 46%; /* #6B7280 */
     --muted-foreground: 217 19% 64%; /* #9CA3AF */
     
-    --accent: 222 47% 11%; /* #111827 */
+    --accent: 222 37% 24%;
     --accent-foreground: 215 14% 91%;
     
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
     
-    --border: 222 47% 15%; /* A bit lighter than card for subtle borders */
-    --input: 222 47% 15%;
+    --border: 222 37% 28%; /* A bit lighter than card for subtle borders */
+    --input: 222 37% 28%;
     --ring: 262 90% 72%;
 
     /* Custom colors */
-    --page-background: 225 33% 8%; /* #0B0F1A */
-    --card-background: 222 47% 11%; /* #111827 */
+    --page-background: 222 37% 18%; /* #1d233a */
+    --card-background: 222 37% 24%; /* #283049 */
     --white-text: 0 0% 100%;
-    --primary-paragraph-text: 217 19% 64%; /* #9CA3AF */
-    --muted-secondary-text: 220 13% 46%; /* #6B7280 */
+    --primary-paragraph-text: 217 19% 75%; /* Lighter for readability #B0B6BF */
+    --muted-secondary-text: 220 13% 56%; /* Lighter for readability #828893 */
     --teal-accent: 174 58% 56%; /* #4FD1C5 */
     --cyan-accent: 199 94% 60%; /* #38BDF8 */
     --purple-accent: 254 91% 68%; /* #8B5CF6 */
     --lavender-accent: 262 90% 72%; /* #A78BFA */
     --logo-gold: 44 75% 57%; /* #E3B341 */
-    --button-background: 222 44% 11%; /* #0F172A */
+    --button-background: 222 37% 21%; /* Lighter button #222941 */
   }
 }
 
