@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import { Header } from "@/components/landing/header";
 import { Footer } from "@/components/landing/footer";
 import { Button } from "@/components/ui/button";
@@ -16,7 +16,6 @@ import { Area, AreaChart, CartesianGrid, XAxis, YAxis, ResponsiveContainer, Tool
 import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
 import Image from 'next/image';
-
 
 type CryptoData = {
   id: string;
@@ -61,139 +60,124 @@ const formatLargeNumber = (value: number) => {
     }).format(value);
 }
 
+const COINS_PER_PAGE = 20;
+
 export default function MarketPage() {
   const [searchQuery, setSearchQuery] = useState('');
+  const [debouncedSearchQuery, setDebouncedSearchQuery] = useState('');
   const [coins, setCoins] = useState<CryptoData[]>([]);
   const [selectedCoin, setSelectedCoin] = useState<CryptoData | null>(null);
   const [chartData, setChartData] = useState<{time: string, value: number}[]>([]);
   const [loading, setLoading] = useState(true);
   const [chartLoading, setChartLoading] = useState(false);
   const [page, setPage] = useState(1);
-  const coinsPerPage = 20;
+  const [error, setError] = useState<string | null>(null);
 
-  const fetchPaginatedData = useCallback(async (pageToFetch: number) => {
-    setLoading(true);
-    try {
-        const url = `https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&sparkline=false&per_page=${coinsPerPage}&page=${pageToFetch}`;
-        const response = await fetch(url);
-        if (!response.ok) {
-            throw new Error('Failed to fetch coin data');
-        }
-        const data: CryptoData[] = await response.json();
-        setCoins(data);
-        if (data.length > 0) {
-            if (!selectedCoin || page !== pageToFetch) {
-                setSelectedCoin(data[0]);
-            }
-        }
-    } catch (error) {
-        console.error(error);
-        setCoins([]);
-    } finally {
-        setLoading(false);
-    }
-  }, [selectedCoin, page]);
+  // Debounce search query
+  useEffect(() => {
+    const handler = setTimeout(() => {
+        setDebouncedSearchQuery(searchQuery);
+        setPage(1); // Reset page to 1 when search query changes
+    }, 500);
 
+    return () => {
+      clearTimeout(handler);
+    };
+  }, [searchQuery]);
+  
+  // Data fetching effect
+  useEffect(() => {
+    const fetchData = async () => {
+      setLoading(true);
+      setError(null);
+      
+      try {
+        let fetchedCoins: CryptoData[] = [];
+        if (debouncedSearchQuery) {
+          // --- Search Logic ---
+          const searchResponse = await fetch(`https://api.coingecko.com/api/v3/search?query=${debouncedSearchQuery}`);
+          if (!searchResponse.ok) throw new Error('Failed to search coins.');
+          const searchData: { coins: SearchResult[] } = await searchResponse.json();
+          const coinIds = searchData.coins.slice(0, 50).map(c => c.id);
 
-  const fetchSearchData = useCallback(async (query: string) => {
-    if (!query.trim()) {
-        fetchPaginatedData(1);
-        return;
-    }
-    setLoading(true);
-    setCoins([]);
-    try {
-        const response = await fetch(`https://api.coingecko.com/api/v3/search?query=${query}`);
-        if (!response.ok) {
-            throw new Error('Failed to search coins');
-        }
-        const data: { coins: SearchResult[] } = await response.json();
-        const coinIds = data.coins.slice(0, 50).map(c => c.id);
+          if (coinIds.length > 0) {
+            const marketUrl = `https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&sparkline=false&ids=${coinIds.join(',')}`;
+            const marketResponse = await fetch(marketUrl);
+            if (!marketResponse.ok) throw new Error('Failed to fetch market data for search results.');
+            fetchedCoins = await marketResponse.json();
+          }
 
-        if (coinIds.length === 0) {
-          setCoins([]);
-          setSelectedCoin(null);
-          setLoading(false);
-          return;
+        } else {
+          // --- Pagination Logic ---
+          const url = `https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&sparkline=false&per_page=${COINS_PER_PAGE}&page=${page}`;
+          const response = await fetch(url);
+          if (!response.ok) throw new Error('Failed to fetch coin data.');
+          fetchedCoins = await response.json();
         }
         
-        const marketUrl = `https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&sparkline=false&ids=${coinIds.join(',')}`;
-        const marketResponse = await fetch(marketUrl);
-          if (!marketResponse.ok) {
-            throw new Error('Failed to fetch market data for search results');
-        }
-        const marketData: CryptoData[] = await marketResponse.json();
-        setCoins(marketData);
-
-        if (marketData.length > 0) {
-          setSelectedCoin(marketData[0]);
+        setCoins(fetchedCoins);
+        if (fetchedCoins.length > 0) {
+            // Automatically select the first coin if there's no selection or if it's a new search/page
+            if (!selectedCoin || (selectedCoin && !fetchedCoins.find(c => c.id === selectedCoin.id))) {
+                 setSelectedCoin(fetchedCoins[0]);
+            }
         } else {
-          setSelectedCoin(null);
+            setSelectedCoin(null);
         }
 
-    } catch (error) {
-        console.error(error);
+      } catch (e: any) {
+        console.error(e);
+        setError(e.message || 'An error occurred while fetching data.');
         setCoins([]);
-    } finally {
+        setSelectedCoin(null);
+      } finally {
         setLoading(false);
-    }
-  }, [fetchPaginatedData]);
-
-
-  useEffect(() => {
-    if (searchQuery) {
-        // Debounced search
-        const handler = setTimeout(() => {
-            setPage(1); 
-            fetchSearchData(searchQuery);
-        }, 500);
-
-        return () => {
-            clearTimeout(handler);
-        };
-    } else {
-        // Fetch paginated data if not searching
-        fetchPaginatedData(page);
-    }
+      }
+    };
+    
+    fetchData();
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [page, searchQuery, fetchPaginatedData, fetchSearchData]);
+  }, [debouncedSearchQuery, page]);
 
 
+  // Chart data fetching effect
   useEffect(() => {
-    if (selectedCoin?.id) {
-      const fetchChartData = async () => {
-        setChartLoading(true);
-        try {
-          const response = await fetch(`https://api.coingecko.com/api/v3/coins/${selectedCoin.id}/market_chart?vs_currency=usd&days=30&interval=daily`);
-           if (!response.ok) {
-            throw new Error('Failed to fetch chart data');
-          }
-          const data: ChartData = await response.json();
-          const formattedChartData = data.prices.map(price => ({
-            time: new Date(price[0]).toLocaleDateString(),
-            value: price[1]
-          }));
-          setChartData(formattedChartData);
-        } catch (error) {
-          console.error(error);
-          setChartData([]);
-        } finally {
-          setChartLoading(false);
-        }
-      };
-      fetchChartData();
-    } else {
+    if (!selectedCoin?.id) {
       setChartData([]);
+      return;
     }
+
+    const fetchChartData = async (coinId: string) => {
+      setChartLoading(true);
+      try {
+        const response = await fetch(`https://api.coingecko.com/api/v3/coins/${coinId}/market_chart?vs_currency=usd&days=30&interval=daily`);
+         if (!response.ok) {
+          throw new Error('Failed to fetch chart data');
+        }
+        const data: ChartData = await response.json();
+        const formattedChartData = data.prices.map(price => ({
+          time: new Date(price[0]).toLocaleDateString(),
+          value: price[1]
+        }));
+        setChartData(formattedChartData);
+      } catch (error) {
+        console.error(error);
+        setChartData([]);
+      } finally {
+        setChartLoading(false);
+      }
+    };
+    
+    fetchChartData(selectedCoin.id);
   }, [selectedCoin]);
 
 
-  const chartConfig = selectedCoin ? {
+  const chartConfig = useMemo(() => selectedCoin ? {
     price: {
       label: selectedCoin.symbol.toUpperCase(),
       color: "hsl(var(--primary))",
     },
-  } : {};
+  } : {}, [selectedCoin]);
   
   const handleCoinSelect = (coin: CryptoData) => {
     setSelectedCoin(coin);
@@ -227,9 +211,9 @@ export default function MarketPage() {
 
             <div className="grid md:grid-cols-3 gap-8 mb-8">
                 <div className="md:col-span-2 bg-card p-6 rounded-2xl border border-border min-h-[400px]">
-                  {loading && !selectedCoin ? (
+                  {!loading && !selectedCoin && !error ? (
                     <div className="w-full h-full flex items-center justify-center">
-                      <Loader2 className="h-8 w-8 animate-spin text-primary" />
+                       <p>No coin data available.</p>
                     </div>
                   ) : selectedCoin ? (
                     <>
@@ -284,14 +268,14 @@ export default function MarketPage() {
                     </>
                   ) : (
                     <div className="w-full h-full flex items-center justify-center">
-                       <p>No coin data available.</p>
+                      <Loader2 className="h-8 w-8 animate-spin text-primary" />
                     </div>
                   )}
                 </div>
                 <div className="bg-card p-6 rounded-2xl border border-border flex flex-col justify-between min-h-[400px]">
-                  {loading && !selectedCoin ? (
+                  {!loading && !selectedCoin ? (
                      <div className="w-full h-full flex items-center justify-center">
-                       <Loader2 className="h-8 w-8 animate-spin text-primary" />
+                       <p>No stats available.</p>
                     </div>
                   ) : selectedCoin ? (
                     <>
@@ -324,7 +308,7 @@ export default function MarketPage() {
                     </>
                   ) : (
                     <div className="w-full h-full flex items-center justify-center">
-                       <p>No stats available.</p>
+                       <Loader2 className="h-8 w-8 animate-spin text-primary" />
                     </div>
                   )}
                 </div>
@@ -365,8 +349,13 @@ export default function MarketPage() {
                                 </TableCell>
                             </TableRow>
                         ))
-                    ) : (
-                    coins.length > 0 ? coins.map((coin) => (
+                    ) : error ? (
+                         <TableRow>
+                            <TableCell colSpan={8} className="text-center h-24 text-destructive">
+                                {error}
+                            </TableCell>
+                        </TableRow>
+                    ) : coins.length > 0 ? coins.map((coin) => (
                     <TableRow 
                         key={coin.id} 
                         className={cn(
@@ -409,17 +398,17 @@ export default function MarketPage() {
                                 No coins found for your search.
                             </TableCell>
                         </TableRow>
-                    ))}
+                    )}
                 </TableBody>
                 </Table>
             </div>
              <div className="flex justify-center items-center gap-4 mt-8">
-                <Button variant="outline" onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page === 1 || !!searchQuery || loading}>
+                <Button variant="outline" onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page === 1 || !!debouncedSearchQuery || loading}>
                     <ChevronLeft className="h-4 w-4 mr-2" />
                     Previous
                 </Button>
                 <span className="text-muted-foreground">Page {page}</span>
-                <Button variant="outline" onClick={() => setPage(p => p + 1)} disabled={!!searchQuery || loading || coins.length < coinsPerPage}>
+                <Button variant="outline" onClick={() => setPage(p => p + 1)} disabled={!!debouncedSearchQuery || loading || coins.length < COINS_PER_PAGE}>
                     Next
                     <ChevronRight className="h-4 w-4 ml-2" />
                 </Button>
