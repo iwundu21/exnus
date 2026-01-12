@@ -5,7 +5,7 @@ import { AnimatedBackground } from '@/components/landing/animated-background';
 
 export const metadata: Metadata = {
   title: 'Exnus Protocol',
-  description: 'Exnus Protocol, a new standard for decentralized collaboration.',
+  description: 'A new standard for decentralized collaboration, rewarding contribution and fostering collective intelligence on-chain.',
 };
 
 export default function RootLayout({
