@@ -71,6 +71,13 @@ export default function MarketPage() {
   const coinsPerPage = 20;
 
   const fetchMarketData = useCallback(async (coinIds?: string[]) => {
+      // Do not fetch if coinIds is provided but empty
+      if (coinIds && coinIds.length === 0) {
+        setCoins([]);
+        setLoading(false);
+        return;
+      }
+
       setLoading(true);
       try {
           let url = `https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&sparkline=false`;
@@ -87,6 +94,8 @@ export default function MarketPage() {
           const data: CryptoData[] = await response.json();
           setCoins(data);
           if (!selectedCoin && data.length > 0) {
+              setSelectedCoin(data[0]);
+          } else if (data.length > 0 && coinIds) {
               setSelectedCoin(data[0]);
           }
       } catch (error) {
@@ -108,11 +117,7 @@ export default function MarketPage() {
                 }
                 const data: { coins: SearchResult[] } = await response.json();
                 const coinIds = data.coins.map(c => c.id);
-                if (coinIds.length > 0) {
-                    await fetchMarketData(coinIds);
-                } else {
-                    setCoins([]);
-                }
+                await fetchMarketData(coinIds);
             } catch (error) {
                 console.error(error);
                 setCoins([]);
@@ -265,7 +270,7 @@ export default function MarketPage() {
                 </div>
             ) : (
                  <div className="w-full h-[400px] flex items-center justify-center bg-card rounded-2xl border border-border mb-8">
-                    <Loader2 className="h-10 w-10 animate-spin text-primary" />
+                    {loading ? <Loader2 className="h-10 w-10 animate-spin text-primary" /> : <p>No coins found.</p>}
                  </div>
             )}
 
@@ -305,7 +310,7 @@ export default function MarketPage() {
                             </TableRow>
                         ))
                     ) : (
-                    coins.map((coin, index) => (
+                    coins.length > 0 ? coins.map((coin, index) => (
                     <TableRow 
                         key={coin.id} 
                         className="cursor-pointer border-b-border/50"
@@ -339,7 +344,13 @@ export default function MarketPage() {
                             </Button>
                         </TableCell>
                     </TableRow>
-                    )))}
+                    )) : (
+                        <TableRow>
+                            <TableCell colSpan={8} className="text-center h-24 text-muted-foreground">
+                                No coins found for your search.
+                            </TableCell>
+                        </TableRow>
+                    ))}
                 </TableBody>
                 </Table>
             </div>
@@ -361,5 +372,3 @@ export default function MarketPage() {
     </div>
   );
 }
-
-    
