@@ -3,19 +3,44 @@ import { CheckCircle2, Circle, Rocket } from "lucide-react";
 
 const roadmapPhases = [
   {
-    status: "complete",
-    title: "Phase 1: Protocol Genesis",
-    description: "Core protocol contracts deployed on testnet. Initial governance module and contribution tracking implemented.",
+    quarter: "Q1 2025",
+    title: "Project Kickstart & Core Development",
+    description: "The first quarter will be dedicated to the foundational development of the Exnus Protocol. Key objectives include building the core architecture, finalizing the whitepaper, and initiating community building efforts.",
   },
   {
-    status: "active",
-    title: "Phase 2: Mainnet Launch",
-    description: "Full mainnet deployment on Solana. Staking and reward distribution activated. Security audits completed.",
+    quarter: "Q2 2025",
+    title: "Project Plan & Team Formation",
+    description: "This quarter is focused on creating a detailed project plan, defining scope, and assembling the core team to execute the vision.",
   },
   {
-    status: "upcoming",
-    title: "Phase 3: Ecosystem Expansion",
-    description: "Launch of grant program, integration with partner dApps, and development of advanced governance features.",
+    quarter: "Q3 2025",
+    title: "Whitepaper Release & Airdrop System Launch",
+    description: "Publication of the official whitepaper detailing the protocol's architecture and tokenomics, alongside the launch of the airdrop task system to begin community engagement.",
+  },
+  {
+    quarter: "Q4 2025",
+    title: "TGE & Platform Launch",
+    description: "The fourth quarter marks the Token Generation Event (TGE), airdrop distribution, listings on major CEX/DEX platforms, and the launch of the staking rewards system.",
+  },
+  {
+    quarter: "Q1 2026",
+    title: "Ecosystem Expansion & Protocol V2 Scoping",
+    description: "Following a successful launch, this quarter will focus on forging strategic partnerships. We will also begin scoping Protocol V2, incorporating community feedback to guide future development.",
+  },
+  {
+    quarter: "Q2 2026",
+    title: "Advanced Staking & Governance Features",
+    description: "Introduction of advanced staking options, including multi-asset staking and dynamic reward models, alongside enhanced governance modules for more granular community control.",
+  },
+  {
+    quarter: "Q3 2026",
+    title: "Cross-Chain Integration & Developer SDK",
+    description: "Begin research and development for cross-chain integration. A comprehensive Developer SDK will be released to simplify third-party integration with the Exnus reward system.",
+  },
+  {
+    quarter: "Q4 2026",
+    title: "DAO Treasury Diversification & Sustainability",
+    description: "The DAO will focus on diversifying its treasury through strategic investments and yield-generating activities to ensure the long-term sustainability and growth of the protocol.",
   },
 ];
 
@@ -23,27 +48,40 @@ export function RoadmapSection() {
   return (
     <>
       <div className="text-center mb-12">
-        <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 font-headline">Roadmap</h2>
+        <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 font-headline">Our Roadmap</h2>
         <p className="max-w-3xl mx-auto text-base text-primary-paragraph-text">
-          Our journey towards a fully decentralized and autonomous collaboration layer.
+          Follow our journey as we build the future of decentralized technology, one milestone at a time.
         </p>
       </div>
       <div className="relative max-w-3xl mx-auto">
-        <div className="absolute left-3.5 top-0 h-full w-0.5 bg-border" />
+        <div className="absolute left-4 top-0 h-full w-0.5 bg-border -z-10" />
         <div className="flex flex-col gap-12">
           {roadmapPhases.map((phase, index) => (
-            <div key={index} className="relative pl-12">
-              <div className="absolute top-1 left-0 flex items-center justify-center">
-                {phase.status === 'complete' && <CheckCircle2 className="w-8 h-8 text-teal-accent" />}
-                {phase.status === 'active' && <Rocket className="w-8 h-8 text-purple-accent bg-background animate-pulse" />}
-                {phase.status === 'upcoming' && <Circle className="w-8 h-8 text-muted-secondary-text/50 bg-background" />}
+            <div key={index} className="relative pl-16">
+              <div className="absolute top-0 left-0 flex items-center justify-center h-full">
+                <div className="h-8 w-8 rounded-full bg-card border-2 border-primary flex items-center justify-center">
+                    <Rocket className="w-4 h-4 text-primary" />
+                </div>
               </div>
-              <h3 className="text-xl font-semibold text-white mb-1">{phase.title}</h3>
+              <p className="text-sm font-semibold text-primary mb-1">{phase.quarter}</p>
+              <h3 className="text-xl font-semibold text-white mb-2">{phase.title}</h3>
               <p className="text-muted-secondary-text">{phase.description}</p>
             </div>
           ))}
         </div>
       </div>
+       <div className="max-w-3xl mx-auto mt-16 text-left p-8 bg-card border border-border rounded-2xl">
+          <h3 className="text-2xl font-bold text-white mb-4 font-headline">Beyond the Roadmap: Our Vision for the Future</h3>
+          <p className="text-primary-paragraph-text mb-6">The milestones outlined above represent the foundational steps in our journey to build a more equitable and decentralized digital future. However, our vision extends far beyond these initial phases. We are committed to continuous innovation, ecosystem growth, and empowering our community to shape the future of Web3.</p>
+
+          <h4 className="text-xl font-semibold text-white mt-6 mb-2">Ecosystem Expansion</h4>
+          <p className="text-primary-paragraph-text mb-6">We plan to forge strategic partnerships with other innovative projects and platforms to broaden the utility of the Exnus protocol. Our goal is to create a seamless, interconnected network of dApps that leverage our unique incentive models to foster vibrant and engaged communities across the Web3 space.</p>
+
+          <h4 className="text-xl font-semibold text-white mt-6 mb-2">Decentralization & Autonomy</h4>
+          <p className="text-primary-paragraph-text mb-6">True decentralization is our ultimate objective. As the protocol matures, we will progressively hand over more control to the Exnus DAO. We envision a future where all protocol upgrades, treasury management, and strategic decisions are governed entirely by our community of token holders, creating a self-sustaining and autonomous organization.</p>
+
+           <p className="text-white font-semibold mt-8">Join us as we build the next generation of decentralized infrastructure. The future is collaborative, transparent, and community-owned.</p>
+       </div>
     </>
   );
 }
