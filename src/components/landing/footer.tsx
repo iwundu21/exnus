@@ -18,7 +18,6 @@ export function Footer() {
              <div>
                 <h3 className="text-lg font-semibold text-white mb-4">Protocol</h3>
                 <div className="flex flex-col gap-2 text-sm">
-                    <Link href="/#about" className="text-muted-secondary-text hover:text-white transition-colors">About</Link>
                     <Link href="/protocol-doc" className="text-muted-secondary-text hover:text-white transition-colors">Documentation</Link>
                     <Link href="/roadmap" className="text-muted-secondary-text hover:text-white transition-colors">Roadmap</Link>
                     <Link href="/tokenomics" className="text-muted-secondary-text hover:text-white transition-colors">Tokenomics</Link>
