@@ -151,8 +151,8 @@ export default function ProtocolDocPage() {
 
                 <div className="my-8 p-6 bg-card border border-border rounded-2xl not-prose">
                   <h4 className="font-semibold text-center text-white mb-6">Smart Contract Security Approach</h4>
-                   <div className="relative flex items-center justify-center">
-                    <div className="absolute grid grid-cols-2 grid-rows-2 gap-x-8 gap-y-4 text-center text-xs w-full max-w-sm">
+                   <div className="relative min-h-[280px] flex items-center justify-center">
+                    <div className="absolute grid grid-cols-2 grid-rows-2 gap-x-12 gap-y-8 text-center text-xs w-full max-w-md">
                       <div className="flex flex-col items-center gap-1 p-2 bg-card-background/50 rounded-lg border border-border/50">
                         <h5 className="font-semibold text-white">Formal Verification</h5>
                         <p className="text-muted-secondary-text">Mathematical proof of contract correctness.</p>
