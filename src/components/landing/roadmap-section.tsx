@@ -22,36 +22,48 @@ const roadmapPhases = [
   },
   {
     quarter: "Q4 2025",
-    title: "TGE & Platform Launch",
-    description: "The fourth quarter marks the Token Generation Event (TGE), airdrop distribution, listings on major CEX/DEX platforms, and the launch of the staking rewards system.",
+    title: "Platform Development & Security Audits",
+    description: "Intensive development of the staking and rewards platform, along with rigorous security audits to ensure protocol integrity.",
   },
   {
-    quarter: "Q1 2026",
+    quarter: "Q1 2026 - Q2 2026",
+    title: "TGE & Platform Launch",
+    description: "The Token Generation Event (TGE), airdrop distribution, listings on major CEX/DEX platforms, and the launch of the staking rewards system.",
+  },
+  {
+    quarter: "Q3 2026",
     title: "Ecosystem Expansion & Protocol V2 Scoping",
     description: "Following a successful launch, this quarter will focus on forging strategic partnerships. We will also begin scoping Protocol V2, incorporating community feedback to guide future development.",
   },
   {
-    quarter: "Q2 2026",
+    quarter: "Q4 2026",
     title: "Advanced Staking & Governance Features",
     description: "Introduction of advanced staking options, including multi-asset staking and dynamic reward models, alongside enhanced governance modules for more granular community control.",
   },
   {
-    quarter: "Q3 2026",
+    quarter: "Q1 2027",
     title: "Cross-Chain Integration & Developer SDK",
     description: "Begin research and development for cross-chain integration. A comprehensive Developer SDK will be released to simplify third-party integration with the Exnus reward system.",
   },
   {
-    quarter: "Q4 2026",
+    quarter: "Q2 2027",
     title: "DAO Treasury Diversification & Sustainability",
     description: "The DAO will focus on diversifying its treasury through strategic investments and yield-generating activities to ensure the long-term sustainability and growth of the protocol.",
   },
 ];
 
-// Helper function to get the end date of a quarter
-const getQuarterEndDate = (quarter: string): Date => {
-    const [q, year] = quarter.split(' ');
-    const quarterEndMonth = parseInt(q.substring(1)) * 3;
-    const date = new Date(parseInt(year), quarterEndMonth, 0); // Day 0 gives the last day of the previous month
+// Helper function to get the end date of a quarter string (handles ranges like "Q1 - Q2 2026")
+const getQuarterEndDate = (quarterString: string): Date => {
+    const parts = quarterString.split(' ');
+    const year = parseInt(parts[parts.length - 1]);
+    const quarterPart = parts[0]; // e.g., "Q1", "Q4"
+    
+    // Get the numeric value of the last quarter in a range (e.g., Q2 from Q1-Q2)
+    const lastQuarter = quarterPart.includes('-') ? quarterPart.split('-')[1] : quarterPart;
+    const quarterEndMonth = parseInt(lastQuarter.substring(1)) * 3;
+
+    // Day 0 of the next month gives the last day of the current month
+    const date = new Date(year, quarterEndMonth, 0); 
     return date;
 }
 
