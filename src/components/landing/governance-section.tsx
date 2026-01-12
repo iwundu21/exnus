@@ -3,17 +3,17 @@ import { Scale, ShieldCheck, Vote } from "lucide-react";
 
 const governanceFeatures = [
     {
-        icon: <Vote className="w-8 h-8 text-lavender" />,
+        icon: <Vote className="w-8 h-8 text-lavender-accent" />,
         title: "Proposal System",
         description: "Any token holder can submit proposals for protocol upgrades, treasury spending, or parameter changes.",
     },
     {
-        icon: <Scale className="w-8 h-8 text-lavender" />,
+        icon: <Scale className="w-8 h-8 text-lavender-accent" />,
         title: "Reputation-based Voting",
         description: "Voting power is weighted by a combination of token stake and historical contribution score, rewarding active participants.",
     },
     {
-        icon: <ShieldCheck className="w-8 h-8 text-lavender" />,
+        icon: <ShieldCheck className="w-8 h-8 text-lavender-accent" />,
         title: "On-Chain Execution",
         description: "Passed proposals are automatically executed via smart contracts, ensuring decentralized and trustless governance.",
     },

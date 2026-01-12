@@ -8,8 +8,8 @@ export function HeroSection() {
       <div className="z-10 flex flex-col items-center gap-6">
         <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight text-white font-headline">
           The Incentive Layer for a<br/>
-          <span className="gradient-text bg-gradient-to-r from-teal to-cyan">Decentralized</span>{' '}
-          <span className="gradient-text bg-gradient-to-r from-purple to-lavender">World</span>
+          <span className="gradient-text bg-gradient-to-r from-teal-accent to-cyan-accent">Decentralized</span>{' '}
+          <span className="gradient-text bg-gradient-to-r from-purple-accent to-lavender-accent">World</span>
         </h1>
         <p className="max-w-3xl text-lg md:text-xl text-primary-paragraph-text">
           A new paradigm for decentralized collaboration, rewarding contribution and fostering collective intelligence on-chain.

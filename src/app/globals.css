@@ -4,46 +4,46 @@
 
 @layer base {
   :root {
-    --background: 222 37% 18%; /* #1d233a */
+    --background: 222 37% 10%; /* #0f1423 */
     --foreground: 215 14% 91%; /* #E5E7EB */
     
-    --card: 222 37% 24%; /* #283049 */
+    --card: 222 37% 14%; /* #181e33 */
     --card-foreground: 215 14% 91%;
     
-    --popover: 222 37% 18%;
+    --popover: 222 37% 10%;
     --popover-foreground: 215 14% 91%;
     
-    --primary: 215 62% 68%; /* #6D97DE */
-    --primary-foreground: 222 37% 18%;
+    --primary: 215 91% 65%; /* #60A5FA - A vibrant blue from the logo */
+    --primary-foreground: 222 37% 10%;
     
-    --secondary: 174 58% 56%; /* #4FD1C5 - Teal */
-    --secondary-foreground: 215 14% 91%;
+    --secondary: 250 84% 78%; /* #C4B5FD - A vibrant purple from the logo */
+    --secondary-foreground: 222 37% 10%;
     
     --muted: 220 13% 46%; /* #6B7280 */
     --muted-foreground: 217 19% 64%; /* #9CA3AF */
     
-    --accent: 222 37% 24%;
+    --accent: 222 37% 14%;
     --accent-foreground: 215 14% 91%;
     
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
     
-    --border: 222 37% 28%; /* A bit lighter than card for subtle borders */
-    --input: 222 37% 28%;
-    --ring: 215 62% 68%;
+    --border: 222 37% 20%; /* A bit lighter for subtle borders */
+    --input: 222 37% 20%;
+    --ring: 215 91% 65%;
 
-    /* Custom colors */
-    --page-background: 222 37% 18%; /* #1d233a */
-    --card-background: 222 37% 24%; /* #283049 */
+    /* Custom colors from the image palette */
+    --page-background: 222 37% 10%; /* #0f1423 */
+    --card-background: 222 37% 14%; /* #181e33 */
     --white-text: 0 0% 100%;
-    --primary-paragraph-text: 217 19% 75%; /* Lighter for readability #B0B6BF */
-    --muted-secondary-text: 220 13% 56%; /* Lighter for readability #828893 */
-    --teal-accent: 174 58% 56%; /* #4FD1C5 */
-    --cyan-accent: 199 94% 60%; /* #38BDF8 */
-    --purple-accent: 215 62% 68%; /* #6D97DE - updated from purple */
-    --lavender-accent: 215 62% 78%; /* Lighter shade of primary */
-    --logo-gold: 44 75% 57%; /* #E3B341 */
-    --button-background: 222 37% 21%; /* Lighter button #222941 */
+    --primary-paragraph-text: 217 19% 75%; /* #B0B6BF */
+    --muted-secondary-text: 220 13% 56%; /* #828893 */
+    --teal-accent: 199 94% 60%; /* #38BDF8 - Bright blue from logo */
+    --cyan-accent: 199 94% 60%; /* Re-using bright blue */
+    --purple-accent: 250 84% 78%; /* #C4B5FD - Bright purple from logo */
+    --lavender-accent: 250 84% 85%; /* Lighter shade of purple */
+    --logo-gold: 38 92% 65%; /* #FBBF24 - Gold from the ring */
+    --button-background: 222 37% 12%; /* #13192c */
   }
 }
 

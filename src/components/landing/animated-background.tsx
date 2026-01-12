@@ -2,20 +2,19 @@
 
 import { useState, useEffect } from 'react';
 
-const BLOB_COUNT = 6; // Increased blob count for more complexity
+const BLOB_COUNT = 6;
 
 export function AnimatedBackground() {
   const [blobs, setBlobs] = useState<Array<{ id: number; x: number; y: number; size: number; duration: number; delay: number; color: string }>>([]);
 
   useEffect(() => {
-    // Colors from the palette
-    const colors = ['hsl(var(--teal-accent))', 'hsl(var(--cyan-accent))', 'hsl(var(--purple-accent))', 'hsl(var(--lavender-accent))', 'hsl(var(--teal-accent) / 0.7)', 'hsl(var(--purple-accent) / 0.7)'];
+    const colors = ['hsl(var(--teal-accent))', 'hsl(var(--cyan-accent))', 'hsl(var(--purple-accent))', 'hsl(var(--lavender-accent))', 'hsl(var(--logo-gold) / 0.7)', 'hsl(var(--purple-accent) / 0.7)'];
     const newBlobs = Array.from({ length: BLOB_COUNT }).map((_, i) => ({
       id: i,
       x: Math.random() * 100,
       y: Math.random() * 100,
-      size: Math.random() * 500 + 400, // Larger blobs
-      duration: Math.random() * 30 + 30, // Slightly faster, more varied duration
+      size: Math.random() * 500 + 400,
+      duration: Math.random() * 30 + 30,
       delay: Math.random() * -60,
       color: colors[i % colors.length],
     }));
@@ -54,8 +53,8 @@ export function AnimatedBackground() {
               height: `${b.size}px`,
               backgroundColor: b.color,
               animation: `move-blob-${b.id} ${b.duration}s ${b.delay}s linear infinite`,
-              filter: 'blur(250px)', // Increased blur for a softer, oil-slick look
-              opacity: 0.15, // Slightly higher base opacity
+              filter: 'blur(250px)',
+              opacity: 0.15,
             }}
           />
         ))}

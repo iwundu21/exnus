@@ -30,7 +30,7 @@ export function ContributionSection() {
       </div>
       <div className="grid md:grid-cols-3 gap-6">
         {contributions.map((item, index) => (
-          <div key={index} className="bg-card p-6 rounded-2xl border border-border flex flex-col items-start gap-4 transition-all duration-300 hover:-translate-y-2 hover:border-purple/40">
+          <div key={index} className="bg-card p-6 rounded-2xl border border-border flex flex-col items-start gap-4 transition-all duration-300 hover:-translate-y-2 hover:border-purple-accent/40">
             <div className="bg-card-background p-3 rounded-full">
               {item.icon}
             </div>

@@ -51,8 +51,8 @@ export default function RoadmapPage() {
               {roadmapPhases.map((phase, index) => (
                 <div key={index} className="relative pl-12">
                   <div className="absolute top-1 left-0 flex items-center justify-center">
-                    {phase.status === 'complete' && <CheckCircle2 className="w-8 h-8 text-teal" />}
-                    {phase.status === 'active' && <Rocket className="w-8 h-8 text-purple bg-background animate-pulse" />}
+                    {phase.status === 'complete' && <CheckCircle2 className="w-8 h-8 text-teal-accent" />}
+                    {phase.status === 'active' && <Rocket className="w-8 h-8 text-purple-accent bg-background animate-pulse" />}
                     {phase.status === 'upcoming' && <Circle className="w-8 h-8 text-muted-secondary-text/50 bg-background" />}
                   </div>
                   <h3 className="text-xl font-semibold text-white mb-1">{phase.title}</h3>

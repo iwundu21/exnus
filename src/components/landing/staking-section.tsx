@@ -8,7 +8,7 @@ export function StakingSection() {
                  <div className="flex flex-col gap-6 order-2 md:order-1">
                     <div className="flex items-start gap-4">
                         <div className="bg-card-background p-3 rounded-full mt-1">
-                           <Lock className="w-7 h-7 text-lavender" />
+                           <Lock className="w-7 h-7 text-lavender-accent" />
                         </div>
                         <div>
                             <h3 className="text-xl font-semibold text-white">Secure the Network</h3>
@@ -17,7 +17,7 @@ export function StakingSection() {
                     </div>
                      <div className="flex items-start gap-4">
                         <div className="bg-card-background p-3 rounded-full mt-1">
-                           <Clock className="w-7 h-7 text-lavender" />
+                           <Clock className="w-7 h-7 text-lavender-accent" />
                         </div>
                         <div>
                             <h3 className="text-xl font-semibold text-white">Time-lock for Multipliers</h3>
@@ -26,7 +26,7 @@ export function StakingSection() {
                     </div>
                      <div className="flex items-start gap-4">
                         <div className="bg-card-background p-3 rounded-full mt-1">
-                           <Zap className="w-7 h-7 text-lavender" />
+                           <Zap className="w-7 h-7 text-lavender-accent" />
                         </div>
                         <div>
                             <h3 className="text-xl font-semibold text-white">Liquid Staking</h3>
