@@ -98,7 +98,7 @@ export function Footer() {
             <a href="https://discord.gg/v8MpYYFdP8" target="_blank" rel="noopener noreferrer" className="text-muted-secondary-text hover:text-white transition-colors">
                 <DiscordLogo />
             </a>
-            <a href="#" target="_blank" rel="noopener noreferrer" className="text-muted-secondary-text hover:text-white transition-colors">
+            <a href="https://t.me/Exnusprotocol" target="_blank" rel="noopener noreferrer" className="text-muted-secondary-text hover:text-white transition-colors">
                 <TelegramLogo />
             </a>
             <a href="#" target="_blank" rel="noopener noreferrer" className="text-muted-secondary-text hover:text-white transition-colors">
