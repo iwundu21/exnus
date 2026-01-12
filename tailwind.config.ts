@@ -48,12 +48,19 @@ export default {
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
-        'dark-heart-green': 'hsl(var(--dark-heart-green))',
-        'bg-base-dark-green': 'hsl(var(--bg-base-dark-green))',
-        'gradient-middle': 'hsl(var(--gradient-middle))',
-        'neon-green': 'hsl(var(--neon-green))',
-        'soft-mint': 'hsl(var(--soft-mint))',
-        'dim-text': 'hsl(var(--dim-text))',
+        
+        /* Custom Colors */
+        'page-background': 'hsl(var(--page-background))',
+        'card-background': 'hsl(var(--card-background))',
+        'white': 'hsl(var(--white-text))',
+        'primary-paragraph-text': 'hsl(var(--primary-paragraph-text))',
+        'muted-secondary-text': 'hsl(var(--muted-secondary-text))',
+        'teal': 'hsl(var(--teal-accent))',
+        'cyan': 'hsl(var(--cyan-accent))',
+        'purple': 'hsl(var(--purple-accent))',
+        'lavender': 'hsl(var(--lavender-accent))',
+        'logo-gold': 'hsl(var(--logo-gold))',
+        'button-background': 'hsl(var(--button-background))',
       },
       borderRadius: {
         lg: 'var(--radius)',
@@ -83,9 +90,9 @@ export default {
         'accordion-up': 'accordion-up 0.2s ease-out',
       },
       backgroundImage: {
-        'grid-pattern': `radial-gradient(circle at center, hsl(var(--bg-base-dark-green)), transparent),
-           repeating-linear-gradient(0deg, transparent, transparent 24px, hsl(var(--neon-green) / 0.1) 25px, hsl(var(--neon-green) / 0.1) 25px),
-           repeating-linear-gradient(90deg, transparent, transparent 24px, hsl(var(--neon-green) / 0.1) 25px, hsl(var(--neon-green) / 0.1) 25px)`
+        'grid-pattern': `radial-gradient(circle at center, hsl(var(--card-background)), transparent),
+           repeating-linear-gradient(0deg, transparent, transparent 24px, hsl(var(--purple-accent) / 0.05) 25px, hsl(var(--purple-accent) / 0.05) 25px),
+           repeating-linear-gradient(90deg, transparent, transparent 24px, hsl(var(--purple-accent) / 0.05) 25px, hsl(var(--purple-accent) / 0.05) 25px)`
       }
     },
   },

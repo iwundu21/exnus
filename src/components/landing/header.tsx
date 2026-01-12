@@ -33,30 +33,30 @@ export function Header() {
     <header
       className={cn(
         'sticky top-0 z-50 w-full transition-all duration-300',
-        scrolled || mobileMenuOpen ? 'bg-background/80 backdrop-blur-lg border-b border-neon-green/20' : 'bg-transparent'
+        scrolled || mobileMenuOpen ? 'bg-background/80 backdrop-blur-lg border-b border-border' : 'bg-transparent'
       )}
     >
       <div className="container mx-auto flex h-20 items-center justify-between px-4">
         <Link href="/#home" className="flex items-center gap-2 text-xl font-bold">
-          <Gem className="h-6 w-6 text-primary" />
-          <span className='font-headline text-primary'>Exnus</span>
+          <Gem className="h-6 w-6 text-logo-gold" />
+          <span className='font-headline text-foreground'>Exnus</span>
         </Link>
         <nav className="hidden md:flex items-center space-x-1">
           {navItems.map((item) => (
             <Link
               key={item.name}
               href={item.href}
-              className="px-4 py-2 text-sm font-medium text-dim-text hover:text-soft-mint transition-colors rounded-full"
+              className="px-4 py-2 text-sm font-medium text-muted-secondary-text hover:text-foreground transition-colors rounded-full"
             >
               {item.name}
             </Link>
           ))}
         </nav>
         <div className='flex items-center gap-2'>
-          <Button asChild className="hidden md:flex gradient-border-button text-soft-mint h-10 px-6">
-            <a href="/#join">Join</a>
+          <Button asChild className="hidden md:flex gradient-border-button text-white h-11 px-0">
+            <a href="/#join"><span className="button-content">Join</span></a>
           </Button>
-          <Button onClick={toggleMobileMenu} variant="ghost" size="icon" className="md:hidden text-primary">
+          <Button onClick={toggleMobileMenu} variant="ghost" size="icon" className="md:hidden text-foreground">
             {mobileMenuOpen ? <X /> : <Menu />}
           </Button>
         </div>
@@ -69,12 +69,12 @@ export function Header() {
                 key={item.name}
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="px-4 py-2 text-md font-medium text-dim-text hover:text-soft-mint transition-colors rounded-full"
+                className="px-4 py-2 text-md font-medium text-muted-secondary-text hover:text-foreground transition-colors rounded-full"
               >
                 {item.name}
               </Link>
             ))}
-            <Button asChild className="gradient-border-button text-soft-mint w-4/5">
+            <Button asChild className="gradient-border-button text-white w-4/5">
                 <a href="/#join" onClick={() => setMobileMenuOpen(false)}>Join</a>
             </Button>
           </nav>
