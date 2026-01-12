@@ -15,12 +15,10 @@ export function HeroSection() {
           A new paradigm for decentralized collaboration, rewarding contribution and fostering collective intelligence on-chain.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 mt-4">
-          <Button size="lg" asChild className="gradient-border-button text-white px-0 h-auto">
+          <Button size="lg" asChild className="text-white bg-primary hover:bg-primary/90">
             <Link href="#about">
-              <span className="button-content">
-                Explore the Protocol
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </span>
+              Explore the Protocol
+              <ArrowRight className="ml-2 h-5 w-5" />
             </Link>
           </Button>
           <Button size="lg" variant="outline" asChild className="rounded-full border-border text-muted-secondary-text hover:bg-accent hover:text-foreground hover:border-border/60">

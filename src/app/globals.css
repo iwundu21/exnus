@@ -13,7 +13,7 @@
     --popover: 222 37% 18%;
     --popover-foreground: 215 14% 91%;
     
-    --primary: 262 90% 72%; /* #A78BFA - Lavender */
+    --primary: 215 62% 68%; /* #6D97DE */
     --primary-foreground: 222 37% 18%;
     
     --secondary: 174 58% 56%; /* #4FD1C5 - Teal */
@@ -30,7 +30,7 @@
     
     --border: 222 37% 28%; /* A bit lighter than card for subtle borders */
     --input: 222 37% 28%;
-    --ring: 262 90% 72%;
+    --ring: 215 62% 68%;
 
     /* Custom colors */
     --page-background: 222 37% 18%; /* #1d233a */
@@ -40,8 +40,8 @@
     --muted-secondary-text: 220 13% 56%; /* Lighter for readability #828893 */
     --teal-accent: 174 58% 56%; /* #4FD1C5 */
     --cyan-accent: 199 94% 60%; /* #38BDF8 */
-    --purple-accent: 254 91% 68%; /* #8B5CF6 */
-    --lavender-accent: 262 90% 72%; /* #A78BFA */
+    --purple-accent: 215 62% 68%; /* #6D97DE - updated from purple */
+    --lavender-accent: 215 62% 78%; /* Lighter shade of primary */
     --logo-gold: 44 75% 57%; /* #E3B341 */
     --button-background: 222 37% 21%; /* Lighter button #222941 */
   }
@@ -68,7 +68,7 @@
 
 @layer components {
   .gradient-text {
-    @apply bg-clip-text text-transparent;
+    color: hsl(var(--primary));
   }
 
   .gradient-border-button {

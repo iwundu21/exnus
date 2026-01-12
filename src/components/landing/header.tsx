@@ -53,8 +53,8 @@ export function Header() {
           ))}
         </nav>
         <div className='flex items-center gap-2'>
-          <Button asChild className="hidden md:flex gradient-border-button text-white h-11 px-0">
-            <a href="/#join"><span className="button-content">Join</span></a>
+          <Button asChild className="hidden md:flex bg-primary text-white hover:bg-primary/90">
+            <a href="/#join">Join</a>
           </Button>
           <Button onClick={toggleMobileMenu} variant="ghost" size="icon" className="md:hidden text-foreground">
             {mobileMenuOpen ? <X /> : <Menu />}
@@ -74,7 +74,7 @@ export function Header() {
                 {item.name}
               </Link>
             ))}
-            <Button asChild className="gradient-border-button text-white w-4/5">
+            <Button asChild className="bg-primary text-white w-4/5">
                 <a href="/#join" onClick={() => setMobileMenuOpen(false)}>Join</a>
             </Button>
           </nav>
