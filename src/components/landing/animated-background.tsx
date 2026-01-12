@@ -33,7 +33,7 @@ export function AnimatedBackground() {
         `}</style>
       ))}
       <div className="absolute inset-0 bg-background" />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0A0D14] via-transparent to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#1A2233] via-transparent to-transparent" />
       {particles.map((p) => (
         <div
           key={p.id}

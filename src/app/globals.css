@@ -4,10 +4,10 @@
 
 @layer base {
   :root {
-    --background: 220 39% 5%; /* #0B0F1A */
+    --background: 222 47% 11%; /* #111827 */
     --foreground: 220 14% 90%; /* #E5E7EB */
     
-    --card: 222 47% 11%; /* #111827 */
+    --card: 222 47% 15%; /* #1A2233 */
     --card-foreground: 220 14% 90%;
     
     --popover: 222 47% 11%;
@@ -22,14 +22,14 @@
     --muted: 220 9% 45%; /* #6B7280 */
     --muted-foreground: 220 14% 71%; /* #9CA3AF */
     
-    --accent: 222 47% 15%; /* Lighter card/hover */
+    --accent: 222 47% 18%; /* Lighter card/hover */
     --accent-foreground: 220 14% 90%;
     
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
     
-    --border: 222 47% 15%;
-    --input: 222 47% 15%;
+    --border: 222 47% 18%;
+    --input: 222 47% 18%;
     --ring: 196 95% 59%;
 
     --gold: 42 75% 57%; /* #E3B341 */
@@ -67,7 +67,7 @@
     inset: -1px;
     z-index: -1;
     border-radius: inherit;
-    @apply bg-gradient-to-r from-purple-500 to-lavender-500;
+    @apply bg-gradient-to-r from-purple to-lavender;
     transition: all 0.3s ease;
   }
   
