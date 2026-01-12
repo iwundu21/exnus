@@ -28,6 +28,17 @@ const DiscordLogo = () => (
     </svg>
 );
 
+const TelegramLogo = () => (
+  <svg
+    className="h-5 w-5"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-1.37.2-1.64l16.4-6.2c.85-.32 1.63.24 1.38 1.43l-2.5 11.92c-.24 1.15-1.02 1.42-2.03.88l-4.96-3.6-2.28 2.2c-.28.27-.5.4-.88.4-.55 0-.73-.24-.83-.75z"/>
+  </svg>
+);
+
 
 export function Footer() {
   return (
@@ -86,6 +97,9 @@ export function Footer() {
             </a>
             <a href="https://discord.gg/v8MpYYFdP8" target="_blank" rel="noopener noreferrer" className="text-muted-secondary-text hover:text-white transition-colors">
                 <DiscordLogo />
+            </a>
+            <a href="#" target="_blank" rel="noopener noreferrer" className="text-muted-secondary-text hover:text-white transition-colors">
+                <TelegramLogo />
             </a>
             <a href="#" target="_blank" rel="noopener noreferrer" className="text-muted-secondary-text hover:text-white transition-colors">
               <Github className="h-5 w-5" />
