@@ -1,29 +1,17 @@
-import { Gem, Github, Send, Twitter } from "lucide-react";
+import { Gem, Github, Twitter } from "lucide-react";
 import Link from "next/link";
-import { Button } from "../ui/button";
-import { Input } from "../ui/input";
 
 export function Footer() {
   return (
-    <footer id="join" className="border-t border-border py-16">
+    <footer className="border-t border-border py-16">
       <div className="container mx-auto px-4">
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-12 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 mb-12 items-center">
             <div>
                  <Link href="#home" className="flex items-center gap-2 text-xl font-bold mb-4">
                     <Gem className="h-6 w-6 text-logo-gold" />
                     <span className="text-foreground">Exnus</span>
                 </Link>
                 <p className="text-muted-secondary-text">Decentralizing collaboration, together.</p>
-            </div>
-            <div className="lg:col-span-2">
-                <h3 className="text-lg font-semibold text-white mb-4">Join the Protocol</h3>
-                <p className="text-muted-secondary-text mb-4">Stay updated on the latest developments and get involved in the community.</p>
-                <form className="flex w-full max-w-md items-center space-x-2">
-                    <Input type="email" placeholder="Email" className="bg-card-background border-border h-11" />
-                    <Button type="submit" size="lg" className="rounded-lg bg-primary text-primary-foreground hover:bg-primary/90">
-                        <Send className="w-5 h-5"/>
-                    </Button>
-                </form>
             </div>
         </div>
 

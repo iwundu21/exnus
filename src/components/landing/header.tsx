@@ -32,25 +32,7 @@ export function Header() {
           <Gem className="h-6 w-6 text-logo-gold" />
           <span className='font-headline text-foreground'>Exnus</span>
         </Link>
-        
-        <div className='flex items-center gap-2'>
-          <Button asChild className="hidden md:flex bg-primary text-white hover:bg-primary/90">
-            <a href="/#join">Join</a>
-          </Button>
-          <Button onClick={toggleMobileMenu} variant="ghost" size="icon" className="md:hidden text-foreground">
-            {mobileMenuOpen ? <X /> : <Menu />}
-          </Button>
-        </div>
       </div>
-      {mobileMenuOpen && (
-        <div className="md:hidden pb-4">
-          <nav className="flex flex-col items-center space-y-2">
-            <Button asChild className="bg-primary text-white w-4/5">
-                <a href="/#join" onClick={() => setMobileMenuOpen(false)}>Join</a>
-            </Button>
-          </nav>
-        </div>
-      )}
     </header>
   );
 }
