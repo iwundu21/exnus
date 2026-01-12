@@ -4,20 +4,20 @@
 
 @layer base {
   :root {
-    --background: 222 37% 10%; /* #0f1423 */
+    --background: 222 41% 5%; /* #05070f */
     --foreground: 215 14% 91%; /* #E5E7EB */
     
     --card: 222 37% 14%; /* #181e33 */
     --card-foreground: 215 14% 91%;
     
-    --popover: 222 37% 10%;
+    --popover: 222 41% 5%;
     --popover-foreground: 215 14% 91%;
     
     --primary: 215 91% 65%; /* #60A5FA - A vibrant blue from the logo */
-    --primary-foreground: 222 37% 10%;
+    --primary-foreground: 222 41% 5%;
     
     --secondary: 250 84% 78%; /* #C4B5FD - A vibrant purple from the logo */
-    --secondary-foreground: 222 37% 10%;
+    --secondary-foreground: 222 41% 5%;
     
     --muted: 220 13% 46%; /* #6B7280 */
     --muted-foreground: 217 19% 64%; /* #9CA3AF */
@@ -33,7 +33,7 @@
     --ring: 215 91% 65%;
 
     /* Custom colors from the image palette */
-    --page-background: 222 37% 10%; /* #0f1423 */
+    --page-background: 222 41% 5%; /* #05070f */
     --card-background: 222 37% 14%; /* #181e33 */
     --white-text: 0 0% 100%;
     --primary-paragraph-text: 217 19% 75%; /* #B0B6BF */
