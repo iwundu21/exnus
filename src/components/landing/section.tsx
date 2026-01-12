@@ -1,8 +1,8 @@
 'use client';
 
 import { cn } from "@/lib/utils";
-import { motion, useInView } from 'framer-motion';
-import { useRef, type ReactNode } from "react";
+import { motion } from 'framer-motion';
+import { type ReactNode } from "react";
 
 export function Section({
   id,
@@ -13,23 +13,20 @@ export function Section({
   className?: string;
   children: ReactNode;
 }) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-
   const variants = {
-    hidden: { opacity: 0, y: 20 },
+    hidden: { opacity: 0, y: 50 },
     visible: { opacity: 1, y: 0 },
   };
 
   return (
     <motion.section
       id={id}
-      ref={ref}
       className={cn("py-20 sm:py-28 relative", className)}
       initial="hidden"
-      animate={isInView ? "visible" : "hidden"}
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.2 }}
       variants={variants}
-      transition={{ duration: 0.5, ease: "easeOut" }}
+      transition={{ duration: 0.6, ease: "easeOut" }}
     >
       <div className="container mx-auto px-4 max-w-7xl">{children}</div>
     </motion.section>
