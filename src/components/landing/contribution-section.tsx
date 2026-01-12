@@ -11,9 +11,9 @@ const contributions = [
   },
   {
     icon: <Users className="w-8 h-8 text-white" />,
-    title: "Community Growth",
-    description: "Grow the Exnus ecosystem by onboarding new users, creating content, and fostering a positive community environment.",
-    href: "#join",
+    title: "Community & Rewards",
+    description: "Grow the Exnus ecosystem by contributing to the network and earning rewards for your impact.",
+    href: "#rewards",
   },
   {
     icon: <PenSquare className="w-8 h-8 text-white" />,
