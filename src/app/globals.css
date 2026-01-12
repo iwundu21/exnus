@@ -68,7 +68,7 @@
 
 @layer components {
   .gradient-text {
-    color: hsl(var(--primary));
+    @apply bg-clip-text text-transparent;
   }
 
   .gradient-border-button {
