@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useMemo, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Header } from "@/components/landing/header";
 import { Footer } from "@/components/landing/footer";
 import { Button } from "@/components/ui/button";
@@ -27,6 +27,7 @@ type CryptoData = {
   price_change_percentage_24h: number;
   total_volume: number;
   market_cap: number;
+  market_cap_rank: number;
 };
 
 type ChartData = {
@@ -70,67 +71,83 @@ export default function MarketPage() {
   const [page, setPage] = useState(1);
   const coinsPerPage = 20;
 
-  const fetchMarketData = useCallback(async (coinIds?: string[]) => {
-      // Do not fetch if coinIds is provided but empty
-      if (coinIds && coinIds.length === 0) {
-        setCoins([]);
-        setLoading(false);
-        return;
-      }
-
-      setLoading(true);
-      try {
-          let url = `https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&sparkline=false`;
-          if (coinIds && coinIds.length > 0) {
-              url += `&ids=${coinIds.join(',')}`;
-          } else {
-              url += `&per_page=${coinsPerPage}&page=${page}`;
-          }
-
-          const response = await fetch(url);
-          if (!response.ok) {
-              throw new Error('Failed to fetch coin data');
-          }
-          const data: CryptoData[] = await response.json();
-          setCoins(data);
-          if (!selectedCoin && data.length > 0) {
-              setSelectedCoin(data[0]);
-          } else if (data.length > 0 && coinIds) {
-              setSelectedCoin(data[0]);
-          }
-      } catch (error) {
-          console.error(error);
-          setCoins([]);
-      } finally {
-          setLoading(false);
-      }
-  }, [page, selectedCoin]);
-
   useEffect(() => {
-    if (searchQuery) {
-        const handleSearch = async () => {
-            setLoading(true);
-            try {
-                const response = await fetch(`https://api.coingecko.com/api/v3/search?query=${searchQuery}`);
-                if (!response.ok) {
-                    throw new Error('Failed to search coins');
-                }
-                const data: { coins: SearchResult[] } = await response.json();
-                const coinIds = data.coins.map(c => c.id);
-                await fetchMarketData(coinIds);
-            } catch (error) {
-                console.error(error);
-                setCoins([]);
-            } finally {
-                setLoading(false);
+    const fetchMarketData = async () => {
+        setLoading(true);
+        try {
+            const url = `https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&sparkline=false&per_page=${coinsPerPage}&page=${page}`;
+            const response = await fetch(url);
+            if (!response.ok) {
+                throw new Error('Failed to fetch coin data');
             }
-        };
-        const debounce = setTimeout(handleSearch, 300);
-        return () => clearTimeout(debounce);
-    } else {
+            const data: CryptoData[] = await response.json();
+            setCoins(data);
+            if (!selectedCoin) {
+                setSelectedCoin(data[0]);
+            }
+        } catch (error) {
+            console.error(error);
+            setCoins([]);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    if (!searchQuery) {
         fetchMarketData();
     }
-  }, [searchQuery, page, fetchMarketData]);
+  }, [page, searchQuery, selectedCoin]);
+
+  useEffect(() => {
+    const handleSearch = async () => {
+        if (!searchQuery) {
+            setPage(1); // Reset to first page when search is cleared
+            return;
+        }
+
+        setLoading(true);
+        try {
+            const response = await fetch(`https://api.coingecko.com/api/v3/search?query=${searchQuery}`);
+            if (!response.ok) {
+                throw new Error('Failed to search coins');
+            }
+            const data: { coins: SearchResult[] } = await response.json();
+            const coinIds = data.coins.map(c => c.id);
+
+            if (coinIds.length === 0) {
+              setCoins([]);
+              setLoading(false);
+              return;
+            }
+            
+            const marketUrl = `https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&sparkline=false&ids=${coinIds.join(',')}`;
+            const marketResponse = await fetch(marketUrl);
+             if (!marketResponse.ok) {
+                throw new Error('Failed to fetch market data for search results');
+            }
+            const marketData: CryptoData[] = await marketResponse.json();
+            setCoins(marketData);
+            if (marketData.length > 0) {
+              setSelectedCoin(marketData[0]);
+            } else {
+              setSelectedCoin(null);
+            }
+
+        } catch (error) {
+            console.error(error);
+            setCoins([]);
+        } finally {
+            setLoading(false);
+        }
+    };
+    
+    const debounce = setTimeout(() => {
+        handleSearch();
+    }, 300);
+
+    return () => clearTimeout(debounce);
+  }, [searchQuery]);
+
 
   useEffect(() => {
     if (selectedCoin) {
@@ -155,6 +172,8 @@ export default function MarketPage() {
         }
       };
       fetchChartData();
+    } else {
+      setChartData([]);
     }
   }, [selectedCoin]);
 
@@ -170,6 +189,14 @@ export default function MarketPage() {
     setSelectedCoin(coin);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
+  
+  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+      setSearchQuery(e.target.value);
+      if (e.target.value) {
+          setPage(1); // Reset page to 1 when starting a search
+      }
+  };
+
 
   return (
     <div className="flex flex-col min-h-dvh">
@@ -191,20 +218,24 @@ export default function MarketPage() {
             <h1 className="text-3xl md:text-4xl font-bold text-white mb-4 font-headline">Crypto Market</h1>
             <p className="text-primary-paragraph-text mb-8">Live prices and market data for top cryptocurrencies.</p>
 
-            {selectedCoin ? (
+            {selectedCoin || loading ? (
                 <div className="grid md:grid-cols-3 gap-8 mb-8">
                     <div className="md:col-span-2 bg-card p-6 rounded-2xl border border-border min-h-[400px]">
-                        <div className="flex justify-between items-center mb-4">
-                            <div className="flex items-center gap-4">
-                                <Image src={selectedCoin.image} alt={selectedCoin.name} width={32} height={32} />
-                                <h2 className="text-2xl font-bold text-white">{selectedCoin.name} ({selectedCoin.symbol.toUpperCase()})</h2>
-                                <Badge variant={selectedCoin.price_change_percentage_24h >= 0 ? "secondary" : "destructive"}>
-                                    {selectedCoin.price_change_percentage_24h >= 0 ? 'Up' : 'Down'} {Math.abs(selectedCoin.price_change_percentage_24h).toFixed(2)}%
-                                </Badge>
-                            </div>
-                            <p className="text-2xl font-bold text-white">{formatCurrency(selectedCoin.current_price)}</p>
-                        </div>
-                        {chartLoading ? (
+                      {selectedCoin && (
+                        <>
+                          <div className="flex justify-between items-center mb-4">
+                              <div className="flex items-center gap-4">
+                                  <Image src={selectedCoin.image} alt={selectedCoin.name} width={32} height={32} />
+                                  <h2 className="text-2xl font-bold text-white">{selectedCoin.name} ({selectedCoin.symbol.toUpperCase()})</h2>
+                                  <Badge variant={selectedCoin.price_change_percentage_24h >= 0 ? "secondary" : "destructive"}>
+                                      {selectedCoin.price_change_percentage_24h >= 0 ? 'Up' : 'Down'} {Math.abs(selectedCoin.price_change_percentage_24h).toFixed(2)}%
+                                  </Badge>
+                              </div>
+                              <p className="text-2xl font-bold text-white">{formatCurrency(selectedCoin.current_price)}</p>
+                          </div>
+                        </>
+                      )}
+                        {chartLoading || (loading && !selectedCoin) ? (
                              <div className="w-full h-[300px] flex items-center justify-center">
                                 <Loader2 className="h-8 w-8 animate-spin text-primary" />
                              </div>
@@ -244,33 +275,41 @@ export default function MarketPage() {
                         )}
                     </div>
                     <div className="bg-card p-6 rounded-2xl border border-border flex flex-col justify-between">
-                        <h3 className="text-xl font-semibold text-white mb-4">Market Stats</h3>
-                        <div className="space-y-4 text-sm">
-                            <div className="flex justify-between items-center">
-                                <span className="text-muted-secondary-text">Market Cap</span>
-                                <span className="font-medium text-white">{formatLargeNumber(selectedCoin.market_cap)}</span>
-                            </div>
-                            <div className="flex justify-between items-center">
-                                <span className="text-muted-secondary-text">24h Volume</span>
-                                <span className="font-medium text-white">{formatLargeNumber(selectedCoin.total_volume)}</span>
-                            </div>
-                            <div className="flex justify-between items-center">
-                                <span className="text-muted-secondary-text">24h Change</span>
-                                <span className={cn("font-medium", selectedCoin.price_change_percentage_24h >= 0 ? 'text-teal-accent' : 'text-destructive')}>
-                                    {selectedCoin.price_change_percentage_24h.toFixed(2)}%
-                                </span>
-                            </div>
-                            <div className="flex justify-between items-center">
-                                <span className="text-muted-secondary-text">Symbol</span>
-                                <span className="font-medium text-white">{selectedCoin.symbol.toUpperCase()}</span>
-                            </div>
+                      {selectedCoin ? (
+                        <>
+                          <h3 className="text-xl font-semibold text-white mb-4">Market Stats</h3>
+                          <div className="space-y-4 text-sm">
+                              <div className="flex justify-between items-center">
+                                  <span className="text-muted-secondary-text">Market Cap</span>
+                                  <span className="font-medium text-white">{formatLargeNumber(selectedCoin.market_cap)}</span>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                  <span className="text-muted-secondary-text">24h Volume</span>
+                                  <span className="font-medium text-white">{formatLargeNumber(selectedCoin.total_volume)}</span>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                  <span className="text-muted-secondary-text">24h Change</span>
+                                  <span className={cn("font-medium", selectedCoin.price_change_percentage_24h >= 0 ? 'text-teal-accent' : 'text-destructive')}>
+                                      {selectedCoin.price_change_percentage_24h.toFixed(2)}%
+                                  </span>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                  <span className="text-muted-secondary-text">Symbol</span>
+                                  <span className="font-medium text-white">{selectedCoin.symbol.toUpperCase()}</span>
+                              </div>
+                          </div>
+                          <Button className="w-full mt-6 bg-primary/90 hover:bg-primary">Trade {selectedCoin.symbol.toUpperCase()}</Button>
+                        </>
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center">
+                           <Loader2 className="h-8 w-8 animate-spin text-primary" />
                         </div>
-                        <Button className="w-full mt-6 bg-primary/90 hover:bg-primary">Trade {selectedCoin.symbol.toUpperCase()}</Button>
+                      )}
                     </div>
                 </div>
             ) : (
                  <div className="w-full h-[400px] flex items-center justify-center bg-card rounded-2xl border border-border mb-8">
-                    {loading ? <Loader2 className="h-10 w-10 animate-spin text-primary" /> : <p>No coins found.</p>}
+                    <p>No coins found.</p>
                  </div>
             )}
 
@@ -282,7 +321,7 @@ export default function MarketPage() {
                     placeholder="Search for a coin..."
                     className="pl-10 bg-card border-border"
                     value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
+                    onChange={handleSearchChange}
                 />
             </div>
 
@@ -304,7 +343,7 @@ export default function MarketPage() {
                     {loading ? (
                         Array.from({ length: 10 }).map((_, index) => (
                             <TableRow key={index} className="border-b-border/50">
-                                <TableCell colSpan={8} className="text-center h-20">
+                                <TableCell colSpan={8} className="h-16 text-center">
                                     {index === 4 && <Loader2 className="mx-auto h-6 w-6 animate-spin text-primary" />}
                                 </TableCell>
                             </TableRow>
@@ -321,7 +360,7 @@ export default function MarketPage() {
                                 <Star className="h-4 w-4 text-muted-foreground" />
                             </Button>
                         </TableCell>
-                        <TableCell className="font-medium text-muted-secondary-text">{(page - 1) * coinsPerPage + index + 1}</TableCell>
+                        <TableCell className="font-medium text-muted-secondary-text">{searchQuery ? coin.market_cap_rank || '-' : (page - 1) * coinsPerPage + index + 1}</TableCell>
                         <TableCell>
                         <div className="flex items-center gap-3">
                             <Image src={coin.image} alt={coin.name} width={24} height={24} />
