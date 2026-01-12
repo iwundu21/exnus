@@ -9,7 +9,7 @@ export default function ProtocolDocPage() {
   return (
     <div className="flex flex-col min-h-dvh">
       <Header />
-      <main className="flex-1">
+      <main className="flex-1 py-12">
         <Section id="protocol-doc-page">
           <div className="container mx-auto px-4 max-w-4xl">
             <Button
@@ -150,42 +150,32 @@ export default function ProtocolDocPage() {
 
                 <div className="my-8 p-6 bg-card border border-border rounded-2xl not-prose">
                     <h4 className="font-semibold text-center text-white mb-6">Smart Contract Security Approach</h4>
-                    <div className="grid grid-cols-2 gap-x-8 gap-y-12 sm:grid-cols-5 my-12">
-                        <div className="hidden sm:block"></div>
-                        <div className="text-center text-xs col-span-2 sm:col-span-1">
+                    <div className="grid grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-3 text-center text-xs">
+                        <div className="sm:col-start-2">
                             <h5 className="font-semibold text-white">Formal Verification</h5>
                             <p className="text-muted-secondary-text">Mathematical proof of contract correctness.</p>
                         </div>
-                        <div className="hidden sm:block"></div>
-                         <div className="hidden sm:block"></div>
-                    </div>
-                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 items-center">
-                        <div className="text-center sm:text-right text-xs">
+                        <div className="sm:col-start-1 text-center sm:text-right">
                              <h5 className="font-semibold text-white">Fail-Safe Controls</h5>
                             <p className="text-muted-secondary-text">Emergency pauses to mitigate active threats.</p>
                         </div>
-
-                        <div className="flex items-center justify-center">
-                            <div className="relative z-10 flex flex-col items-center justify-center w-32 h-32 rounded-full bg-card border-2 border-primary shadow-lg shadow-primary/20">
-                                <Shield className="w-8 h-8 text-primary mb-2"/>
-                                <h5 className="font-bold text-white text-center">Secure Core</h5>
-                                <p className="text-xs text-primary-paragraph-text text-center">Exnus Smart Contracts</p>
+                        <div className="row-start-2">
+                             <div className="flex items-center justify-center my-4 sm:my-0">
+                                <div className="relative z-10 flex flex-col items-center justify-center w-32 h-32 rounded-full bg-card border-2 border-primary shadow-lg shadow-primary/20">
+                                    <Shield className="w-8 h-8 text-primary mb-2"/>
+                                    <h5 className="font-bold text-white text-center">Secure Core</h5>
+                                    <p className="text-xs text-primary-paragraph-text text-center">Exnus Smart Contracts</p>
+                                </div>
                             </div>
                         </div>
-                        
-                        <div className="text-center sm:text-left text-xs">
+                        <div className="sm:col-start-3 text-center sm:text-left">
                            <h5 className="font-semibold text-white">Sybil Attack Prevention</h5>
                             <p className="text-muted-secondary-text">Mechanisms to prevent fake identity exploits.</p>
                         </div>
-                    </div>
-                     <div className="grid grid-cols-2 gap-x-8 gap-y-12 sm:grid-cols-5 mt-12">
-                        <div className="hidden sm:block"></div>
-                        <div className="text-center text-xs col-span-2 sm:col-span-1">
-                            <h5 className="font-semibold text-white">Third-Party Audits</h5>
+                        <div className="sm:col-start-2">
+                             <h5 className="font-semibold text-white">Third-Party Audits</h5>
                             <p className="text-muted-secondary-text">Identifying vulnerabilities before deployment.</p>
                         </div>
-                        <div className="hidden sm:block"></div>
-                         <div className="hidden sm:block"></div>
                     </div>
                 </div>
 
