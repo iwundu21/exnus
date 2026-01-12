@@ -1,9 +1,11 @@
+
 import { Header } from "@/components/landing/header";
 import { Footer } from "@/components/landing/footer";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { ArrowLeft, Check, Shield, Layers, Database, Network, GitCommit, Users, Vote as VoteIcon, Lock, Award, BookOpen as DocsIcon, BrainCircuit, PieChart, BarChart, Percent, Calendar, Unlock, Users2, Rocket } from "lucide-react";
 import { Section } from "@/components/landing/section";
+import { cn } from "@/lib/utils";
 
 const allocations = [
     { name: 'Staking Rewards', percentage: 68.12, color: 'text-primary' },
@@ -21,7 +23,7 @@ export default function TokenomicsPage() {
   return (
     <div className="flex flex-col min-h-dvh">
       <Header />
-      <main className="flex-1 py-12">
+      <main className="flex-1 pt-8 pb-12">
         <Section id="tokenomics-page">
           <div className="container mx-auto px-4 max-w-4xl">
             <Button
@@ -147,3 +149,5 @@ export default function TokenomicsPage() {
     </div>
   );
 }
+
+    
