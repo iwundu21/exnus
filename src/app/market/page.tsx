@@ -162,7 +162,7 @@ export default function MarketPage() {
       clearTimeout(handler);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchQuery, fetchSearchData]);
+  }, [searchQuery]);
 
 
   useEffect(() => {
@@ -319,7 +319,11 @@ export default function MarketPage() {
                                   <span className="font-medium text-white">{selectedCoin.symbol.toUpperCase()}</span>
                               </div>
                           </div>
-                          <Button className="w-full mt-6 bg-primary/90 hover:bg-primary">Trade {selectedCoin.symbol.toUpperCase()}</Button>
+                          <Button asChild className="w-full mt-6 bg-primary/90 hover:bg-primary">
+                            <Link href={`https://jup.ag/swap/USDC-${selectedCoin.symbol.toUpperCase()}`} target="_blank" rel="noopener noreferrer">
+                                Trade {selectedCoin.symbol.toUpperCase()}
+                            </Link>
+                          </Button>
                         </>
                       )}
                     </div>
