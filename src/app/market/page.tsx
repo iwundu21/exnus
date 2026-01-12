@@ -146,8 +146,8 @@ export default function MarketPage() {
     if (!searchQuery) {
         fetchPaginatedData(page);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [page, fetchPaginatedData]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [page, searchQuery]);
   
   useEffect(() => {
     // This effect handles search queries with a debounce
@@ -155,9 +155,6 @@ export default function MarketPage() {
       if (searchQuery) {
         setPage(1); // Reset page to 1 for searches
         fetchSearchData(searchQuery);
-      } else if (coins.length === 0 && !loading) {
-        // If search is cleared and there are no coins, fetch page 1
-        fetchPaginatedData(1);
       }
     }, 500); // Debounce API calls
 
@@ -422,7 +419,7 @@ export default function MarketPage() {
                     Previous
                 </Button>
                 <span className="text-muted-foreground">Page {page}</span>
-                <Button variant="outline" onClick={() => setPage(p => p + 1)} disabled={!!searchQuery || loading}>
+                <Button variant="outline" onClick={() => setPage(p => p + 1)} disabled={!!searchQuery || loading || coins.length < coinsPerPage}>
                     Next
                     <ChevronRight className="h-4 w-4 ml-2" />
                 </Button>
@@ -434,5 +431,3 @@ export default function MarketPage() {
     </div>
   );
 }
-
-    
