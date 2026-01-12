@@ -28,15 +28,15 @@ export function AnimatedBackground() {
           @keyframes move-blob-${b.id} {
             0% { 
               transform: translate(${b.x - 50}vw, ${b.y - 50}vh) scale(1.2) rotate(0deg); 
-              opacity: 0.15;
+              opacity: 0.1;
             }
             50% { 
               transform: translate(${Math.random() * 50 - 25}vw, ${Math.random() * 50 - 25}vh) scale(${Math.random() * 0.6 + 0.9}) rotate(${Math.random() * 180 - 90}deg);
-              opacity: 0.25;
+              opacity: 0.15;
             }
             100% { 
               transform: translate(${b.x - 50}vw, ${b.y - 50}vh) scale(1.2) rotate(360deg); 
-              opacity: 0.15;
+              opacity: 0.1;
             }
           }
         `}</style>
@@ -54,7 +54,7 @@ export function AnimatedBackground() {
               backgroundColor: b.color,
               animation: `move-blob-${b.id} ${b.duration}s ${b.delay}s linear infinite`,
               filter: 'blur(250px)',
-              opacity: 0.15,
+              opacity: 0.1,
             }}
           />
         ))}
