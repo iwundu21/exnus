@@ -244,6 +244,17 @@ export default function ProtocolDocPage() {
                     <li><strong>Automated Payouts:</strong> Rewards are distributed automatically through smart contracts on the Solana blockchain, ensuring timely and secure token transfers without manual intervention.</li>
                     <li><strong>Bonus Incentives:</strong> Periodic reward multipliers and special grants are issued to recognize exceptional contributions or to incentivize participation during critical development phases.</li>
                 </ul>
+                
+                <h4 className="text-lg font-semibold text-white mt-6 mb-3">Reward Calculation Formula</h4>
+                <div className="my-6 p-6 bg-card border border-border rounded-lg text-left font-mono text-sm text-primary-paragraph-text">
+                    <p>UserReward = Σ (Contribution_i * Weight_i * ImpactFactor_i) * StakingMultiplier</p>
+                    <div className="mt-4 pl-4 border-l-2 border-border space-y-2 text-xs">
+                        <p><strong className="text-white">Contribution_i:</strong> A quantifiable measure of a single contribution (e.g., lines of code, number of posts).</p>
+                        <p><strong className="text-white">Weight_i:</strong> A governance-defined weight for each contribution type (e.g., Development=1.5, Community=1.0).</p>
+                        <p><strong className="text-white">ImpactFactor_i:</strong> A metric assessing the quality and impact, potentially derived from community reputation or AI analysis.</p>
+                        <p><strong className="text-white">StakingMultiplier:</strong> A bonus multiplier based on the amount and duration of a user's staked tokens.</p>
+                    </div>
+                </div>
 
                 <h3 className="text-xl font-semibold text-white mt-6 mb-3">Creating a Positive Feedback Loop</h3>
                 <p className="text-base text-primary-paragraph-text leading-relaxed">
