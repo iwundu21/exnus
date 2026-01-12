@@ -250,6 +250,29 @@ export default function ProtocolDocPage() {
                 By rewarding meaningful participation, Exnus cultivates a self-reinforcing cycle where engaged users are motivated to contribute more, attracting new members and accelerating ecosystem growth. This approach not only benefits individual users through token earnings but also enhances the overall health and innovation capacity of the network.
                 </p>
 
+                <h2 className="text-2xl font-semibold text-white mt-8 mb-4">Solana Integration</h2>
+                <p className="text-base text-primary-paragraph-text leading-relaxed">
+                The Exnus protocol’s integration with the Solana blockchain is a strategic choice that enhances its performance, security, and scalability within the ecosystem. Solana’s cutting-edge technology provides the foundational infrastructure that enables Exnus to deliver a seamless and efficient user experience.
+                </p>
+                <h3 className="text-xl font-semibold text-white mt-6 mb-3">Benefits of Solana Integration</h3>
+                <ul className="list-disc pl-5 space-y-2 text-primary-paragraph-text">
+                  <li><strong>High Throughput and Low Latency:</strong> Solana’s architecture supports over 65,000 transactions per second (TPS) with sub-second finality, allowing Exnus to process reward distributions, staking operations, and governance votes rapidly and without bottlenecks.</li>
+                  <li><strong>Low Transaction Costs:</strong> Minimal gas fees on Solana make frequent user interactions economically viable, encouraging active participation without prohibitive costs.</li>
+                  <li><strong>Robust Security Model:</strong> Solana’s Proof of History (PoH) combined with Proof of Stake (PoS) consensus ensures a secure and decentralized environment that safeguards user assets and protocol integrity.</li>
+                  <li><strong>Interoperability and Composability:</strong> By building on Solana, Exnus integrates with leading platforms like Realms for governance. This allows us to leverage Realms' secure, battle-tested, and feature-rich framework for DAO operations, providing our users with a trusted and powerful governance experience from day one.</li>
+                </ul>
+                <h3 className="text-xl font-semibold text-white mt-6 mb-3">Technical Integration Details</h3>
+                <ul className="list-disc pl-5 space-y-2 text-primary-paragraph-text">
+                  <li><strong>Smart Contract Deployment:</strong> Exnus smart contracts are written in Rust and deployed on Solana’s Sealevel runtime, which supports parallel transaction processing for enhanced scalability.</li>
+                  <li><strong>Token Standards:</strong> The native Exnus token adheres to Solana’s SPL token standard, ensuring compatibility with wallets, exchanges, and DeFi platforms.</li>
+                  <li><strong>Oracles and Off-Chain Data:</strong> Solana-compatible oracles facilitate secure off-chain data feeds, enabling accurate tracking of user contributions and external metrics essential for reward calculations.</li>
+                  <li><strong>Cross-Program Invocations (CPI):</strong> Exnus utilizes Solana’s CPI feature to interact with other on-chain programs, such as the Realms governance contracts, enabling modular functionality and extensibility.</li>
+                </ul>
+                <h3 className="text-xl font-semibold text-white mt-6 mb-3">Impact on User Experience</h3>
+                <p className="text-base text-primary-paragraph-text leading-relaxed">
+                By leveraging Solana, Exnus offers users fast, cost-effective, and reliable interactions with the protocol. This integration removes common barriers such as high fees and slow confirmations, making participation in rewarding, staking, and governance processes smooth and accessible.
+                </p>
+
             </div>
           </div>
         </Section>
