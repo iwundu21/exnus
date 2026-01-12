@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useState, useEffect, useMemo, useCallback } from 'react';
 import { Header } from "@/components/landing/header";
 import { Footer } from "@/components/landing/footer";
 import { Button } from "@/components/ui/button";
@@ -29,7 +29,7 @@ type CryptoData = {
   market_cap_rank: number;
 };
 
-type ChartData = {
+type ChartDataResponse = {
     prices: [number, number][];
 }
 
@@ -85,7 +85,7 @@ export default function MarketPage() {
     };
   }, [searchQuery]);
   
-  // Data fetching effect
+  // Unified Data fetching effect
   useEffect(() => {
     const fetchData = async () => {
       setLoading(true);
@@ -118,7 +118,7 @@ export default function MarketPage() {
         setCoins(fetchedCoins);
         if (fetchedCoins.length > 0) {
             // Automatically select the first coin if there's no selection or if it's a new search/page
-            if (!selectedCoin || (selectedCoin && !fetchedCoins.find(c => c.id === selectedCoin.id))) {
+            if (!selectedCoin || !fetchedCoins.some(c => c.id === selectedCoin.id)) {
                  setSelectedCoin(fetchedCoins[0]);
             }
         } else {
@@ -154,7 +154,7 @@ export default function MarketPage() {
          if (!response.ok) {
           throw new Error('Failed to fetch chart data');
         }
-        const data: ChartData = await response.json();
+        const data: ChartDataResponse = await response.json();
         const formattedChartData = data.prices.map(price => ({
           time: new Date(price[0]).toLocaleDateString(),
           value: price[1]
@@ -169,7 +169,7 @@ export default function MarketPage() {
     };
     
     fetchChartData(selectedCoin.id);
-  }, [selectedCoin]);
+  }, [selectedCoin?.id]);
 
 
   const chartConfig = useMemo(() => selectedCoin ? {
@@ -179,10 +179,10 @@ export default function MarketPage() {
     },
   } : {}, [selectedCoin]);
   
-  const handleCoinSelect = (coin: CryptoData) => {
+  const handleCoinSelect = useCallback((coin: CryptoData) => {
     setSelectedCoin(coin);
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
+  }, []);
   
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
       setSearchQuery(e.target.value);
@@ -211,9 +211,9 @@ export default function MarketPage() {
 
             <div className="grid md:grid-cols-3 gap-8 mb-8">
                 <div className="md:col-span-2 bg-card p-6 rounded-2xl border border-border min-h-[400px]">
-                  {!loading && !selectedCoin && !error ? (
+                  {loading && !selectedCoin ? (
                     <div className="w-full h-full flex items-center justify-center">
-                       <p>No coin data available.</p>
+                      <Loader2 className="h-8 w-8 animate-spin text-primary" />
                     </div>
                   ) : selectedCoin ? (
                     <>
@@ -267,15 +267,15 @@ export default function MarketPage() {
                       )}
                     </>
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center">
-                      <Loader2 className="h-8 w-8 animate-spin text-primary" />
+                     <div className="w-full h-full flex items-center justify-center">
+                       <p>No coin selected.</p>
                     </div>
                   )}
                 </div>
                 <div className="bg-card p-6 rounded-2xl border border-border flex flex-col justify-between min-h-[400px]">
-                  {!loading && !selectedCoin ? (
+                  {loading && !selectedCoin ? (
                      <div className="w-full h-full flex items-center justify-center">
-                       <p>No stats available.</p>
+                       <Loader2 className="h-8 w-8 animate-spin text-primary" />
                     </div>
                   ) : selectedCoin ? (
                     <>
@@ -308,7 +308,7 @@ export default function MarketPage() {
                     </>
                   ) : (
                     <div className="w-full h-full flex items-center justify-center">
-                       <Loader2 className="h-8 w-8 animate-spin text-primary" />
+                       <p>No stats available.</p>
                     </div>
                   )}
                 </div>
@@ -343,7 +343,7 @@ export default function MarketPage() {
                 <TableBody>
                     {loading ? (
                         Array.from({ length: 10 }).map((_, index) => (
-                            <TableRow key={index} className="border-b-border/50 h-16">
+                            <TableRow key={index} className="border-b-border/50 h-[68px]">
                                 <TableCell colSpan={8}>
                                     {index === 4 && <Loader2 className="mx-auto h-6 w-6 animate-spin text-primary" />}
                                 </TableCell>
@@ -420,3 +420,5 @@ export default function MarketPage() {
     </div>
   );
 }
+
+    
