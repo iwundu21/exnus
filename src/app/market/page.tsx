@@ -33,16 +33,6 @@ type ChartDataResponse = {
     prices: [number, number][];
 }
 
-type SearchResult = {
-    id: string;
-    name: string;
-    api_symbol: string;
-    symbol: string;
-    market_cap_rank: number;
-    thumb: string;
-    large: string;
-}
-
 const formatCurrency = (value: number) => {
     return new Intl.NumberFormat('en-US', {
       style: 'currency',
@@ -92,30 +82,22 @@ export default function MarketPage() {
       setError(null);
       
       try {
-        let fetchedCoins: CryptoData[] = [];
-        if (debouncedSearchQuery) {
-          // --- Search Logic ---
-          const searchResponse = await fetch(`https://api.coingecko.com/api/v3/search?query=${debouncedSearchQuery}`);
-          if (!searchResponse.ok) throw new Error('Failed to search coins.');
-          const searchData: { coins: SearchResult[] } = await searchResponse.json();
-          const coinIds = searchData.coins.slice(0, 50).map(c => c.id);
+        const params = new URLSearchParams({
+            page: String(page),
+            limit: String(COINS_PER_PAGE),
+            query: debouncedSearchQuery
+        });
 
-          if (coinIds.length > 0) {
-            const marketUrl = `https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&sparkline=false&ids=${coinIds.join(',')}`;
-            const marketResponse = await fetch(marketUrl);
-            if (!marketResponse.ok) throw new Error('Failed to fetch market data for search results.');
-            fetchedCoins = await marketResponse.json();
-          }
-
-        } else {
-          // --- Pagination Logic ---
-          const url = `https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&sparkline=false&per_page=${COINS_PER_PAGE}&page=${page}`;
-          const response = await fetch(url);
-          if (!response.ok) throw new Error('Failed to fetch coin data.');
-          fetchedCoins = await response.json();
+        const response = await fetch(`/api/coins?${params.toString()}`);
+        if (!response.ok) {
+            const errorData = await response.json();
+            throw new Error(errorData.error || 'Failed to fetch coin data.');
         }
+
+        const fetchedCoins: CryptoData[] = await response.json();
         
         setCoins(fetchedCoins);
+
         if (fetchedCoins.length > 0) {
             // Automatically select the first coin if there's no selection or if it's a new search/page
             if (!selectedCoin || !fetchedCoins.some(c => c.id === selectedCoin.id)) {
