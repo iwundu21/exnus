@@ -17,6 +17,17 @@ const XLogo = () => (
   </svg>
 );
 
+const DiscordLogo = () => (
+    <svg 
+        className="h-5 w-5" 
+        viewBox="0 0 248 248" 
+        fill="none" 
+        xmlns="http://www.w3.org/2000/svg"
+    >
+        <path d="M209.737 38.2627C191.957 29.5847 172.502 23.3631 152.014 19.8291C151.294 21.2827 150.556 22.8099 149.836 24.3219C133.562 21.4119 116.892 21.4119 100.618 24.3219C99.8979 22.7947 99.1603 21.2827 98.4403 19.8291C77.9522 23.3631 58.4975 29.5847 40.7175 38.2779C6.61839 88.0247 -4.13361 135.766 1.40559 182.493C29.0839 203.743 56.2463 215.195 83.4239 222.184C85.4919 218.847 87.4123 215.378 89.1719 211.795C81.0831 209.309 73.3411 206.287 65.9463 202.775C67.6323 201.815 69.2815 200.824 70.8831 199.796C101.431 213.56 138.569 213.56 169.117 199.796C170.719 200.824 172.368 201.815 174.054 202.775C166.659 206.287 158.917 209.309 150.828 211.795C152.588 215.378 154.508 218.847 156.576 222.184C183.754 215.195 210.916 203.743 238.595 182.493C244.516 131.811 232.053 84.1487 209.737 38.2627ZM82.4575 163.64C74.8967 163.64 68.9663 157.252 68.9663 149.208C68.9663 141.148 74.9271 134.775 82.4575 134.775C89.9879 134.775 95.9335 141.163 95.8967 149.208C95.8967 157.252 89.9879 163.64 82.4575 163.64ZM157.542 163.64C149.982 163.64 144.051 157.252 144.051 149.208C144.051 141.148 150.012 134.775 157.542 134.775C165.073 134.775 171.018 141.163 170.982 149.208C170.982 157.252 165.073 163.64 157.542 163.64Z" fill="currentColor"/>
+    </svg>
+);
+
 
 export function Footer() {
   return (
@@ -72,6 +83,9 @@ export function Footer() {
           <div className="flex items-center gap-4">
             <a href="https://x.com/exnusprotocol" target="_blank" rel="noopener noreferrer" className="text-muted-secondary-text hover:text-white transition-colors">
               <XLogo />
+            </a>
+            <a href="#" target="_blank" rel="noopener noreferrer" className="text-muted-secondary-text hover:text-white transition-colors">
+                <DiscordLogo />
             </a>
             <a href="#" target="_blank" rel="noopener noreferrer" className="text-muted-secondary-text hover:text-white transition-colors">
               <Github className="h-5 w-5" />
