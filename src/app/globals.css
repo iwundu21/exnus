@@ -4,35 +4,39 @@
 
 @layer base {
   :root {
-    --background: 158 71% 8%; /* #052A1B */
-    --foreground: 147 72% 83%; /* #B3F5D1 */
+    --background: 220 39% 5%; /* #0B0F1A */
+    --foreground: 220 14% 90%; /* #E5E7EB */
     
-    --card: 159 70% 16%;
-    --card-foreground: 147 72% 83%;
+    --card: 222 47% 11%; /* #111827 */
+    --card-foreground: 220 14% 90%;
     
-    --popover: 159 70% 12%;
-    --popover-foreground: 147 72% 83%;
+    --popover: 222 47% 11%;
+    --popover-foreground: 220 14% 90%;
     
-    --primary: 147 100% 50%; /* #00FF6A */
-    --primary-foreground: 159 70% 10%;
+    --primary: 196 95% 59%; /* #38BDF8 - Teal/Cyan */
+    --primary-foreground: 220 39% 5%;
     
-    --secondary: 159 70% 20%;
-    --secondary-foreground: 147 100% 50%;
+    --secondary: 259 92% 66%; /* #8B5CF6 - Purple */
+    --secondary-foreground: 220 14% 90%;
     
-    --muted: 159 70% 20%;
-    --muted-foreground: 147 28% 62%; /* #7BC293 */
+    --muted: 220 9% 45%; /* #6B7280 */
+    --muted-foreground: 220 14% 71%; /* #9CA3AF */
     
-    --accent: 159 70% 24%;
-    --accent-foreground: 147 100% 50%;
+    --accent: 222 47% 15%; /* Lighter card/hover */
+    --accent-foreground: 220 14% 90%;
     
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
     
-    --border: 147 100% 30%;
-    --input: 147 100% 30%;
-    --ring: 147 100% 50%;
-    
-    --radius: 0.5rem;
+    --border: 222 47% 15%;
+    --input: 222 47% 15%;
+    --ring: 196 95% 59%;
+
+    --gold: 42 75% 57%; /* #E3B341 */
+    --teal: 173 53% 57%; /* #4FD1C5 */
+    --cyan: 196 95% 59%; /* #38BDF8 */
+    --purple: 259 92% 66%; /* #8B5CF6 */
+    --lavender: 255 92% 76%; /* #A78BFA */
   }
 }
 
@@ -49,12 +53,26 @@
 }
 
 @layer components {
-  .neon-glow {
-    @apply transition-all duration-300;
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
   }
-  .neon-glow:hover {
-    box-shadow: 0 0 5px hsl(var(--primary)),
-                0 0 10px hsl(var(--primary) / 0.7),
-                0 0 15px hsl(var(--primary) / 0.5);
+
+  .gradient-border-button {
+    @apply relative bg-background border-transparent rounded-full;
   }
+
+  .gradient-border-button::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border-radius: inherit;
+    @apply bg-gradient-to-r from-purple-500 to-lavender-500;
+    transition: all 0.3s ease;
+  }
+  
+  .gradient-border-button:hover::before {
+    filter: brightness(1.2) drop-shadow(0 0 5px hsl(var(--purple) / 0.5));
+  }
+
 }

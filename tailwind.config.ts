@@ -48,6 +48,17 @@ export default {
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
+        gold: 'hsl(var(--gold))',
+        teal: 'hsl(var(--teal))',
+        cyan: 'hsl(var(--cyan))',
+        purple: {
+          DEFAULT: 'hsl(var(--purple))',
+          500: 'hsl(var(--purple))',
+        },
+        lavender: {
+          DEFAULT: 'hsl(var(--lavender))',
+          500: 'hsl(var(--lavender))',
+        },
         chart: {
           '1': 'hsl(var(--chart-1))',
           '2': 'hsl(var(--chart-2))',

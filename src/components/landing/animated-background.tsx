@@ -5,16 +5,18 @@ import { useState, useEffect } from 'react';
 const PARTICLE_COUNT = 75;
 
 export function AnimatedBackground() {
-  const [particles, setParticles] = useState<Array<{ id: number; x: number; y: number; size: number; duration: number; delay: number }>>([]);
+  const [particles, setParticles] = useState<Array<{ id: number; x: number; y: number; size: number; duration: number; delay: number; color: string }>>([]);
 
   useEffect(() => {
+    const colors = ['#4FD1C5', '#38BDF8', '#A78BFA', '#8B5CF6'];
     const newParticles = Array.from({ length: PARTICLE_COUNT }).map((_, i) => ({
       id: i,
       x: Math.random() * 100,
       y: Math.random() * 100,
       size: Math.random() * 2.5 + 1,
-      duration: Math.random() * 15 + 15,
-      delay: Math.random() * -30,
+      duration: Math.random() * 15 + 20,
+      delay: Math.random() * -40,
+      color: colors[Math.floor(Math.random() * colors.length)],
     }));
     setParticles(newParticles);
   }, []);
@@ -24,27 +26,31 @@ export function AnimatedBackground() {
       {particles.map((p) => (
         <style key={`style-${p.id}`}>{`
           @keyframes drift-${p.id} {
-            0% { transform: translate(0, 0); opacity: ${Math.random() * 0.3 + 0.1}; }
-            100% { transform: translate(${Math.random() * 40 - 20}vw, ${Math.random() * 30 - 15}vh); opacity: 0; }
+            0% { transform: translate(0, 0) scale(1); opacity: ${Math.random() * 0.2 + 0.1}; }
+            50% { opacity: ${Math.random() * 0.3 + 0.2}; }
+            100% { transform: translate(${Math.random() * 30 - 15}vw, ${Math.random() * 30 - 15}vh) scale(${Math.random() * 0.5 + 0.5}); opacity: 0; }
           }
         `}</style>
       ))}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#052A1B] via-[#0B3D2E] to-background" />
+      <div className="absolute inset-0 bg-background" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#0A0D14] via-transparent to-transparent" />
       {particles.map((p) => (
         <div
           key={p.id}
-          className="absolute rounded-full bg-primary"
+          className="absolute rounded-full"
           style={{
             left: `${p.x}%`,
             top: `${p.y}%`,
             width: `${p.size}px`,
             height: `${p.size}px`,
+            backgroundColor: p.color,
             animation: `drift-${p.id} ${p.duration}s ${p.delay}s linear infinite`,
             animationFillMode: 'forwards',
+            filter: 'blur(1px)'
           }}
         />
       ))}
-       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,_transparent_40%,_hsl(var(--background))_90%)]" />
+       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,_transparent_50%,_hsl(var(--background))_80%)]" />
     </div>
   );
 }

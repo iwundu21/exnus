@@ -33,30 +33,30 @@ export function Header() {
     <header
       className={cn(
         'sticky top-0 z-50 w-full transition-all duration-300',
-        scrolled || mobileMenuOpen ? 'bg-background/80 backdrop-blur-lg border-b border-primary/10' : 'bg-transparent'
+        scrolled || mobileMenuOpen ? 'bg-background/80 backdrop-blur-lg border-b border-border' : 'bg-transparent'
       )}
     >
       <div className="container mx-auto flex h-20 items-center justify-between px-4">
-        <Link href="/#home" className="flex items-center gap-2 text-xl font-bold text-primary">
-          <Gem className="h-6 w-6" />
-          <span className='font-headline'>Exnus</span>
+        <Link href="/#home" className="flex items-center gap-2 text-xl font-bold">
+          <Gem className="h-6 w-6 text-gold" />
+          <span className='font-headline text-foreground'>Exnus</span>
         </Link>
         <nav className="hidden md:flex items-center space-x-1">
           {navItems.map((item) => (
             <Link
               key={item.name}
               href={item.href}
-              className="px-4 py-2 text-sm font-medium text-foreground/80 hover:text-primary transition-colors rounded-full"
+              className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-full"
             >
               {item.name}
             </Link>
           ))}
         </nav>
         <div className='flex items-center gap-2'>
-          <Button asChild className="hidden md:flex rounded-full border border-primary bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground neon-glow h-10 px-6">
+          <Button asChild className="hidden md:flex gradient-border-button text-white hover:bg-background/80 h-10 px-6">
             <a href="/#join">Join</a>
           </Button>
-          <Button onClick={toggleMobileMenu} variant="ghost" size="icon" className="md:hidden text-primary">
+          <Button onClick={toggleMobileMenu} variant="ghost" size="icon" className="md:hidden text-foreground">
             {mobileMenuOpen ? <X /> : <Menu />}
           </Button>
         </div>
@@ -69,12 +69,12 @@ export function Header() {
                 key={item.name}
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="px-4 py-2 text-md font-medium text-foreground/80 hover:text-primary transition-colors rounded-full"
+                className="px-4 py-2 text-md font-medium text-muted-foreground hover:text-foreground transition-colors rounded-full"
               >
                 {item.name}
               </Link>
             ))}
-            <Button asChild className="rounded-full border border-primary bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground neon-glow w-4/5">
+            <Button asChild className="gradient-border-button text-white hover:bg-background/80 w-4/5">
                 <a href="/#join" onClick={() => setMobileMenuOpen(false)}>Join</a>
             </Button>
           </nav>

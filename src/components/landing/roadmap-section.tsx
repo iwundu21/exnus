@@ -7,11 +7,11 @@ export function RoadmapSection() {
   return (
     <Section id="roadmap">
       <div className="text-center">
-        <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4 font-headline">Roadmap</h2>
-        <p className="max-w-3xl mx-auto text-lg text-foreground/80 mb-8">
+        <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 font-headline">Roadmap</h2>
+        <p className="max-w-3xl mx-auto text-lg text-muted-foreground mb-8">
           Our journey towards a fully decentralized and autonomous collaboration layer.
         </p>
-        <Button size="lg" asChild className="rounded-full bg-primary/10 border border-primary text-primary hover:bg-primary hover:text-primary-foreground neon-glow">
+        <Button size="lg" asChild className="gradient-border-button text-white hover:bg-background/80">
           <Link href="/roadmap">
             View Full Roadmap
             <ArrowRight className="ml-2 h-5 w-5" />
