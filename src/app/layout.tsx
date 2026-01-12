@@ -4,7 +4,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { AnimatedBackground } from '@/components/landing/animated-background';
 
 export const metadata: Metadata = {
-  title: 'Exnus Protocol Portal',
+  title: 'Exnus Protocol',
   description: 'The portal for the Exnus Protocol, a new standard for decentralized collaboration.',
 };
 
