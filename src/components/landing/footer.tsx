@@ -70,10 +70,10 @@ export function Footer() {
             &copy; {new Date().getFullYear()} Exnus Protocol. All rights reserved.
           </p>
           <div className="flex items-center gap-4">
-            <a href="#" className="text-muted-secondary-text hover:text-white transition-colors">
+            <a href="https://x.com/exnusprotocol" target="_blank" rel="noopener noreferrer" className="text-muted-secondary-text hover:text-white transition-colors">
               <XLogo />
             </a>
-            <a href="#" className="text-muted-secondary-text hover:text-white transition-colors">
+            <a href="#" target="_blank" rel="noopener noreferrer" className="text-muted-secondary-text hover:text-white transition-colors">
               <Github className="h-5 w-5" />
             </a>
           </div>
