@@ -29,7 +29,7 @@ export function RoadmapSection() {
     <>
       <div className="text-center mb-12">
         <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 font-headline">Roadmap</h2>
-        <p className="max-w-3xl mx-auto text-lg text-primary-paragraph-text">
+        <p className="max-w-3xl mx-auto text-base text-primary-paragraph-text">
           Our journey towards a fully decentralized and autonomous collaboration layer.
         </p>
       </div>

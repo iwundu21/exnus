@@ -38,7 +38,7 @@ export function StakingSection() {
                 <div className="order-1 md:order-2">
                     <div className="flex flex-col gap-4 mb-8">
                         <h2 className="text-3xl md:text-4xl font-bold text-white font-headline">Staking & Yield</h2>
-                        <p className="text-lg text-primary-paragraph-text">
+                        <p className="text-base text-primary-paragraph-text">
                             Align your incentives with the long-term success of the protocol. Staking Exnus tokens not only provides yield but also amplifies your voice in governance.
                         </p>
                     </div>

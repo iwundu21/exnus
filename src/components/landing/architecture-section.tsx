@@ -24,7 +24,7 @@ export function ArchitectureSection() {
         <Section id="architecture">
             <div className="text-center mb-16">
                 <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 font-headline">Technical Architecture</h2>
-                <p className="max-w-3xl mx-auto text-lg text-primary-paragraph-text">
+                <p className="max-w-3xl mx-auto text-base text-primary-paragraph-text">
                     Exnus is a modular protocol built on a high-performance stack to ensure scalability and decentralization.
                 </p>
             </div>

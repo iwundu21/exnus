@@ -9,7 +9,7 @@ export function TokenModelSection() {
        <Orbit className="absolute -bottom-1/4 -left-1/4 w-3/4 h-3/4 text-teal-accent/5 opacity-50 -z-10" strokeWidth={0.5} />
       <div className="text-center mb-12">
         <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 font-headline">The Exnus Token (EXN)</h2>
-        <p className="max-w-3xl mx-auto text-lg text-primary-paragraph-text">
+        <p className="max-w-3xl mx-auto text-base text-primary-paragraph-text">
           EXN is the native utility token that powers the Exnus ecosystem. It is designed to facilitate governance, incentivize contribution, and secure the network.
         </p>
       </div>

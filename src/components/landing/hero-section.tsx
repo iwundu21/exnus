@@ -13,7 +13,7 @@ export function HeroSection() {
           <span className="gradient-text bg-gradient-to-r from-teal-accent to-cyan-accent">Decentralized</span>{' '}
           <span className="gradient-text bg-gradient-to-r from-purple-accent to-lavender-accent">World</span>
         </h1>
-        <p className="max-w-3xl text-lg md:text-xl text-primary-paragraph-text">
+        <p className="max-w-3xl text-base md:text-lg text-primary-paragraph-text">
           A new paradigm for decentralized collaboration, rewarding contribution and fostering collective intelligence on-chain.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 mt-4">

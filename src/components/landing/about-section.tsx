@@ -7,7 +7,7 @@ export function AboutSection() {
       <div className="grid md:grid-cols-2 gap-16 items-center">
         <div>
           <h2 className="text-3xl md:text-4xl font-bold mb-4 font-headline text-primary">Overcoming Web3’s Core Challenges</h2>
-          <p className="text-lg text-primary-paragraph-text mb-8">
+          <p className="text-base text-primary-paragraph-text mb-8">
             Exnus Protocol addresses the critical challenge of coordinating and rewarding value creation in decentralized networks. Traditional models often fail to recognize diverse contributions, leading to misaligned incentives and unsustainable ecosystems.
           </p>
           <div className="space-y-6">

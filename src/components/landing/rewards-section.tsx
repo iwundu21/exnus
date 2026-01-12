@@ -7,7 +7,7 @@ export function RewardsSection() {
         <Section id="rewards">
             <div className="text-center mb-12">
                 <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 font-headline">Rewarding Value Creation</h2>
-                <p className="max-w-3xl mx-auto text-lg text-primary-paragraph-text">
+                <p className="max-w-3xl mx-auto text-base text-primary-paragraph-text">
                     Our dynamic rewards system ensures that value is distributed fairly and effectively to those who build and maintain the protocol.
                 </p>
             </div>
