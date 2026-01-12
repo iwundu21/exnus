@@ -80,6 +80,59 @@ export default function ProtocolDocPage() {
                 <h3 className="text-xl font-semibold text-white mt-6 mb-3">Challenge 5: Lack of User Ownership</h3>
                 <p className="text-base text-primary-paragraph-text leading-relaxed"><strong>Problem:</strong> Users often feel disconnected from the platforms they participate in, reducing their incentive to contribute meaningfully.</p>
                 <p className="text-base text-primary-paragraph-text leading-relaxed"><strong>Exnus Solution:</strong> Through token rewards and staking mechanisms, Exnus fosters a sense of ownership and alignment between individual contributions and the network’s success, promoting long-term commitment.</p>
+
+                <h2 className="text-2xl font-semibold text-white mt-8 mb-4">Technical Architecture</h2>
+                <p className="text-base text-primary-paragraph-text leading-relaxed">
+                The Exnus protocol is engineered with a modular and scalable architecture designed to efficiently manage user contributions, reward calculations, and secure token distribution. Its technical framework ensures high performance, security, and seamless integration with the Solana blockchain.
+                </p>
+                
+                <div className="my-8 p-6 bg-card border border-border rounded-lg">
+                    <h4 className="font-semibold text-center text-white mb-4">Exnus Protocol Architecture</h4>
+                    <div className="space-y-2 text-center text-sm">
+                        <div className="p-2 bg-card-background rounded">User Interaction Layer (Web & Mobile dApps)</div>
+                        <div className="text-2xl">↓</div>
+                        <div className="p-2 bg-card-background rounded">Contribution Tracking (Validates user activities)</div>
+                        <div className="text-2xl">↓</div>
+                        <div className="p-2 bg-card-background rounded">Reward Calculation (Computes rewards dynamically)</div>
+                        <div className="text-2xl">↓</div>
+                        <div className="grid grid-cols-2 gap-4">
+                            <div className="p-2 bg-card-background rounded">Smart Contract Layer (Automated logic on Solana)</div>
+                            <div className="p-2 bg-card-background rounded">Governance (DAO Voting)</div>
+                        </div>
+                        <div className="text-2xl">↓</div>
+                        <div className="p-2 bg-card-background rounded">Solana Blockchain (High-performance L1)</div>
+                        <div className="text-2xl">↓</div>
+                        <div className="grid grid-cols-2 gap-4">
+                           <div className="p-2 bg-card-background rounded">Off-Chain Services (Oracles & Data APIs)</div>
+                           <div className="p-2 bg-card-background rounded">Analytics (Dashboards)</div>
+                        </div>
+                    </div>
+                    <p className="text-xs text-muted-secondary-text text-center mt-4">Diagram: High-level overview of the Exnus technical architecture.</p>
+                </div>
+
+
+                <h3 className="text-xl font-semibold text-white mt-6 mb-3">Core Components</h3>
+                <ul className="list-disc pl-5 space-y-2 text-primary-paragraph-text">
+                  <li><strong>User Contribution Tracking Module:</strong> This module continuously monitors and validates user activities across multiple domains such as development commits, governance votes, and community engagement. It employs cryptographic verification and on-chain/off-chain data aggregation to ensure authenticity and prevent fraudulent claims.</li>
+                  <li><strong>Reward Calculation Engine:</strong> The engine dynamically computes rewards based on predefined metrics that consider the type, frequency, and impact of contributions. It supports configurable parameters allowing the protocol to adapt reward models over time to align with evolving ecosystem goals.</li>
+                  <li><strong>Smart Contract Layer:</strong> Deployed on Solana, the smart contracts automate the distribution of rewards, enforce protocol rules, and manage staking functionalities. The contracts are optimized for low latency and cost-efficiency, leveraging Solana’s Proof of History (PoH) and parallel processing capabilities.</li>
+                  <li><strong>Governance Interface:</strong> A decentralized governance module enables token holders to propose and vote on protocol upgrades, reward adjustments, and ecosystem initiatives, ensuring community-driven development.</li>
+                  <li><strong>Analytics and Reporting Dashboard:</strong> Provides real-time insights into user contributions, reward distributions, staking statistics, and overall network health. Transparency is maintained through accessible on-chain data and user-friendly interfaces.</li>
+                </ul>
+
+                <h3 className="text-xl font-semibold text-white mt-6 mb-3">Integration Layers</h3>
+                <ul className="list-disc pl-5 space-y-2 text-primary-paragraph-text">
+                    <li><strong>Blockchain Layer:</strong> Utilizes Solana’s high-throughput blockchain to ensure secure, fast, and low-cost transaction processing.</li>
+                    <li><strong>Off-Chain Services:</strong> Includes APIs and oracles that facilitate data aggregation, off-chain computations, and integration with external platforms within the ecosystem.</li>
+                    <li><strong>User Interface Layer:</strong> Web and mobile applications that allow users to interact with the protocol, track their contributions, claim rewards, and participate in governance.</li>
+                </ul>
+
+                <h3 className="text-xl font-semibold text-white mt-6 mb-3">Security Measures</h3>
+                <ul className="list-disc pl-5 space-y-2 text-primary-paragraph-text">
+                    <li><strong>Immutable Smart Contract Logic:</strong> Ensures that reward mechanisms cannot be tampered with post-deployment.</li>
+                    <li><strong>Permissioned Access Controls:</strong> Restricts critical functions to authorized entities to prevent unauthorized manipulation.</li>
+                    <li><strong>Automated Auditing Tools:</strong> Continuously monitor transactions and contract interactions to detect anomalies and potential exploits.</li>
+                </ul>
             </div>
           </div>
         </Section>
