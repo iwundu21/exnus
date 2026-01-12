@@ -1,10 +1,12 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, BookOpen } from "lucide-react";
 import Link from 'next/link';
+import { WorldNetworkAnimation } from "./world-network-animation";
 
 export function HeroSection() {
   return (
     <section id="home" className="relative flex items-center justify-center min-h-dvh text-center px-4 overflow-hidden pt-20">
+      <WorldNetworkAnimation />
       <div className="z-10 flex flex-col items-center gap-6">
         <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight text-white font-headline">
           The Incentive Layer for a<br/>
