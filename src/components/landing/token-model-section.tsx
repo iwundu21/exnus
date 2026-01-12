@@ -1,7 +1,10 @@
 import { Section } from "./section";
 import { Circle, Orbit } from "lucide-react";
+import Image from "next/image";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export function TokenModelSection() {
+  const tokenImage = PlaceHolderImages.find(p => p.id === 'token-model-diagram');
   return (
     <Section id="token" className="relative overflow-hidden">
        <Orbit className="absolute -top-1/4 -right-1/4 w-3/4 h-3/4 text-purple-accent/5 opacity-50 -z-10" strokeWidth={0.5} />
@@ -13,28 +16,41 @@ export function TokenModelSection() {
         </p>
       </div>
       <div className="max-w-4xl mx-auto bg-card p-8 rounded-2xl border border-border">
-        <div className="grid md:grid-cols-3 gap-8">
-          <div className="flex flex-col items-center text-center gap-2">
-            <div className="bg-card-background p-3 rounded-full">
-              <Circle className="w-7 h-7 text-lavender-accent" />
+        <div className="grid md:grid-cols-2 gap-8 items-center">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
+              <div className="flex flex-col items-center text-center gap-2">
+                <div className="bg-card-background p-3 rounded-full">
+                  <Circle className="w-7 h-7 text-lavender-accent" />
+                </div>
+                <h3 className="text-xl font-semibold text-white">Governance</h3>
+                <p className="text-primary-paragraph-text text-sm">Propose and vote on protocol changes.</p>
+              </div>
+              <div className="flex flex-col items-center text-center gap-2">
+                <div className="bg-card-background p-3 rounded-full">
+                  <Circle className="w-7 h-7 text-lavender-accent" />
+                </div>
+                <h3 className="text-xl font-semibold text-white">Staking</h3>
+                <p className="text-primary-paragraph-text text-sm">Secure the network and earn rewards.</p>
+              </div>
+              <div className="flex flex-col items-center text-center gap-2">
+                <div className="bg-card-background p-3 rounded-full">
+                  <Circle className="w-7 h-7 text-lavender-accent" />
+                </div>
+                <h3 className="text-xl font-semibold text-white">Incentives</h3>
+                <p className="text-primary-paragraph-text text-sm">Receive rewards for valuable contributions.</p>
+              </div>
             </div>
-            <h3 className="text-xl font-semibold text-white">Governance</h3>
-            <p className="text-primary-paragraph-text text-sm">Propose and vote on protocol changes.</p>
-          </div>
-          <div className="flex flex-col items-center text-center gap-2">
-            <div className="bg-card-background p-3 rounded-full">
-              <Circle className="w-7 h-7 text-lavender-accent" />
+            <div className="relative h-[300px]">
+                {tokenImage && (
+                    <Image
+                        src={tokenImage.imageUrl}
+                        alt={tokenImage.description}
+                        fill
+                        className="object-cover rounded-2xl"
+                        data-ai-hint={tokenImage.imageHint}
+                    />
+                )}
             </div>
-            <h3 className="text-xl font-semibold text-white">Staking</h3>
-            <p className="text-primary-paragraph-text text-sm">Secure the network and earn rewards.</p>
-          </div>
-          <div className="flex flex-col items-center text-center gap-2">
-            <div className="bg-card-background p-3 rounded-full">
-              <Circle className="w-7 h-7 text-lavender-accent" />
-            </div>
-            <h3 className="text-xl font-semibold text-white">Incentives</h3>
-            <p className="text-primary-paragraph-text text-sm">Receive rewards for valuable contributions.</p>
-          </div>
         </div>
       </div>
     </Section>
