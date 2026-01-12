@@ -71,119 +71,101 @@ export default function MarketPage() {
   const [page, setPage] = useState(1);
   const coinsPerPage = 20;
 
-  useEffect(() => {
-    const fetchMarketData = async () => {
-        setLoading(true);
-        try {
-            const url = `https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&sparkline=false&per_page=${coinsPerPage}&page=${page}`;
-            const response = await fetch(url);
-            if (!response.ok) {
-                throw new Error('Failed to fetch coin data');
-            }
-            const data: CryptoData[] = await response.json();
-            setCoins(data);
-            if (!selectedCoin && data.length > 0) {
+  const fetchPaginatedData = useCallback(async (pageToFetch: number) => {
+    setLoading(true);
+    try {
+        const url = `https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&sparkline=false&per_page=${coinsPerPage}&page=${pageToFetch}`;
+        const response = await fetch(url);
+        if (!response.ok) {
+            throw new Error('Failed to fetch coin data');
+        }
+        const data: CryptoData[] = await response.json();
+        setCoins(data);
+        if (data.length > 0) {
+            // Only change selected coin if it's the first load or we're moving pages
+            if (!selectedCoin || page !== pageToFetch) {
                 setSelectedCoin(data[0]);
             }
-        } catch (error) {
-            console.error(error);
-            setCoins([]);
-        } finally {
-            setLoading(false);
         }
-    };
-
-    if (!searchQuery) {
-        fetchMarketData();
+    } catch (error) {
+        console.error(error);
+        setCoins([]);
+    } finally {
+        setLoading(false);
     }
-  }, [page, searchQuery]);
+  }, [selectedCoin, page]);
+
+
+  const fetchSearchData = useCallback(async (query: string) => {
+    if (!query.trim()) {
+        fetchPaginatedData(1); // Fetch first page when search is cleared
+        return;
+    }
+    setLoading(true);
+    setCoins([]);
+    try {
+        const response = await fetch(`https://api.coingecko.com/api/v3/search?query=${query}`);
+        if (!response.ok) {
+            throw new Error('Failed to search coins');
+        }
+        const data: { coins: SearchResult[] } = await response.json();
+        const coinIds = data.coins.slice(0, 50).map(c => c.id); // Limit results to avoid long URLs
+
+        if (coinIds.length === 0) {
+          setCoins([]);
+          setSelectedCoin(null);
+          setLoading(false);
+          return;
+        }
+        
+        const marketUrl = `https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&sparkline=false&ids=${coinIds.join(',')}`;
+        const marketResponse = await fetch(marketUrl);
+          if (!marketResponse.ok) {
+            throw new Error('Failed to fetch market data for search results');
+        }
+        const marketData: CryptoData[] = await marketResponse.json();
+        setCoins(marketData);
+
+        if (marketData.length > 0) {
+          setSelectedCoin(marketData[0]);
+        } else {
+          setSelectedCoin(null);
+        }
+
+    } catch (error) {
+        console.error(error);
+        setCoins([]);
+    } finally {
+        setLoading(false);
+    }
+  }, [fetchPaginatedData]);
+
 
   useEffect(() => {
-    const handleSearch = async () => {
-        if (!searchQuery.trim()) {
-            setPage(1); // Reset to first page when search is cleared
-             // Trigger refetch of paginated data
-            const event = new Event('searchCleared');
-            window.dispatchEvent(event);
-            return;
-        }
-
-        setLoading(true);
-        try {
-            const response = await fetch(`https://api.coingecko.com/api/v3/search?query=${searchQuery}`);
-            if (!response.ok) {
-                throw new Error('Failed to search coins');
-            }
-            const data: { coins: SearchResult[] } = await response.json();
-            const coinIds = data.coins.map(c => c.id);
-
-            if (coinIds.length === 0) {
-              setCoins([]);
-              setLoading(false);
-              return;
-            }
-            
-            const marketUrl = `https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&sparkline=false&ids=${coinIds.join(',')}`;
-            const marketResponse = await fetch(marketUrl);
-             if (!marketResponse.ok) {
-                throw new Error('Failed to fetch market data for search results');
-            }
-            const marketData: CryptoData[] = await marketResponse.json();
-            setCoins(marketData);
-            if (marketData.length > 0) {
-              if(!selectedCoin || !marketData.find(c => c.id === selectedCoin.id)) {
-                setSelectedCoin(marketData[0]);
-              }
-            } else {
-              setSelectedCoin(null);
-            }
-
-        } catch (error) {
-            console.error(error);
-            setCoins([]);
-        } finally {
-            setLoading(false);
-        }
-    };
-    
-    const debounce = setTimeout(() => {
-        handleSearch();
-    }, 500); // Increased debounce time
-
-    const onSearchCleared = () => {
-        if(!searchQuery) {
-            setPage(1);
-             const fetchMarketData = async () => {
-                setLoading(true);
-                try {
-                    const url = `https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&sparkline=false&per_page=${coinsPerPage}&page=1`;
-                    const response = await fetch(url);
-                    if (!response.ok) {
-                        throw new Error('Failed to fetch coin data');
-                    }
-                    const data: CryptoData[] = await response.json();
-                    setCoins(data);
-                    if (data.length > 0) {
-                        setSelectedCoin(data[0]);
-                    }
-                } catch (error) {
-                    console.error(error);
-                    setCoins([]);
-                } finally {
-                    setLoading(false);
-                }
-            };
-            fetchMarketData();
-        }
-    };
-
-    window.addEventListener('searchCleared', onSearchCleared);
+    // This effect handles the initial data load and pagination
+    if (!searchQuery) {
+        fetchPaginatedData(page);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [page, fetchPaginatedData]);
+  
+  useEffect(() => {
+    // This effect handles search queries with a debounce
+    const handler = setTimeout(() => {
+      if (searchQuery) {
+        setPage(1); // Reset page to 1 for searches
+        fetchSearchData(searchQuery);
+      } else if (coins.length === 0 && !loading) {
+        // If search is cleared and there are no coins, fetch page 1
+        fetchPaginatedData(1);
+      }
+    }, 500); // Debounce API calls
 
     return () => {
-        clearTimeout(debounce);
-        window.removeEventListener('searchCleared', onSearchCleared);
+      clearTimeout(handler);
     };
-  }, [searchQuery, selectedCoin]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchQuery, fetchSearchData]);
 
 
   useEffect(() => {
@@ -252,10 +234,14 @@ export default function MarketPage() {
             <h1 className="text-3xl md:text-4xl font-bold text-white mb-4 font-headline">Crypto Market</h1>
             <p className="text-primary-paragraph-text mb-8">Live prices and market data for top cryptocurrencies.</p>
 
-            {selectedCoin || loading ? (
+            {loading || selectedCoin ? (
                 <div className="grid md:grid-cols-3 gap-8 mb-8">
                     <div className="md:col-span-2 bg-card p-6 rounded-2xl border border-border min-h-[400px]">
-                      {selectedCoin && (
+                      {loading && !selectedCoin ? (
+                        <div className="w-full h-full flex items-center justify-center">
+                          <Loader2 className="h-8 w-8 animate-spin text-primary" />
+                        </div>
+                      ) : selectedCoin && (
                         <>
                           <div className="flex justify-between items-center mb-4">
                               <div className="flex items-center gap-4">
@@ -267,49 +253,53 @@ export default function MarketPage() {
                               </div>
                               <p className="text-2xl font-bold text-white">{formatCurrency(selectedCoin.current_price)}</p>
                           </div>
+                          {chartLoading ? (
+                              <div className="w-full h-[300px] flex items-center justify-center">
+                                  <Loader2 className="h-8 w-8 animate-spin text-primary" />
+                              </div>
+                          ) : (
+                              <ChartContainer config={chartConfig} className="w-full h-[300px]">
+                                  <ResponsiveContainer>
+                                      <AreaChart data={chartData} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
+                                          <defs>
+                                              <linearGradient id="chart-gradient" x1="0" y1="0" x2="0" y2="1">
+                                              <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.8}/>
+                                              <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0}/>
+                                              </linearGradient>
+                                          </defs>
+                                          <CartesianGrid vertical={false} stroke="hsl(var(--border))" strokeDasharray="3 3"/>
+                                          <XAxis dataKey="time" stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} />
+                                          <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `$${Number(value).toFixed(0)}`} domain={['dataMin', 'dataMax']} />
+                                          <Tooltip
+                                              content={({ active, payload, label }) =>
+                                              active && payload && payload.length ? (
+                                                  <div className="rounded-lg border bg-card p-2 shadow-sm">
+                                                  <div className="grid grid-cols-1 gap-2">
+                                                      <div className="flex flex-col">
+                                                      <span className="text-[0.70rem] uppercase text-muted-foreground">{label}</span>
+                                                      <span className="font-bold text-foreground">
+                                                          {formatCurrency(payload[0].value as number)}
+                                                      </span>
+                                                      </div>
+                                                  </div>
+                                                  </div>
+                                              ) : null
+                                              }
+                                          />
+                                          <Area type="monotone" dataKey="value" stroke="hsl(var(--primary))" fillOpacity={1} fill="url(#chart-gradient)" />
+                                      </AreaChart>
+                                  </ResponsiveContainer>
+                              </ChartContainer>
+                          )}
                         </>
                       )}
-                        {chartLoading || (loading && !selectedCoin) ? (
-                             <div className="w-full h-[300px] flex items-center justify-center">
-                                <Loader2 className="h-8 w-8 animate-spin text-primary" />
-                             </div>
-                        ) : (
-                            <ChartContainer config={chartConfig} className="w-full h-[300px]">
-                                <ResponsiveContainer>
-                                    <AreaChart data={chartData} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
-                                        <defs>
-                                            <linearGradient id="chart-gradient" x1="0" y1="0" x2="0" y2="1">
-                                            <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.8}/>
-                                            <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0}/>
-                                            </linearGradient>
-                                        </defs>
-                                        <CartesianGrid vertical={false} stroke="hsl(var(--border))" strokeDasharray="3 3"/>
-                                        <XAxis dataKey="time" stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} />
-                                        <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `$${Number(value).toFixed(0)}`} domain={['dataMin', 'dataMax']} />
-                                        <Tooltip
-                                            content={({ active, payload, label }) =>
-                                            active && payload && payload.length ? (
-                                                <div className="rounded-lg border bg-card p-2 shadow-sm">
-                                                <div className="grid grid-cols-1 gap-2">
-                                                    <div className="flex flex-col">
-                                                    <span className="text-[0.70rem] uppercase text-muted-foreground">{label}</span>
-                                                    <span className="font-bold text-foreground">
-                                                        {formatCurrency(payload[0].value as number)}
-                                                    </span>
-                                                    </div>
-                                                </div>
-                                                </div>
-                                            ) : null
-                                            }
-                                        />
-                                        <Area type="monotone" dataKey="value" stroke="hsl(var(--primary))" fillOpacity={1} fill="url(#chart-gradient)" />
-                                    </AreaChart>
-                                </ResponsiveContainer>
-                            </ChartContainer>
-                        )}
                     </div>
                     <div className="bg-card p-6 rounded-2xl border border-border flex flex-col justify-between">
-                      {selectedCoin ? (
+                      {loading && !selectedCoin ? (
+                         <div className="w-full h-full flex items-center justify-center">
+                           <Loader2 className="h-8 w-8 animate-spin text-primary" />
+                        </div>
+                      ) : selectedCoin && (
                         <>
                           <h3 className="text-xl font-semibold text-white mb-4">Market Stats</h3>
                           <div className="space-y-4 text-sm">
@@ -334,10 +324,6 @@ export default function MarketPage() {
                           </div>
                           <Button className="w-full mt-6 bg-primary/90 hover:bg-primary">Trade {selectedCoin.symbol.toUpperCase()}</Button>
                         </>
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center">
-                           <Loader2 className="h-8 w-8 animate-spin text-primary" />
-                        </div>
                       )}
                     </div>
                 </div>
@@ -386,7 +372,10 @@ export default function MarketPage() {
                     coins.length > 0 ? coins.map((coin, index) => (
                     <TableRow 
                         key={coin.id} 
-                        className="cursor-pointer border-b-border/50"
+                        className={cn(
+                          "cursor-pointer border-b-border/50 transition-colors",
+                          selectedCoin?.id === coin.id ? "bg-accent/50" : "hover:bg-accent/20"
+                        )}
                         onClick={() => handleCoinSelect(coin)}
                     >
                         <TableCell>
@@ -394,7 +383,7 @@ export default function MarketPage() {
                                 <Star className="h-4 w-4 text-muted-foreground" />
                             </Button>
                         </TableCell>
-                        <TableCell className="font-medium text-muted-secondary-text">{searchQuery ? coin.market_cap_rank || '-' : (page - 1) * coinsPerPage + index + 1}</TableCell>
+                        <TableCell className="font-medium text-muted-secondary-text">{coin.market_cap_rank || '-'}</TableCell>
                         <TableCell>
                         <div className="flex items-center gap-3">
                             <Image src={coin.image} alt={coin.name} width={24} height={24} />
@@ -428,12 +417,12 @@ export default function MarketPage() {
                 </Table>
             </div>
              <div className="flex justify-center items-center gap-4 mt-8">
-                <Button variant="outline" onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page === 1 || !!searchQuery}>
+                <Button variant="outline" onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page === 1 || !!searchQuery || loading}>
                     <ChevronLeft className="h-4 w-4 mr-2" />
                     Previous
                 </Button>
                 <span className="text-muted-foreground">Page {page}</span>
-                <Button variant="outline" onClick={() => setPage(p => p + 1)} disabled={!!searchQuery}>
+                <Button variant="outline" onClick={() => setPage(p => p + 1)} disabled={!!searchQuery || loading}>
                     Next
                     <ChevronRight className="h-4 w-4 ml-2" />
                 </Button>
@@ -445,3 +434,5 @@ export default function MarketPage() {
     </div>
   );
 }
+
+    
