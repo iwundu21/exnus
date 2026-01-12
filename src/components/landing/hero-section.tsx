@@ -5,7 +5,7 @@ import { WorldNetworkAnimation } from "./world-network-animation";
 
 export function HeroSection() {
   return (
-    <section id="home" className="relative flex items-center justify-center min-h-[calc(100dvh-5rem)] py-12 text-center px-4 overflow-hidden">
+    <section id="home" className="relative flex items-center justify-center pt-16 pb-24 text-center px-4 overflow-hidden">
       <WorldNetworkAnimation />
       <div className="z-10 flex flex-col items-center gap-4">
         <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white font-headline">
