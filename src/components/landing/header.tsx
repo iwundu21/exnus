@@ -44,13 +44,6 @@ export function Header() {
           <Gem className="h-6 w-6 text-logo-gold" />
           <span className='font-headline text-foreground'>Exnus</span>
         </Link>
-
-
-        <div className="hidden md:block">
-           <Button asChild>
-            <Link href="#join">Join Community</Link>
-          </Button>
-        </div>
       </div>
     </header>
   );
