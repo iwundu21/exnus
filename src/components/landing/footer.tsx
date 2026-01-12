@@ -1,9 +1,11 @@
 'use client';
 
+import { useState } from "react";
 import { CandlestickChart, Gem, Github, Send, BookOpen, Map, Circle } from "lucide-react";
 import Link from "next/link";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
+import { useToast } from "@/hooks/use-toast";
 
 // X logo SVG component
 const XLogo = () => (
@@ -41,6 +43,27 @@ const TelegramLogo = () => (
 
 
 export function Footer() {
+  const [email, setEmail] = useState('');
+  const { toast } = useToast();
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (email) {
+      toast({
+        title: "Subscribed!",
+        description: "You've been added to our mailing list.",
+      });
+      setEmail(''); // Clear the input
+    } else {
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: "Please enter a valid email address.",
+      });
+    }
+  };
+
+
   return (
     <footer id="join" className="border-t border-border py-16">
       <div className="container mx-auto px-4">
@@ -78,8 +101,14 @@ export function Footer() {
             <div>
                 <h3 className="text-lg font-semibold text-white mb-4">Join the Protocol</h3>
                 <p className="text-muted-secondary-text mb-4">Stay updated on the latest developments.</p>
-                <form className="flex w-full max-w-md items-center space-x-2">
-                    <Input type="email" placeholder="Email" className="bg-card-background border-border h-11" />
+                <form className="flex w-full max-w-md items-center space-x-2" onSubmit={handleSubmit}>
+                    <Input 
+                        type="email" 
+                        placeholder="Email" 
+                        className="bg-card-background border-border h-11"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)} 
+                    />
                     <Button type="submit" size="lg" className="rounded-lg bg-primary text-primary-foreground hover:bg-primary/90">
                         <Send className="w-5 h-5"/>
                     </Button>
