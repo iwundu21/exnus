@@ -273,6 +273,11 @@ export default function ProtocolDocPage() {
                 By leveraging Solana, Exnus offers users fast, cost-effective, and reliable interactions with the protocol. This integration removes common barriers such as high fees and slow confirmations, making participation in rewarding, staking, and governance processes smooth and accessible.
                 </p>
 
+                <h2 className="text-2xl font-semibold text-white mt-8 mb-4">Conclusion</h2>
+                <p className="text-base text-primary-paragraph-text leading-relaxed">
+                The Exnus protocol represents a forward-thinking model for decentralized ecosystem growth that prioritizes active user participation and equitable reward distribution. By integrating with Solana’s blockchain and implementing a secure, transparent smart contract infrastructure, Exnus fosters a collaborative community that drives continuous innovation and shared success within the ecosystem. This white paper outlines a comprehensive vision for sustainable network development powered by its users.
+                </p>
+
             </div>
           </div>
         </Section>
