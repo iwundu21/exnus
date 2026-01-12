@@ -1,10 +1,8 @@
 import { Section } from "./section";
 import { Clock, Lock, Zap } from "lucide-react";
-import Image from "next/image";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { StakingAnimation } from "./animations/staking-animation";
 
 export function StakingSection() {
-    const stakingImage = PlaceHolderImages.find(p => p.id === 'staking-diagram');
     return (
         <Section id="staking">
             <div className="grid md:grid-cols-2 gap-16 items-center">
@@ -45,15 +43,7 @@ export function StakingSection() {
                         </p>
                     </div>
                      <div className="relative h-[300px]">
-                       {stakingImage && (
-                         <Image 
-                            src={stakingImage.imageUrl}
-                            alt={stakingImage.description}
-                            fill
-                            className="object-cover rounded-2xl"
-                            data-ai-hint={stakingImage.imageHint}
-                          />
-                       )}
+                       <StakingAnimation />
                     </div>
                 </div>
             </div>

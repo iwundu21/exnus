@@ -1,10 +1,8 @@
 import { Section } from "./section";
 import { Circle, Orbit } from "lucide-react";
-import Image from "next/image";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { TokenomicsAnimation } from "./animations/tokenomics-animation";
 
 export function TokenModelSection() {
-  const tokenImage = PlaceHolderImages.find(p => p.id === 'token-model-diagram');
   return (
     <Section id="token" className="relative overflow-hidden">
        <Orbit className="absolute -top-1/4 -right-1/4 w-3/4 h-3/4 text-purple-accent/5 opacity-50 -z-10" strokeWidth={0.5} />
@@ -41,15 +39,7 @@ export function TokenModelSection() {
               </div>
             </div>
             <div className="relative h-[300px]">
-                {tokenImage && (
-                    <Image
-                        src={tokenImage.imageUrl}
-                        alt={tokenImage.description}
-                        fill
-                        className="object-cover rounded-2xl"
-                        data-ai-hint={tokenImage.imageHint}
-                    />
-                )}
+                <TokenomicsAnimation />
             </div>
         </div>
       </div>

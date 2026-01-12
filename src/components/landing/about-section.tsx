@@ -1,10 +1,7 @@
 import { Section } from "./section";
-import Image from "next/image";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { NetworkAnimation } from "./animations/network-animation";
 
 export function AboutSection() {
-  const aboutImage = PlaceHolderImages.find(p => p.id === 'about-diagram');
-
   return (
     <Section id="about">
       <div className="grid md:grid-cols-2 gap-16 items-center">
@@ -24,16 +21,8 @@ export function AboutSection() {
             </div>
           </div>
         </div>
-        <div className="relative h-[500px] hidden md:block">
-           {aboutImage && (
-             <Image 
-                src={aboutImage.imageUrl}
-                alt={aboutImage.description}
-                fill
-                className="object-cover rounded-2xl"
-                data-ai-hint={aboutImage.imageHint}
-              />
-           )}
+        <div className="relative h-[400px] hidden md:block">
+           <NetworkAnimation />
         </div>
       </div>
     </Section>

@@ -1,10 +1,8 @@
 import { Section } from "./section";
 import { Award, Coins, GitCommit } from "lucide-react";
-import Image from "next/image";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { RewardsAnimation } from "./animations/rewards-animation";
 
 export function RewardsSection() {
-    const rewardsImage = PlaceHolderImages.find(p => p.id === 'rewards-diagram');
     return (
         <Section id="rewards">
             <div className="text-center mb-12">
@@ -15,15 +13,7 @@ export function RewardsSection() {
             </div>
             <div className="grid md:grid-cols-2 gap-16 items-center">
                 <div className="relative h-[500px]">
-                    {rewardsImage && (
-                        <Image
-                            src={rewardsImage.imageUrl}
-                            alt={rewardsImage.description}
-                            fill
-                            className="object-cover rounded-2xl"
-                            data-ai-hint={rewardsImage.imageHint}
-                        />
-                    )}
+                   <RewardsAnimation />
                 </div>
                 <div className="flex flex-col gap-6 text-left">
                     <div className="bg-card p-6 rounded-2xl border border-border">

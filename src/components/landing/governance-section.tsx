@@ -1,7 +1,6 @@
 import { Section } from "./section";
 import { Scale, ShieldCheck, Vote } from "lucide-react";
-import Image from "next/image";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { GovernanceAnimation } from "./animations/governance-animation";
 
 const governanceFeatures = [
     {
@@ -22,7 +21,6 @@ const governanceFeatures = [
 ];
 
 export function GovernanceSection() {
-  const governanceImage = PlaceHolderImages.find(p => p.id === 'governance-diagram');
   return (
     <Section id="governance">
       <div className="grid md:grid-cols-2 gap-16 items-center">
@@ -32,15 +30,7 @@ export function GovernanceSection() {
             Exnus is governed by its community. We believe that those who contribute the most value should have the greatest say in the protocol's direction. Our governance model is designed to be fair, transparent, and resilient.
           </p>
            <div className="relative h-[300px] mt-4 md:hidden">
-              {governanceImage && (
-                <Image 
-                    src={governanceImage.imageUrl}
-                    alt={governanceImage.description}
-                    fill
-                    className="object-cover rounded-2xl"
-                    data-ai-hint={governanceImage.imageHint}
-                  />
-              )}
+              <GovernanceAnimation />
             </div>
           <div className="flex flex-col gap-6 mt-4">
             {governanceFeatures.map((feature, index) => (
@@ -57,15 +47,7 @@ export function GovernanceSection() {
           </div>
         </div>
         <div className="relative h-[500px] hidden md:block">
-            {governanceImage && (
-              <Image 
-                  src={governanceImage.imageUrl}
-                  alt={governanceImage.description}
-                  fill
-                  className="object-cover rounded-2xl"
-                  data-ai-hint={governanceImage.imageHint}
-                />
-            )}
+            <GovernanceAnimation />
         </div>
       </div>
     </Section>
