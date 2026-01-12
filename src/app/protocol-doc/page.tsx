@@ -193,6 +193,63 @@ export default function ProtocolDocPage() {
                     <li><strong>Sybil Attack Prevention:</strong> The protocol incorporates identity verification and contribution validation techniques to prevent manipulation through fake accounts.</li>
                     <li><strong>Immutable Logic:</strong> Once deployed, core contract logic is immutable, ensuring consistent and tamper-proof enforcement of reward and governance rules.</li>
                 </ul>
+
+                <h2 className="text-2xl font-semibold text-white mt-8 mb-4">Rewarding System</h2>
+                <p className="text-base text-primary-paragraph-text leading-relaxed">
+                The Exnus protocol’s rewarding system is a cornerstone of its strategy to drive active participation and sustained growth within the ecosystem. By recognizing and compensating diverse user contributions, Exnus fosters a vibrant, collaborative community where every effort is valued.
+                </p>
+
+                <div className="my-8 p-6 bg-card border border-border rounded-lg">
+                  <h4 className="font-semibold text-center text-white mb-6">Rewarding System Contributions</h4>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-center">
+                    <div className="p-3 bg-card-background/50 rounded-lg border border-border">
+                      <h5 className="font-semibold text-white">Development</h5>
+                      <p className="text-xs text-muted-secondary-text mt-1">Code commits, bug fixes, and feature proposals.</p>
+                    </div>
+                    <div className="p-3 bg-card-background/50 rounded-lg border border-border">
+                      <h5 className="font-semibold text-white">Community</h5>
+                      <p className="text-xs text-muted-secondary-text mt-1">Content creation, moderation, and user support.</p>
+                    </div>
+                    <div className="p-3 bg-card-background/50 rounded-lg border border-border">
+                      <h5 className="font-semibold text-white">Governance</h5>
+                      <p className="text-xs text-muted-secondary-text mt-1">Voting on proposals and active participation.</p>
+                    </div>
+                    <div className="p-3 bg-card-background/50 rounded-lg border border-border">
+                      <h5 className="font-semibold text-white">Staking</h5>
+                      <p className="text-xs text-muted-secondary-text mt-1">Locking tokens to secure the network.</p>
+                    </div>
+                  </div>
+                  <p className="text-xs text-muted-secondary-text text-center mt-6">Diagram: An overview of the types of contributions rewarded by the Exnus Protocol.</p>
+                </div>
+
+
+                <h3 className="text-xl font-semibold text-white mt-6 mb-3">Core Principles of the Rewarding System</h3>
+                <ul className="list-disc pl-5 space-y-2 text-primary-paragraph-text">
+                    <li><strong>Inclusivity:</strong> Rewards are designed to encompass a wide range of contributions, from technical development to community engagement and governance participation.</li>
+                    <li><strong>Fairness:</strong> The system employs transparent algorithms that assess the quality, frequency, and impact of user actions to allocate rewards equitably.</li>
+                    <li><strong>Transparency:</strong> Users can track their contributions and corresponding rewards in real-time via the protocol’s analytics dashboard, ensuring clarity and trust.</li>
+                </ul>
+
+                <h3 className="text-xl font-semibold text-white mt-6 mb-3">Types of Rewarded Contributions</h3>
+                <ul className="list-disc pl-5 space-y-2 text-primary-paragraph-text">
+                    <li><strong>Development Contributions:</strong> Users who contribute code commits, bug fixes, feature proposals, and documentation improvements receive tokens proportional to the significance and impact of their work.</li>
+                    <li><strong>Community Engagement:</strong> Activities such as moderating forums, creating educational content, organizing events, and supporting new users are rewarded to encourage a supportive ecosystem.</li>
+                    <li><strong>Governance Participation:</strong> Voting on proposals, submitting governance initiatives, and active involvement in decision-making processes earn users additional rewards.</li>
+                    <li><strong>Staking Participation:</strong> Users who stake their tokens to support network security and stability gain rewards that compound their holdings and enhance governance influence.</li>
+                </ul>
+
+                <h3 className="text-xl font-semibold text-white mt-6 mb-3">Reward Distribution Mechanism</h3>
+                <ul className="list-disc pl-5 space-y-2 text-primary-paragraph-text">
+                    <li><strong>Dynamic Reward Calculation:</strong> The protocol’s reward engine uses weighted algorithms that factor in contribution type, consistency, and community impact, enabling adaptive incentives aligned with evolving ecosystem priorities.</li>
+                    <li><strong>Automated Payouts:</strong> Rewards are distributed automatically through smart contracts on the Solana blockchain, ensuring timely and secure token transfers without manual intervention.</li>
+                    <li><strong>Bonus Incentives:</strong> Periodic reward multipliers and special grants are issued to recognize exceptional contributions or to incentivize participation during critical development phases.</li>
+                </ul>
+
+                <h3 className="text-xl font-semibold text-white mt-6 mb-3">Creating a Positive Feedback Loop</h3>
+                <p className="text-base text-primary-paragraph-text leading-relaxed">
+                By rewarding meaningful participation, Exnus cultivates a self-reinforcing cycle where engaged users are motivated to contribute more, attracting new members and accelerating ecosystem growth. This approach not only benefits individual users through token earnings but also enhances the overall health and innovation capacity of the network.
+                </p>
+
             </div>
           </div>
         </Section>
@@ -201,5 +258,3 @@ export default function ProtocolDocPage() {
     </div>
   );
 }
-
-    
