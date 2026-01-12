@@ -32,7 +32,7 @@ export default function RoadmapPage() {
       <main className="flex-1">
         <Section id="roadmap">
           <div className="absolute top-10 left-10">
-            <Button asChild variant="outline" className="rounded-full border-muted-foreground/50 text-muted-foreground hover:bg-accent hover:text-foreground">
+            <Button asChild variant="outline" className="rounded-full border-neon-green/30 text-dim-text hover:bg-accent hover:text-soft-mint hover:border-neon-green/60">
               <Link href="/">
                 <ArrowLeft className="mr-2 h-5 w-5" />
                 Back to Home
@@ -40,8 +40,8 @@ export default function RoadmapPage() {
             </Button>
           </div>
           <div className="text-center mb-12 pt-16 sm:pt-0">
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 font-headline">Roadmap</h1>
-            <p className="max-w-3xl mx-auto text-lg text-muted-foreground">
+            <h1 className="text-4xl md:text-5xl font-bold text-primary mb-4 font-headline">Roadmap</h1>
+            <p className="max-w-3xl mx-auto text-lg text-soft-mint">
               Our journey towards a fully decentralized and autonomous collaboration layer.
             </p>
           </div>
@@ -51,12 +51,12 @@ export default function RoadmapPage() {
               {roadmapPhases.map((phase, index) => (
                 <div key={index} className="relative pl-12">
                   <div className="absolute top-1 left-0 flex items-center justify-center">
-                    {phase.status === 'complete' && <CheckCircle2 className="w-8 h-8 text-cyan bg-background" />}
-                    {phase.status === 'active' && <Rocket className="w-8 h-8 text-purple bg-background animate-pulse" />}
-                    {phase.status === 'upcoming' && <Circle className="w-8 h-8 text-muted-foreground/50 bg-background" />}
+                    {phase.status === 'complete' && <CheckCircle2 className="w-8 h-8 text-primary bg-background" />}
+                    {phase.status === 'active' && <Rocket className="w-8 h-8 text-secondary bg-background animate-pulse" />}
+                    {phase.status === 'upcoming' && <Circle className="w-8 h-8 text-dim-text/50 bg-background" />}
                   </div>
-                  <h3 className="text-xl font-semibold text-white mb-1">{phase.title}</h3>
-                  <p className="text-muted-foreground">{phase.description}</p>
+                  <h3 className="text-xl font-semibold text-primary mb-1">{phase.title}</h3>
+                  <p className="text-dim-text">{phase.description}</p>
                 </div>
               ))}
             </div>

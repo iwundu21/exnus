@@ -4,39 +4,41 @@
 
 @layer base {
   :root {
-    --background: 222 47% 11%; /* #111827 */
-    --foreground: 220 14% 90%; /* #E5E7EB */
+    --background: 158 80% 6%; /* #052A1B */
+    --foreground: 148 60% 85%; /* #B3F5D1 */
     
-    --card: 222 47% 15%; /* #1A2233 */
-    --card-foreground: 220 14% 90%;
+    --card: 160 60% 12%; /* #0C3D2E - a bit lighter than #0B3D2E */
+    --card-foreground: 148 60% 85%;
     
-    --popover: 222 47% 11%;
-    --popover-foreground: 220 14% 90%;
+    --popover: 158 80% 6%;
+    --popover-foreground: 148 60% 85%;
     
-    --primary: 196 95% 59%; /* #38BDF8 - Teal/Cyan */
-    --primary-foreground: 220 39% 5%;
+    --primary: 147 100% 50%; /* #00FF6A */
+    --primary-foreground: 158 80% 6%;
     
-    --secondary: 259 92% 66%; /* #8B5CF6 - Purple */
-    --secondary-foreground: 220 14% 90%;
+    --secondary: 154 84% 36%; /* #0FA65E */
+    --secondary-foreground: 148 60% 85%;
     
-    --muted: 220 9% 45%; /* #6B7280 */
-    --muted-foreground: 220 14% 71%; /* #9CA3AF */
+    --muted: 150 40% 30%; /* Lighter green */
+    --muted-foreground: 145 40% 60%; /* #7BC293 */
     
-    --accent: 222 47% 18%; /* Lighter card/hover */
-    --accent-foreground: 220 14% 90%;
+    --accent: 157 58% 25%; /* rgba(15, 166, 94, 0.15) on dark bg -> kind of */
+    --accent-foreground: 148 60% 85%;
     
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
     
-    --border: 222 47% 18%;
-    --input: 222 47% 18%;
-    --ring: 196 95% 59%;
+    --border: 160 50% 20%; /* A subtle border */
+    --input: 160 50% 20%;
+    --ring: 147 100% 50%;
 
-    --gold: 42 75% 57%; /* #E3B341 */
-    --teal: 173 53% 57%; /* #4FD1C5 */
-    --cyan: 196 95% 59%; /* #38BDF8 */
-    --purple: 259 92% 66%; /* #8B5CF6 */
-    --lavender: 255 92% 76%; /* #A78BFA */
+    /* Custom colors from palette */
+    --dark-heart-green: 158 80% 6%;
+    --bg-base-dark-green: 160 60% 15%; /* #0B3D2E */
+    --gradient-middle: 154 84% 36%; /* #0FA65E */
+    --neon-green: 147 100% 50%; /* #00FF6A */
+    --soft-mint: 148 60% 85%; /* #B3F5D1 */
+    --dim-text: 145 40% 60%; /* #7BC293 */
   }
 }
 
@@ -46,9 +48,16 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
   }
   html {
     scroll-behavior: smooth;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-headline text-primary;
+  }
+  p {
+    @apply text-soft-mint;
   }
 }
 
@@ -58,21 +67,16 @@
   }
 
   .gradient-border-button {
-    @apply relative bg-background border-transparent rounded-full;
-  }
-
-  .gradient-border-button::before {
-    content: '';
-    position: absolute;
-    inset: -1px;
-    z-index: -1;
-    border-radius: inherit;
-    @apply bg-gradient-to-r from-purple to-lavender;
+    @apply relative bg-card border-transparent rounded-full;
+    border: 1px solid hsl(var(--neon-green) / 0.3);
+    background-color: rgba(15, 166, 94, 0.15); /* Translucent Light Green */
+    backdrop-filter: blur(10px);
     transition: all 0.3s ease;
   }
-  
-  .gradient-border-button:hover::before {
-    filter: brightness(1.2) drop-shadow(0 0 5px hsl(var(--purple) / 0.5));
-  }
 
+  .gradient-border-button:hover {
+    box-shadow: 0 0 15px 2px hsla(var(--neon-green), 0.5);
+    border-color: hsl(var(--neon-green) / 0.8);
+    background-color: rgba(15, 166, 94, 0.3);
+  }
 }

@@ -48,34 +48,12 @@ export default {
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
-        gold: 'hsl(var(--gold))',
-        teal: 'hsl(var(--teal))',
-        cyan: 'hsl(var(--cyan))',
-        purple: {
-          DEFAULT: 'hsl(var(--purple))',
-          500: 'hsl(var(--purple))',
-        },
-        lavender: {
-          DEFAULT: 'hsl(var(--lavender))',
-          500: 'hsl(var(--lavender))',
-        },
-        chart: {
-          '1': 'hsl(var(--chart-1))',
-          '2': 'hsl(var(--chart-2))',
-          '3': 'hsl(var(--chart-3))',
-          '4': 'hsl(var(--chart-4))',
-          '5': 'hsl(var(--chart-5))',
-        },
-        sidebar: {
-          DEFAULT: 'hsl(var(--sidebar-background))',
-          foreground: 'hsl(var(--sidebar-foreground))',
-          primary: 'hsl(var(--sidebar-primary))',
-          'primary-foreground': 'hsl(var(--sidebar-primary-foreground))',
-          accent: 'hsl(var(--sidebar-accent))',
-          'accent-foreground': 'hsl(var(--sidebar-accent-foreground))',
-          border: 'hsl(var(--sidebar-border))',
-          ring: 'hsl(var(--sidebar-ring))',
-        },
+        'dark-heart-green': 'hsl(var(--dark-heart-green))',
+        'bg-base-dark-green': 'hsl(var(--bg-base-dark-green))',
+        'gradient-middle': 'hsl(var(--gradient-middle))',
+        'neon-green': 'hsl(var(--neon-green))',
+        'soft-mint': 'hsl(var(--soft-mint))',
+        'dim-text': 'hsl(var(--dim-text))',
       },
       borderRadius: {
         lg: 'var(--radius)',
@@ -104,6 +82,11 @@ export default {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
       },
+      backgroundImage: {
+        'grid-pattern': `radial-gradient(circle at center, hsl(var(--bg-base-dark-green)), transparent),
+           repeating-linear-gradient(0deg, transparent, transparent 24px, hsl(var(--neon-green) / 0.1) 25px, hsl(var(--neon-green) / 0.1) 25px),
+           repeating-linear-gradient(90deg, transparent, transparent 24px, hsl(var(--neon-green) / 0.1) 25px, hsl(var(--neon-green) / 0.1) 25px)`
+      }
     },
   },
   plugins: [require('tailwindcss-animate')],
