@@ -149,34 +149,44 @@ export default function ProtocolDocPage() {
                 </p>
 
                 <div className="my-8 p-6 bg-card border border-border rounded-2xl not-prose">
-                  <h4 className="font-semibold text-center text-white mb-6">Smart Contract Security Approach</h4>
-                   <div className="relative min-h-[320px] flex items-center justify-center">
-                    <div className="absolute inset-0 flex items-center justify-center">
-                        <div className="relative z-10 flex flex-col items-center justify-center w-40 h-40 rounded-full bg-card border-2 border-primary shadow-lg shadow-primary/20">
-                            <Shield className="w-8 h-8 text-primary mb-2"/>
-                            <h5 className="font-bold text-white text-center">Secure Core</h5>
-                            <p className="text-xs text-primary-paragraph-text text-center">Exnus Smart Contracts</p>
+                    <h4 className="font-semibold text-center text-white mb-6">Smart Contract Security Approach</h4>
+                    <div className="grid grid-cols-2 gap-x-8 gap-y-12 sm:grid-cols-5 my-12">
+                        <div className="hidden sm:block"></div>
+                        <div className="text-center text-xs col-span-2 sm:col-span-1">
+                            <h5 className="font-semibold text-white">Formal Verification</h5>
+                            <p className="text-muted-secondary-text">Mathematical proof of contract correctness.</p>
+                        </div>
+                        <div className="hidden sm:block"></div>
+                         <div className="hidden sm:block"></div>
+                    </div>
+                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 items-center">
+                        <div className="text-center sm:text-right text-xs">
+                             <h5 className="font-semibold text-white">Fail-Safe Controls</h5>
+                            <p className="text-muted-secondary-text">Emergency pauses to mitigate active threats.</p>
+                        </div>
+
+                        <div className="flex items-center justify-center">
+                            <div className="relative z-10 flex flex-col items-center justify-center w-32 h-32 rounded-full bg-card border-2 border-primary shadow-lg shadow-primary/20">
+                                <Shield className="w-8 h-8 text-primary mb-2"/>
+                                <h5 className="font-bold text-white text-center">Secure Core</h5>
+                                <p className="text-xs text-primary-paragraph-text text-center">Exnus Smart Contracts</p>
+                            </div>
+                        </div>
+                        
+                        <div className="text-center sm:text-left text-xs">
+                           <h5 className="font-semibold text-white">Sybil Attack Prevention</h5>
+                            <p className="text-muted-secondary-text">Mechanisms to prevent fake identity exploits.</p>
                         </div>
                     </div>
-                    <div className="absolute inset-0 w-full h-full text-center text-xs">
-                      <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-[calc(100%_+_1rem)] p-2 w-44 bg-card-background/50 rounded-lg border border-border/50">
-                        <h5 className="font-semibold text-white">Formal Verification</h5>
-                        <p className="text-muted-secondary-text">Mathematical proof of contract correctness.</p>
-                      </div>
-                       <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-[calc(100%_+_1rem)] p-2 w-44 bg-card-background/50 rounded-lg border border-border/50">
-                        <h5 className="font-semibold text-white">Sybil Attack Prevention</h5>
-                        <p className="text-muted-secondary-text">Mechanisms to prevent fake identity exploits.</p>
-                      </div>
-                      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-[calc(100%_+_1rem)] p-2 w-44 bg-card-background/50 rounded-lg border border-border/50">
-                        <h5 className="font-semibold text-white">Third-Party Audits</h5>
-                        <p className="text-muted-secondary-text">Identifying vulnerabilities before deployment.</p>
-                      </div>
-                      <div className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-[calc(100%_+_1rem)] p-2 w-44 bg-card-background/50 rounded-lg border border-border/50">
-                        <h5 className="font-semibold text-white">Fail-Safe Controls</h5>
-                        <p className="text-muted-secondary-text">Emergency pauses to mitigate active threats.</p>
-                      </div>
+                     <div className="grid grid-cols-2 gap-x-8 gap-y-12 sm:grid-cols-5 mt-12">
+                        <div className="hidden sm:block"></div>
+                        <div className="text-center text-xs col-span-2 sm:col-span-1">
+                            <h5 className="font-semibold text-white">Third-Party Audits</h5>
+                            <p className="text-muted-secondary-text">Identifying vulnerabilities before deployment.</p>
+                        </div>
+                        <div className="hidden sm:block"></div>
+                         <div className="hidden sm:block"></div>
                     </div>
-                  </div>
                 </div>
 
                 <h3 className="text-xl font-semibold text-white mt-6 mb-3">Smart Contract Design Principles</h3>
@@ -271,7 +281,7 @@ export default function ProtocolDocPage() {
 
                 <h2 className="text-2xl font-semibold text-white mt-8 mb-4">Solana Integration</h2>
                 <p className="text-sm text-primary-paragraph-text leading-relaxed">
-                The Exnus protocol’s integration with the Solana blockchain is a strategic choice that enhances its performance, security, and scalability within the ecosystem. Solana’s cutting-edge technology provides the foundational infrastructure that enables Exnus to deliver a seamless and efficient user experience.
+                The Exnus protocol’s integration with the Solana blockchain is a strategic choice that enhances its performance, a security, and scalability within the ecosystem. Solana’s cutting-edge technology provides the foundational infrastructure that enables Exnus to deliver a seamless and efficient user experience.
                 </p>
                 <h3 className="text-xl font-semibold text-white mt-6 mb-3">Benefits of Solana Integration</h3>
                 <ul className="list-disc pl-5 space-y-2 text-primary-paragraph-text text-sm">
