@@ -7,12 +7,12 @@ import { Button } from '@/components/ui/button';
 import { Gem, Menu, X } from 'lucide-react';
 
 const navItems = [
-  { name: 'Protocol', href: '#about' },
-  { name: 'Contribute', href: '#contribution' },
-  { name: 'Governance', href: '#governance' },
-  { name: 'Staking', href: '#staking' },
-  { name: 'Roadmap', href: '#roadmap' },
-  { name: 'FAQ', href: '#faq' },
+  { name: 'Protocol', href: '/#about' },
+  { name: 'Contribute', href: '/#contribution' },
+  { name: 'Governance', href: '/#governance' },
+  { name: 'Staking', href: '/#staking' },
+  { name: 'Roadmap', href: '/roadmap' },
+  { name: 'FAQ', href: '/#faq' },
 ];
 
 export function Header() {
@@ -37,24 +37,24 @@ export function Header() {
       )}
     >
       <div className="container mx-auto flex h-20 items-center justify-between px-4">
-        <Link href="#home" className="flex items-center gap-2 text-xl font-bold text-primary">
+        <Link href="/#home" className="flex items-center gap-2 text-xl font-bold text-primary">
           <Gem className="h-6 w-6" />
           <span className='font-headline'>Exnus</span>
         </Link>
         <nav className="hidden md:flex items-center space-x-1">
           {navItems.map((item) => (
-            <a
+            <Link
               key={item.name}
               href={item.href}
               className="px-4 py-2 text-sm font-medium text-foreground/80 hover:text-primary transition-colors rounded-full"
             >
               {item.name}
-            </a>
+            </Link>
           ))}
         </nav>
         <div className='flex items-center gap-2'>
           <Button asChild className="hidden md:flex rounded-full border border-primary bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground neon-glow h-10 px-6">
-            <a href="#join">Join</a>
+            <a href="/#join">Join</a>
           </Button>
           <Button onClick={toggleMobileMenu} variant="ghost" size="icon" className="md:hidden text-primary">
             {mobileMenuOpen ? <X /> : <Menu />}
@@ -65,17 +65,17 @@ export function Header() {
         <div className="md:hidden pb-4">
           <nav className="flex flex-col items-center space-y-2">
             {navItems.map((item) => (
-              <a
+              <Link
                 key={item.name}
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
                 className="px-4 py-2 text-md font-medium text-foreground/80 hover:text-primary transition-colors rounded-full"
               >
                 {item.name}
-              </a>
+              </Link>
             ))}
             <Button asChild className="rounded-full border border-primary bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground neon-glow w-4/5">
-                <a href="#join" onClick={() => setMobileMenuOpen(false)}>Join</a>
+                <a href="/#join" onClick={() => setMobileMenuOpen(false)}>Join</a>
             </Button>
           </nav>
         </div>
