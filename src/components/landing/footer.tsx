@@ -20,7 +20,7 @@ export function Footer() {
                 <p className="text-muted-secondary-text mb-4">Stay updated on the latest developments and get involved in the community.</p>
                 <form className="flex w-full max-w-md items-center space-x-2">
                     <Input type="email" placeholder="Email" className="bg-card-background border-border h-11" />
-                    <Button type="submit" size="lg" className="rounded-lg bg-purple text-white hover:bg-purple/90">
+                    <Button type="submit" size="lg" className="rounded-lg bg-primary text-primary-foreground hover:bg-primary/90">
                         <Send className="w-5 h-5"/>
                     </Button>
                 </form>

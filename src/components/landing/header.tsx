@@ -6,11 +6,6 @@ import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Gem, Menu, X } from 'lucide-react';
 
-const navItems = [
-  { name: 'Roadmap', href: '/#roadmap' },
-  { name: 'FAQ', href: '/#faq' },
-];
-
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -37,17 +32,7 @@ export function Header() {
           <Gem className="h-6 w-6 text-logo-gold" />
           <span className='font-headline text-foreground'>Exnus</span>
         </Link>
-        <nav className="hidden md:flex items-center space-x-1">
-          {navItems.map((item) => (
-            <Link
-              key={item.name}
-              href={item.href}
-              className="px-4 py-2 text-sm font-medium text-muted-secondary-text hover:text-foreground transition-colors rounded-full"
-            >
-              {item.name}
-            </Link>
-          ))}
-        </nav>
+        
         <div className='flex items-center gap-2'>
           <Button asChild className="hidden md:flex bg-primary text-white hover:bg-primary/90">
             <a href="/#join">Join</a>
@@ -60,16 +45,6 @@ export function Header() {
       {mobileMenuOpen && (
         <div className="md:hidden pb-4">
           <nav className="flex flex-col items-center space-y-2">
-            {navItems.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="px-4 py-2 text-md font-medium text-muted-secondary-text hover:text-foreground transition-colors rounded-full"
-              >
-                {item.name}
-              </Link>
-            ))}
             <Button asChild className="bg-primary text-white w-4/5">
                 <a href="/#join" onClick={() => setMobileMenuOpen(false)}>Join</a>
             </Button>
