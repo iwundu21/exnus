@@ -24,7 +24,7 @@ export function Header() {
     >
       <div className="container mx-auto flex h-20 items-center justify-between px-4">
         <a href="/#home" className="flex items-center gap-2 text-xl font-bold">
-          <Image src="/logo.png" alt="Exnus Logo" width={24} height={24} />
+          <Image src="/logo.png" alt="Exnus Logo" width={32} height={32} />
           <span className='font-headline text-foreground'>Exnus</span>
         </a>
 
