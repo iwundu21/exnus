@@ -36,7 +36,7 @@ service cloud.firestore {
      * This implementation checks for a specific email address.
      */
     function isAdmin() {
-      return isSignedIn() && request.auth.token.email == 'Mikeebube14@gmail.com';
+      return isSignedIn() && request.auth.token.email == 'mikeebube14@gmail.com';
     }
 
     // ----------------------------------------------------------------------
@@ -48,22 +48,15 @@ service cloud.firestore {
      *   All other access is denied to protect subscriber privacy, except for the admin.
      */
     match /subscribers/{subscriberId} {
-      allow get: if isAdmin();
-      allow list: if isAdmin();
+      allow read, write: if isAdmin();
       allow create: if true;
-      allow update: if false;
-      allow delete: if false;
     }
 
     /**
      * @description Manages email campaigns. Access is restricted to administrators.
      */
     match /email_campaigns/{emailCampaignId} {
-      allow get: if isAdmin();
-      allow list: if isAdmin();
-      allow create: if isAdmin();
-      allow update: if isAdmin() && resource != null;
-      allow delete: if isAdmin() && resource != null;
+      allow read, write: if isAdmin();
     }
   }
 }
