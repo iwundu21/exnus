@@ -1,5 +1,5 @@
+
 import { Section } from "./section";
-import { Zap } from "lucide-react";
 import { StakingAnimation } from "./animations/staking-animation";
 
 export function StakingSection() {
@@ -27,7 +27,7 @@ export function StakingSection() {
                     </div>
                      <div className="flex items-start gap-4">
                         <div className="bg-card-background p-3 rounded-full mt-1">
-                           <Zap className="w-7 h-7 text-lavender-accent" />
+                           
                         </div>
                         <div>
                             <h3 className="text-xl font-semibold text-white">Liquid Staking</h3>
