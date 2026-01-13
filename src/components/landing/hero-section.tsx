@@ -1,14 +1,15 @@
 
 'use client';
 
+import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { ArrowRight, BookOpen, Map, Circle } from "lucide-react";
 import Link from 'next/link';
 import { WorldNetworkAnimation } from "./world-network-animation";
-import { useToast } from "@/hooks/use-toast";
+import { ComingSoonDialog } from './coming-soon-dialog';
 
 export function HeroSection() {
-  const { toast } = useToast();
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
 
   return (
     <section id="home" className="relative flex items-center justify-center pt-16 pb-24 text-center px-4 overflow-hidden">
@@ -26,12 +27,7 @@ export function HeroSection() {
           <Button 
             size="lg" 
             className="text-white bg-primary hover:bg-primary/90"
-            onClick={() => {
-              toast({
-                title: "Coming Soon!",
-                description: "This feature is under development. Stay tuned!",
-              })
-            }}
+            onClick={() => setIsDialogOpen(true)}
           >
             Explore Protocol
             <ArrowRight className="ml-2 h-5 w-5" />
@@ -56,6 +52,7 @@ export function HeroSection() {
           </Button>
         </div>
       </div>
+      <ComingSoonDialog open={isDialogOpen} onOpenChange={setIsDialogOpen} />
     </section>
   );
 }
