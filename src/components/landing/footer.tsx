@@ -1,3 +1,4 @@
+
 'use client';
 
 import { CandlestickChart, Gem, Send, BookOpen, Map, Circle, Mail } from "lucide-react";
@@ -45,8 +46,8 @@ export function Footer() {
   return (
     <footer id="join" className="border-t border-border py-16">
       <div className="container mx-auto px-4">
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
-            <div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-12">
+            <div className="lg:col-span-2">
                  <Link href="/#home" className="flex items-center gap-2 text-xl font-bold mb-4">
                     <Gem className="h-6 w-6 text-logo-gold" />
                     <span className="text-foreground">Exnus</span>
@@ -70,36 +71,43 @@ export function Footer() {
                     </Link>
                 </div>
             </div>
-            <div>
-                <h3 className="text-lg font-semibold text-white mb-4">Contact Us</h3>
-                <p className="text-sm text-muted-secondary-text mb-4">For inquiries, please reach out to the appropriate team. We will get back to you as soon as possible.</p>
-                <div className="flex flex-col gap-3 text-sm">
-                    <a href="mailto:contact@exnus.xyz" className="group flex items-center gap-2">
-                        <Mail className="w-4 h-4 text-primary-paragraph-text group-hover:text-white transition-colors" />
-                        <div className="flex flex-col">
-                            <span className="text-white font-medium">General Queries</span>
-                            <span className="text-muted-secondary-text group-hover:text-white transition-colors">contact@exnus.xyz</span>
-                        </div>
-                    </a>
-                     <a href="mailto:partnership@exnus.xyz" className="group flex items-center gap-2">
-                        <Mail className="w-4 h-4 text-primary-paragraph-text group-hover:text-white transition-colors" />
-                        <div className="flex flex-col">
-                            <span className="text-white font-medium">Partnerships</span>
-                            <span className="text-muted-secondary-text group-hover:text-white transition-colors">partnership@exnus.xyz</span>
-                        </div>
-                    </a>
-                     <a href="mailto:airdrop@exnus.xyz" className="group flex items-center gap-2">
-                        <Mail className="w-4 h-4 text-primary-paragraph-text group-hover:text-white transition-colors" />
-                        <div className="flex flex-col">
-                            <span className="text-white font-medium">Airdrop Support</span>
-                            <span className="text-muted-secondary-text group-hover:text-white transition-colors">airdrop@exnus.xyz</span>
-                        </div>
-                    </a>
+             <div>
+                <h3 className="text-lg font-semibold text-white mb-4">Exnus (EXN) Price</h3>
+                <div className="flex flex-col gap-2 text-sm">
+                    <p className="text-muted-secondary-text">Coming Soon</p>
                 </div>
             </div>
         </div>
+        
+        <div className="pt-12 border-t border-border">
+             <h3 className="text-lg font-semibold text-white mb-4">Contact Us</h3>
+             <p className="text-sm text-muted-secondary-text mb-6 max-w-2xl">For inquiries, please reach out to the appropriate team. We will get back to you as soon as possible.</p>
+             <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
+                <a href="mailto:contact@exnus.xyz" className="group flex items-center gap-3 p-4 bg-card rounded-xl border border-border hover:border-primary/50 transition-colors">
+                    <Mail className="w-5 h-5 text-primary-paragraph-text group-hover:text-white transition-colors" />
+                    <div className="flex flex-col">
+                        <span className="text-white font-medium">General Queries</span>
+                        <span className="text-muted-secondary-text group-hover:text-white transition-colors text-xs">contact@exnus.xyz</span>
+                    </div>
+                </a>
+                 <a href="mailto:partnership@exnus.xyz" className="group flex items-center gap-3 p-4 bg-card rounded-xl border border-border hover:border-primary/50 transition-colors">
+                    <Mail className="w-5 h-5 text-primary-paragraph-text group-hover:text-white transition-colors" />
+                    <div className="flex flex-col">
+                        <span className="text-white font-medium">Partnerships</span>
+                        <span className="text-muted-secondary-text group-hover:text-white transition-colors text-xs">partnership@exnus.xyz</span>
+                    </div>
+                </a>
+                 <a href="mailto:airdrop@exnus.xyz" className="group flex items-center gap-3 p-4 bg-card rounded-xl border border-border hover:border-primary/50 transition-colors">
+                    <Mail className="w-5 h-5 text-primary-paragraph-text group-hover:text-white transition-colors" />
+                    <div className="flex flex-col">
+                        <span className="text-white font-medium">Airdrop Support</span>
+                        <span className="text-muted-secondary-text group-hover:text-white transition-colors text-xs">airdrop@exnus.xyz</span>
+                    </div>
+                </a>
+             </div>
+        </div>
 
-        <div className="flex flex-col sm:flex-row justify-between items-center gap-4 pt-8 border-t border-border">
+        <div className="flex flex-col sm:flex-row justify-between items-center gap-4 pt-12 mt-12 border-t border-border">
           <p className="text-sm text-muted-secondary-text">
             &copy; {new Date().getFullYear()} Exnus Protocol. All rights reserved.
           </p>
