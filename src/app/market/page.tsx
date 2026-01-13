@@ -319,7 +319,7 @@ export default function MarketPage() {
                 />
             </div>
 
-            <div className="bg-card rounded-2xl border border-border overflow-x-auto">
+            <div className="overflow-x-auto">
                 <Table>
                 <TableHeader>
                     <TableRow className="border-b-border hover:bg-transparent">
