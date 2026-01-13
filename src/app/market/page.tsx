@@ -207,8 +207,8 @@ export default function MarketPage() {
             <h1 className="text-3xl md:text-4xl font-bold text-white mb-4 font-headline">Crypto Market</h1>
             <p className="text-primary-paragraph-text mb-8">Live prices and market data for top cryptocurrencies.</p>
 
-            <div className="grid md:grid-cols-3 gap-8 mb-8">
-                <div className="md:col-span-2 bg-card p-6 rounded-2xl border border-border min-h-[400px]">
+            <div className="grid md:grid-cols-2 gap-8 mb-8">
+                <div className="bg-card p-6 rounded-2xl border border-border min-h-[400px]">
                   {loading && !selectedCoin ? (
                     <div className="w-full h-full flex items-center justify-center">
                       <Loader2 className="h-8 w-8 animate-spin text-primary" />
