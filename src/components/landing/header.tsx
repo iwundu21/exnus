@@ -23,9 +23,9 @@ export function Header() {
         scrolled ? 'bg-background/80 backdrop-blur-lg border-b border-border' : 'bg-transparent'
       )}
     >
-      <div className="container mx-auto flex h-20 items-center justify-between px-0">
+      <div className="container mx-auto flex h-20 items-center justify-between px-4 md:px-0">
         <a href="/#home" className="flex items-center gap-0 text-xl font-bold">
-          <Image src="/logo.png" alt="Exnus Logo" width={64} height={64} />
+          <Image src="/logo.png" alt="Exnus Logo" width={128} height={128} />
           <span className='font-headline text-foreground -ml-2'>Exnus</span>
         </a>
 
