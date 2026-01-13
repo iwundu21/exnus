@@ -48,7 +48,6 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-12">
             <div className="lg:col-span-2">
                  <a href="/#home" className="flex items-center gap-2 text-xl font-bold mb-4">
-                    <Gem className="h-6 w-6 text-logo-gold" />
                     <span className="text-foreground">Exnus Protocol</span>
                 </a>
                 <p className="text-muted-secondary-text">Decentralizing collaboration, together.</p>
