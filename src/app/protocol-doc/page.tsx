@@ -1,3 +1,4 @@
+
 import { Header } from "@/components/landing/header";
 import { Footer } from "@/components/landing/footer";
 import { Button } from "@/components/ui/button";
@@ -21,7 +22,7 @@ export default function ProtocolDocPage() {
               </a>
             </Button>
             <div className="prose prose-invert max-w-none">
-                <h1 className="text-3xl md:text-4xl font-bold text-white mb-8 font-headline">Exnus Protocol Documentation</h1>
+                <h1 className="text-3xl md:text-4xl font-bold mb-8 font-headline gradient-text bg-gradient-to-r from-teal-accent to-purple-accent">Exnus Protocol Documentation</h1>
                 
                 <h2 className="text-2xl font-semibold text-white mt-8 mb-4">Introduction</h2>
                 <p className="text-sm text-primary-paragraph-text leading-relaxed">
@@ -302,3 +303,5 @@ export default function ProtocolDocPage() {
     </div>
   );
 }
+
+    
