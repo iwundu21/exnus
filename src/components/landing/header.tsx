@@ -4,7 +4,6 @@
 import { useEffect, useState } from 'react';
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
-import { Gem } from 'lucide-react';
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -25,8 +24,8 @@ export function Header() {
       )}
     >
       <div className="container mx-auto flex h-20 items-center justify-between px-0">
-        <a href="/#home" className="flex items-center gap-2 text-xl font-bold">
-          <Gem className="h-6 w-6 text-logo-gold" />
+        <a href="/#home" className="flex items-center gap-3 text-xl font-bold">
+          <Image src="/logo.png" alt="Exnus Protocol Logo" width={32} height={32} />
           <span className='font-headline text-foreground'>Exnus Protocol</span>
         </a>
 
