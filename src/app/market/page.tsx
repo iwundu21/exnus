@@ -4,7 +4,7 @@ import { useState, useEffect, useMemo, useCallback } from 'react';
 import { Header } from "@/components/landing/header";
 import { Footer } from "@/components/landing/footer";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Search, Star, MoreHorizontal, ArrowUp, ArrowDown, ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
+import { Star, MoreHorizontal, ArrowUp, ArrowDown, ChevronLeft, ChevronRight, Loader2, Search } from "lucide-react";
 import { Section } from "@/components/landing/section";
 import { Input } from '@/components/ui/input';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -193,17 +193,6 @@ export default function MarketPage() {
       <main className="flex-1 py-12">
         <Section id="market-page">
           <div className="container mx-auto px-4 max-w-7xl">
-            <Button
-              asChild
-              variant="outline"
-              className="mb-8 rounded-full border-border text-muted-secondary-text hover:bg-accent hover:text-foreground hover:border-border/60"
-            >
-              <a href="/">
-                <ArrowLeft className="mr-2 h-4 w-4" />
-                Go Back
-              </a>
-            </Button>
-            
             <h1 className="text-3xl md:text-4xl font-bold text-white mb-4 font-headline">Crypto Market</h1>
             <p className="text-primary-paragraph-text mb-8">Live prices and market data for top cryptocurrencies.</p>
 
@@ -215,15 +204,21 @@ export default function MarketPage() {
                     </div>
                   ) : selectedCoin ? (
                     <>
-                      <div className="flex justify-between items-center mb-4">
+                      <div className="flex flex-wrap justify-between items-center mb-4 gap-4">
                           <div className="flex items-center gap-4">
                               <Image src={selectedCoin.image} alt={selectedCoin.name} width={32} height={32} />
-                              <h2 className="text-2xl font-bold text-white">{selectedCoin.name} ({selectedCoin.symbol.toUpperCase()})</h2>
-                              <Badge variant={selectedCoin.price_change_percentage_24h >= 0 ? "secondary" : "destructive"}>
-                                  {selectedCoin.price_change_percentage_24h >= 0 ? 'Up' : 'Down'} {Math.abs(selectedCoin.price_change_percentage_24h).toFixed(2)}%
-                              </Badge>
+                              <div>
+                                <h2 className="text-2xl font-bold text-white">{selectedCoin.name}</h2>
+                                <span className="text-sm text-muted-secondary-text">{selectedCoin.symbol.toUpperCase()}</span>
+                              </div>
                           </div>
-                          <p className="text-2xl font-bold text-white">{formatCurrency(selectedCoin.current_price)}</p>
+                          <div className="text-right">
+                             <p className="text-2xl font-bold text-white">{formatCurrency(selectedCoin.current_price)}</p>
+                             <div className={cn("flex items-center justify-end gap-1 text-sm", selectedCoin.price_change_percentage_24h >= 0 ? 'text-teal-accent' : 'text-destructive')}>
+                                  {selectedCoin.price_change_percentage_24h >= 0 ? <ArrowUp className="h-4 w-4" /> : <ArrowDown className="h-4 w-4" />}
+                                  {Math.abs(selectedCoin.price_change_percentage_24h).toFixed(2)}%
+                              </div>
+                          </div>
                       </div>
                       {chartLoading ? (
                           <div className="w-full h-[300px] flex items-center justify-center">
@@ -281,21 +276,21 @@ export default function MarketPage() {
                       <div className="space-y-4 text-sm">
                           <div className="flex justify-between items-center">
                               <span className="text-muted-secondary-text">Market Cap</span>
-                              <span className="font-medium text-white">{formatLargeNumber(selectedCoin.market_cap)}</span>
+                              <span className="font-medium text-white text-right">{formatLargeNumber(selectedCoin.market_cap)}</span>
                           </div>
                           <div className="flex justify-between items-center">
                               <span className="text-muted-secondary-text">24h Volume</span>
-                              <span className="font-medium text-white">{formatLargeNumber(selectedCoin.total_volume)}</span>
+                              <span className="font-medium text-white text-right">{formatLargeNumber(selectedCoin.total_volume)}</span>
                           </div>
                           <div className="flex justify-between items-center">
                               <span className="text-muted-secondary-text">24h Change</span>
-                              <span className={cn("font-medium", selectedCoin.price_change_percentage_24h >= 0 ? 'text-teal-accent' : 'text-destructive')}>
+                              <span className={cn("font-medium text-right", selectedCoin.price_change_percentage_24h >= 0 ? 'text-teal-accent' : 'text-destructive')}>
                                   {selectedCoin.price_change_percentage_24h.toFixed(2)}%
                               </span>
                           </div>
                           <div className="flex justify-between items-center">
                               <span className="text-muted-secondary-text">Symbol</span>
-                              <span className="font-medium text-white">{selectedCoin.symbol.toUpperCase()}</span>
+                              <span className="font-medium text-white text-right">{selectedCoin.symbol.toUpperCase()}</span>
                           </div>
                       </div>
                       <Button asChild className="w-full mt-6 bg-primary/90 hover:bg-primary">
@@ -324,18 +319,18 @@ export default function MarketPage() {
                 />
             </div>
 
-            <div className="bg-card rounded-2xl border border-border overflow-hidden">
+            <div className="bg-card rounded-2xl border border-border overflow-x-auto">
                 <Table>
                 <TableHeader>
                     <TableRow className="border-b-border hover:bg-transparent">
-                    <TableHead className="w-[50px]"></TableHead>
+                    <TableHead className="w-[50px] pl-4"></TableHead>
                     <TableHead>#</TableHead>
                     <TableHead>Coin</TableHead>
                     <TableHead className="text-right">Price</TableHead>
                     <TableHead className="text-right">24h %</TableHead>
-                    <TableHead className="text-right hidden md:table-cell">24h Volume</TableHead>
-                    <TableHead className="text-right hidden md:table-cell">Market Cap</TableHead>
-                    <TableHead className="text-right w-[50px]"></TableHead>
+                    <TableHead className="text-right">24h Volume</TableHead>
+                    <TableHead className="text-right">Market Cap</TableHead>
+                    <TableHead className="text-right w-[50px] pr-4"></TableHead>
                     </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -362,7 +357,7 @@ export default function MarketPage() {
                         )}
                         onClick={() => handleCoinSelect(coin)}
                     >
-                        <TableCell>
+                        <TableCell className="pl-4">
                             <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full">
                                 <Star className="h-4 w-4 text-muted-foreground" />
                             </Button>
@@ -371,7 +366,7 @@ export default function MarketPage() {
                         <TableCell>
                         <div className="flex items-center gap-3">
                             <Image src={coin.image} alt={coin.name} width={24} height={24} />
-                            <div className="font-bold text-white">{coin.name}</div>
+                            <div className="font-bold text-white whitespace-nowrap">{coin.name}</div>
                             <div className="text-sm text-muted-secondary-text">{coin.symbol.toUpperCase()}</div>
                         </div>
                         </TableCell>
@@ -382,9 +377,9 @@ export default function MarketPage() {
                                 {Math.abs(coin.price_change_percentage_24h).toFixed(2)}%
                             </span>
                         </TableCell>
-                        <TableCell className="text-right hidden md:table-cell text-white">{formatLargeNumber(coin.total_volume)}</TableCell>
-                        <TableCell className="text-right hidden md:table-cell text-white">{formatLargeNumber(coin.market_cap)}</TableCell>
-                         <TableCell>
+                        <TableCell className="text-right text-white">{formatLargeNumber(coin.total_volume)}</TableCell>
+                        <TableCell className="text-right text-white">{formatLargeNumber(coin.market_cap)}</TableCell>
+                         <TableCell className="pr-4">
                             <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full">
                                 <MoreHorizontal className="h-4 w-4 text-muted-foreground" />
                             </Button>
