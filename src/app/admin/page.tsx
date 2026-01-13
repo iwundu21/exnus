@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
-import { useAuth, useFirebase, useMemoFirebase } from '@/firebase/provider';
+import { useUser, useFirebase, useMemoFirebase } from '@/firebase/provider';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -41,7 +41,7 @@ type Subscriber = {
 }
 
 export default function AdminDashboard() {
-  const { user, isUserLoading } = useAuth();
+  const { user, isUserLoading } = useUser();
   const { firestore, auth } = useFirebase();
   const router = useRouter();
   const { toast } = useToast();
@@ -51,10 +51,10 @@ export default function AdminDashboard() {
   const [body, setBody] = useState('');
   const [isSending, setIsSending] = useState(false);
 
-  const campaignsRef = useMemoFirebase(() => firestore ? collection(firestore, 'email_campaigns') : null, [firestore]);
+  const campaignsRef = useMemoFirebase(() => firestore && user ? collection(firestore, 'email_campaigns') : null, [firestore, user]);
   const { data: campaigns, isLoading: campaignsLoading } = useCollection<Campaign>(campaignsRef);
 
-  const subscribersRef = useMemoFirebase(() => firestore ? collection(firestore, 'subscribers') : null, [firestore]);
+  const subscribersRef = useMemoFirebase(() => firestore && user ? collection(firestore, 'subscribers') : null, [firestore, user]);
   const { data: subscribers, isLoading: subscribersLoading } = useCollection<Subscriber>(subscribersRef);
 
 
