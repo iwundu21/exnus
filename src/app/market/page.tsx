@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
@@ -140,7 +141,7 @@ export default function MarketPage() {
                     <Loader2 className="h-8 w-8 animate-spin text-primary" />
                 </div>
             ) : selectedCoin ? (
-                <div className="bg-card p-4 sm:p-6 rounded-2xl border border-border">
+                <div className="bg-card rounded-2xl border border-border p-4 sm:p-6">
                     <div className="flex flex-wrap justify-between items-center gap-4">
                         <div className="flex items-center gap-4">
                             <Image src={selectedCoin.image} alt={selectedCoin.name} width={40} height={40} className="hidden sm:block" />
@@ -182,7 +183,7 @@ export default function MarketPage() {
                 />
             </div>
 
-            <div className="w-full overflow-x-auto">
+            <div className="w-full">
                 <Table>
                 <TableHeader>
                     <TableRow className="border-b-border hover:bg-transparent">
