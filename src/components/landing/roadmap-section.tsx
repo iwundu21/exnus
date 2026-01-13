@@ -1,7 +1,7 @@
 'use client';
 
 import { Section } from "./section";
-import { CheckCircle2, Circle, Rocket } from "lucide-react";
+import { CheckCircle2, Rocket } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const roadmapPhases = [
@@ -71,7 +71,7 @@ export function RoadmapSection() {
     const currentDate = new Date();
 
     return (
-        <>
+        <Section id="roadmap">
             <div className="text-center mb-12">
                 <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 font-headline">Our Roadmap</h2>
                 <p className="max-w-3xl mx-auto text-base text-primary-paragraph-text">
@@ -117,6 +117,6 @@ export function RoadmapSection() {
 
                 <p className="text-white font-semibold mt-8">Join us as we build the next generation of decentralized infrastructure. The future is collaborative, transparent, and community-owned.</p>
             </div>
-        </>
+        </Section>
     );
 }
