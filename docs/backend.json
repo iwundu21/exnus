@@ -1,74 +1,5 @@
 {
-  "entities": {
-    "EmailCampaign": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "EmailCampaign",
-      "type": "object",
-      "description": "Represents an email campaign created by an admin.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the email campaign."
-        },
-        "title": {
-          "type": "string",
-          "description": "Title of the email campaign."
-        },
-        "subject": {
-          "type": "string",
-          "description": "Subject line of the email."
-        },
-        "body": {
-          "type": "string",
-          "description": "HTML content of the email."
-        },
-        "bannerImageUrl": {
-          "type": "string",
-          "description": "URL of the banner image for the email campaign (can be a data URI).",
-          "format": "uri"
-        },
-        "createdAt": {
-          "type": "string",
-          "description": "Timestamp indicating when the campaign was created.",
-          "format": "date-time"
-        },
-        "sentAt": {
-          "type": "string",
-          "description": "Timestamp indicating when the email campaign was sent (if applicable).",
-          "format": "date-time"
-        }
-      },
-      "required": [
-        "id",
-        "title",
-        "subject",
-        "body",
-        "createdAt"
-      ]
-    },
-    "AdminDashboard": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "AdminDashboard",
-      "type": "object",
-      "description": "Represents the admin dashboard for managing the application and email campaigns.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the admin dashboard."
-        },
-        "emailCampaignIds": {
-          "type": "array",
-          "description": "List of references to email campaigns.",
-          "items": {
-            "type": "string"
-          }
-        }
-      },
-      "required": [
-        "id"
-      ]
-    }
-  },
+  "entities": {},
   "auth": {
     "providers": [
       "password",
@@ -76,35 +7,7 @@
     ]
   },
   "firestore": {
-    "structure": [
-      {
-        "path": "/email_campaigns/{emailCampaignId}",
-        "definition": {
-          "entityName": "EmailCampaign",
-          "schema": {
-            "$ref": "#/backend/entities/EmailCampaign"
-          },
-          "description": "Stores email campaign data.",
-          "params": [
-            {
-              "name": "emailCampaignId",
-              "description": "Unique identifier for the email campaign."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/admin_dashboard/dashboard",
-        "definition": {
-          "entityName": "AdminDashboard",
-          "schema": {
-            "$ref": "#/backend/entities/AdminDashboard"
-          },
-          "description": "Stores the admin dashboard information.",
-          "params": []
-        }
-      }
-    ],
-    "reasoning": "This Firestore data structure is designed to manage email campaigns and an admin dashboard for the Exnus Protocol Portal. Subscriber functionality has been removed. The key structural decisions are:\n\n1.  **Email Campaigns:** Email campaigns are stored in a top-level `email_campaigns` collection. No ownership here either.\n2. **Admin Dashboard:** The admin dashboard data is stored in a singleton document within the `admin_dashboard` collection. This approach is chosen because there's likely only one dashboard instance."
+    "structure": [],
+    "reasoning": "This Firestore data structure is currently empty as all entities and collections related to the admin dashboard and email campaigns have been removed."
   }
 }

@@ -1,51 +1,10 @@
 /**
- * Core Philosophy: This ruleset implements a "Public Subscription, Locked Admin" security model.
- * It allows any user, authenticated or not, to subscribe by creating a document.
- * However, all administrative functionalities are locked down and accessible only to a specific
- * administrator email address.
- *
- * Data Structure:
- * - /email_campaigns/{emailCampaignId}: Stores admin-created email campaigns.
- *
- * Key Security Decisions:
- * - Subscriber functionality has been removed.
- * - Admin-Only Access: All operations on `email_campaigns` and `admin_dashboard` collections are restricted to users who pass the `isAdmin()` check.
- *
- * Admin Identification: The `isAdmin()` function is a critical security gate. It now checks
- * for a specific email address ('mikeebube14@gmail.com'). This is a secure method for single-admin setups.
+ * Core Philosophy: This ruleset is currently locked down.
+ * There are no collections defined in the application, so all access is denied by default.
  */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-
-    // ----------------------------------------------------------------------
-    // Helper Functions
-    // ----------------------------------------------------------------------
-
-    /**
-     * Checks if a user is signed in.
-     */
-    function isSignedIn() {
-      return request.auth != null;
-    }
-
-    /**
-     * CRITICAL: Verifies if the authenticated user has admin privileges.
-     * This implementation checks for a specific email address.
-     */
-    function isAdmin() {
-      return isSignedIn() && request.auth.token.email.lower() == 'mikeebube14@gmail.com';
-    }
-
-    // ----------------------------------------------------------------------
-    // Collection Rules
-    // ----------------------------------------------------------------------
-
-    /**
-     * @description Manages email campaigns. Access is restricted to administrators.
-     */
-    match /email_campaigns/{emailCampaignId} {
-      allow read, write: if isAdmin();
-    }
+    // No rules defined, default deny all.
   }
 }
