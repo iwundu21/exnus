@@ -23,10 +23,10 @@ export function Header() {
         scrolled ? 'bg-background/80 backdrop-blur-lg border-b border-border' : 'bg-transparent'
       )}
     >
-      <div className="container mx-auto flex h-20 items-center justify-between px-4">
+      <div className="container mx-auto flex h-20 items-center justify-between px-0">
         <a href="/#home" className="flex items-center text-xl font-bold">
-          <Image src="/logo.png" alt="Exnus Logo" width={88} height={88} />
-          <span className='font-headline text-foreground -ml-2'>Exnus</span>
+          <Image src="/logo.png" alt="Exnus Logo" width={88} height={88} className="-mr-4" />
+          <span className='font-headline text-foreground'>Exnus</span>
         </a>
 
         <div>
