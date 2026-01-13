@@ -1,4 +1,4 @@
-import { PenSquare } from "lucide-react";
+
 import { Section } from "./section";
 
 const contributions = [
@@ -15,7 +15,7 @@ const contributions = [
     href: "#rewards",
   },
   {
-    icon: <PenSquare className="w-8 h-8 text-purple-accent" />,
+    icon: <div className="w-8 h-8" />,
     title: "Content & Docs",
     description: "Create high-quality documentation, tutorials, and articles to make the protocol accessible to everyone.",
     href: "#architecture",
