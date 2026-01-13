@@ -1,5 +1,5 @@
 import { Section } from "./section";
-import { Award, Coins, GitCommit, Code } from "lucide-react";
+import { Award, Coins } from "lucide-react";
 import { RewardsAnimation } from "./animations/rewards-animation";
 
 export function RewardsSection() {
@@ -19,7 +19,7 @@ export function RewardsSection() {
                     <div className="bg-card p-6 rounded-2xl border border-border">
                         <div className="flex items-center gap-4 mb-3">
                             <div className="bg-card-background p-3 rounded-full">
-                               <Code className="w-6 h-6 text-purple-accent" />
+                               <div className="w-6 h-6" />
                             </div>
                             <h3 className="text-xl font-semibold text-white">Contribution Mining</h3>
                         </div>
