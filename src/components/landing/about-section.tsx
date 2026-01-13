@@ -5,7 +5,7 @@ export function AboutSection() {
   return (
     <Section id="about">
       <div className="grid md:grid-cols-2 gap-16 items-center">
-        <div>
+        <div className="order-2 md:order-1">
           <h2 className="text-3xl md:text-4xl font-bold mb-4 font-headline text-primary">Overcoming Web3’s Core Challenges</h2>
           <p className="text-base text-primary-paragraph-text mb-8">
             Exnus Protocol addresses the critical challenge of coordinating and rewarding value creation in decentralized networks. Traditional models often fail to recognize diverse contributions, leading to misaligned incentives and unsustainable ecosystems.
@@ -21,7 +21,7 @@ export function AboutSection() {
             </div>
           </div>
         </div>
-        <div className="relative h-[300px] md:h-[400px]">
+        <div className="relative h-[300px] md:h-[400px] order-1 md:order-2">
            <NetworkAnimation />
         </div>
       </div>

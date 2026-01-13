@@ -48,7 +48,7 @@ export function Footer() {
             <div className="lg:col-span-2">
                  <a href="/#home" className="flex items-center gap-2 text-xl font-bold mb-4">
                     <Image src="/logo.png" alt="Exnus Logo" width={32} height={32} />
-                    <span className="text-foreground">Exnus</span>
+                    <span className="text-foreground">Exnus Protocol</span>
                 </a>
                 <p className="text-muted-secondary-text">Decentralizing collaboration, together.</p>
             </div>

@@ -24,7 +24,7 @@ export function GovernanceSection() {
   return (
     <Section id="governance">
       <div className="grid md:grid-cols-2 gap-16 items-center">
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4 order-2 md:order-1">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 font-headline">Protocol Governance</h2>
           <p className="text-base text-primary-paragraph-text">
             Exnus is governed by its community. We believe that those who contribute the most value should have the greatest say in the protocol's direction. Our governance model is designed to be fair, transparent, and resilient.
@@ -43,7 +43,7 @@ export function GovernanceSection() {
             ))}
           </div>
         </div>
-        <div className="relative h-[300px] md:h-[500px]">
+        <div className="relative h-[300px] md:h-[500px] order-1 md:order-2">
             <GovernanceAnimation />
         </div>
       </div>
