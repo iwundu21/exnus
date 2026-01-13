@@ -16,7 +16,7 @@ const contributions = [
     href: "#rewards",
   },
   {
-    icon: <PenSquare className="w-8 h-8 text-white" />,
+    icon: <div className="w-8 h-8"></div>,
     title: "Content & Docs",
     description: "Create high-quality documentation, tutorials, and articles to make the protocol accessible to everyone.",
     href: "#architecture",
