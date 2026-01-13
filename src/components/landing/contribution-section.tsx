@@ -10,7 +10,7 @@ const contributions = [
     href: "#governance",
   },
   {
-    icon: <Users className="w-8 h-8 text-white" />,
+    icon: <div className="w-8 h-8"></div>,
     title: "Community & Rewards",
     description: "Grow the Exnus ecosystem by contributing to the network and earning rewards for your impact.",
     href: "#rewards",
