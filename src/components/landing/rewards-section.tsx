@@ -19,7 +19,7 @@ export function RewardsSection() {
                     <div className="bg-card p-6 rounded-2xl border border-border">
                         <div className="flex items-center gap-4 mb-3">
                             <div className="bg-card-background p-3 rounded-full">
-                               
+                               <GitCommit className="w-6 h-6 text-purple-accent" />
                             </div>
                             <h3 className="text-xl font-semibold text-white">Contribution Mining</h3>
                         </div>
@@ -28,7 +28,7 @@ export function RewardsSection() {
                     <div className="bg-card p-6 rounded-2xl border border-border">
                          <div className="flex items-center gap-4 mb-3">
                             <div className="bg-card-background p-3 rounded-full">
-                               
+                               <Award className="w-6 h-6 text-purple-accent" />
                             </div>
                             <h3 className="text-xl font-semibold text-white">Reputation Score</h3>
                         </div>
@@ -37,7 +37,7 @@ export function RewardsSection() {
                     <div className="bg-card p-6 rounded-2xl border border-border">
                         <div className="flex items-center gap-4 mb-3">
                             <div className="bg-card-background p-3 rounded-full">
-                               
+                               <Coins className="w-6 h-6 text-purple-accent" />
                             </div>
                             <h3 className="text-xl font-semibold text-white">Treasury Bounties</h3>
                         </div>

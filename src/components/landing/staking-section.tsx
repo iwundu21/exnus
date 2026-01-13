@@ -1,6 +1,7 @@
 
 import { Section } from "./section";
 import { StakingAnimation } from "./animations/staking-animation";
+import { ShieldCheck, Zap, Repeat } from "lucide-react";
 
 export function StakingSection() {
     return (
@@ -9,7 +10,7 @@ export function StakingSection() {
                  <div className="flex flex-col gap-6 order-2 md:order-1">
                     <div className="flex items-start gap-4">
                         <div className="bg-card-background p-3 rounded-full mt-1">
-                           
+                           <ShieldCheck className="w-6 h-6 text-teal-accent" />
                         </div>
                         <div>
                             <h3 className="text-xl font-semibold text-white">Secure the Network</h3>
@@ -18,7 +19,7 @@ export function StakingSection() {
                     </div>
                      <div className="flex items-start gap-4">
                         <div className="bg-card-background p-3 rounded-full mt-1">
-                           
+                           <Zap className="w-6 h-6 text-teal-accent" />
                         </div>
                         <div>
                             <h3 className="text-xl font-semibold text-white">Time-lock for Multipliers</h3>
@@ -27,7 +28,7 @@ export function StakingSection() {
                     </div>
                      <div className="flex items-start gap-4">
                         <div className="bg-card-background p-3 rounded-full mt-1">
-                           
+                           <Repeat className="w-6 h-6 text-teal-accent" />
                         </div>
                         <div>
                             <h3 className="text-xl font-semibold text-white">Liquid Staking</h3>

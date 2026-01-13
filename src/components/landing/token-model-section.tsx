@@ -1,5 +1,5 @@
 import { Section } from "./section";
-import { Circle, Orbit } from "lucide-react";
+import { Circle, Orbit, Vote, Lock, Award } from "lucide-react";
 import { TokenomicsAnimation } from "./animations/tokenomics-animation";
 
 export function TokenModelSection() {
@@ -18,21 +18,21 @@ export function TokenModelSection() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
               <div className="flex flex-col items-center text-center gap-2">
                 <div className="bg-card-background p-3 rounded-full">
-                  <Circle className="w-7 h-7 text-lavender-accent" />
+                  <Vote className="w-7 h-7 text-lavender-accent" />
                 </div>
                 <h3 className="text-xl font-semibold text-white">Governance</h3>
                 <p className="text-primary-paragraph-text text-sm">Propose and vote on protocol changes.</p>
               </div>
               <div className="flex flex-col items-center text-center gap-2">
                 <div className="bg-card-background p-3 rounded-full">
-                  <Circle className="w-7 h-7 text-lavender-accent" />
+                  <Lock className="w-7 h-7 text-lavender-accent" />
                 </div>
                 <h3 className="text-xl font-semibold text-white">Staking</h3>
                 <p className="text-primary-paragraph-text text-sm">Secure the network and earn rewards.</p>
               </div>
               <div className="flex flex-col items-center text-center gap-2">
                 <div className="bg-card-background p-3 rounded-full">
-                  <Circle className="w-7 h-7 text-lavender-accent" />
+                  <Award className="w-7 h-7 text-lavender-accent" />
                 </div>
                 <h3 className="text-xl font-semibold text-white">Incentives</h3>
                 <p className="text-primary-paragraph-text text-sm">Receive rewards for valuable contributions.</p>

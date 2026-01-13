@@ -1,21 +1,21 @@
-import { PenSquare, Users } from "lucide-react";
+import { PenSquare, Users, Code } from "lucide-react";
 import { Section } from "./section";
 
 const contributions = [
   {
-    icon: <div className="w-8 h-8"></div>,
+    icon: <Code className="w-8 h-8 text-purple-accent" />,
     title: "Protocol Design",
     description: "Participate in discussions, propose improvements, and help shape the future of the Exnus architecture.",
     href: "#governance",
   },
   {
-    icon: <div className="w-8 h-8"></div>,
+    icon: <Users className="w-8 h-8 text-purple-accent" />,
     title: "Community & Rewards",
     description: "Grow the Exnus ecosystem by contributing to the network and earning rewards for your impact.",
     href: "#rewards",
   },
   {
-    icon: <div className="w-8 h-8"></div>,
+    icon: <PenSquare className="w-8 h-8 text-purple-accent" />,
     title: "Content & Docs",
     description: "Create high-quality documentation, tutorials, and articles to make the protocol accessible to everyone.",
     href: "#architecture",
