@@ -64,8 +64,8 @@ export function Footer() {
           console.error("Subscription error:", error);
           toast({
             variant: "destructive",
-            title: "Error",
-            description: "Could not subscribe. Please try again.",
+            title: "Subscription Failed",
+            description: error.message || "Could not subscribe. Please try again.",
           });
         });
     } else {
