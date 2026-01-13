@@ -19,7 +19,7 @@ export function Footer() {
   return (
     <footer id="join" className="border-t border-border py-16">
       <div className="container mx-auto px-4">
-        <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-12 mb-12">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
             <div>
                  <Link href="#home" className="flex items-center gap-2 text-xl font-bold mb-4">
                     <Gem className="h-6 w-6 text-logo-gold" />
@@ -50,16 +50,6 @@ export function Footer() {
                 <div className="flex flex-col gap-2 text-sm">
                     <p className="text-muted-secondary-text">Coming Soon</p>
                 </div>
-            </div>
-            <div>
-                <h3 className="text-lg font-semibold text-white mb-4">Join the Protocol</h3>
-                <p className="text-muted-secondary-text mb-4">Stay updated on the latest developments.</p>
-                <form className="flex w-full max-w-md items-center space-x-2">
-                    <Input type="email" placeholder="Email" className="bg-card-background border-border h-11" />
-                    <Button type="submit" size="lg" className="rounded-lg bg-primary text-primary-foreground hover:bg-primary/90">
-                        <Send className="w-5 h-5"/>
-                    </Button>
-                </form>
             </div>
         </div>
 
