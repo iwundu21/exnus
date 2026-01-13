@@ -13,15 +13,17 @@ export function HeroSection() {
   return (
     <section id="home" className="relative flex items-center justify-center pt-0 pb-24 text-center overflow-hidden min-h-[40vh] md:min-h-[50vh]">
       
-      <video
-        autoPlay
-        loop
-        muted
-        playsInline
-        className="absolute top-1/2 left-1/2 w-auto min-w-full min-h-full max-w-none -translate-x-1/2 -translate-y-1/2 object-cover object-top -z-10"
-      >
-        <source src="/world-4.mp4" type="video/mp4" />
-      </video>
+      <div className="absolute top-0 left-0 w-full h-full overflow-hidden -z-10">
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="absolute top-1/2 left-1/2 w-auto min-w-full min-h-full max-w-none -translate-x-1/2 -translate-y-[60%] object-cover"
+        >
+          <source src="/world-4.mp4" type="video/mp4" />
+        </video>
+      </div>
       
       <div className="z-10 flex flex-col items-center gap-4">
         <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white font-headline">
