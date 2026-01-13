@@ -1,6 +1,6 @@
 'use client';
 
-import { CandlestickChart, Gem, Send, BookOpen, Map, Circle } from "lucide-react";
+import { CandlestickChart, Gem, Send, BookOpen, Map, Circle, Mail } from "lucide-react";
 import Link from "next/link";
 import { Button } from "../ui/button";
 
@@ -75,25 +75,22 @@ export function Footer() {
                     <p className="text-muted-secondary-text">Coming Soon</p>
                 </div>
             </div>
-            <div>
-                <h3 className="text-lg font-semibold text-white mb-4">Join the Protocol</h3>
-                <p className="text-muted-secondary-text mb-4">Stay updated by joining our community channels.</p>
-                <div className="flex items-center gap-2">
-                  <Button asChild variant="outline" size="icon" className="h-11 w-11">
-                     <a href="https://x.com/exnusprotocol" target="_blank" rel="noopener noreferrer" className="text-muted-secondary-text hover:text-white transition-colors">
-                      <XLogo />
+             <div>
+                <h3 className="text-lg font-semibold text-white mb-4">Contact Us</h3>
+                 <p className="text-muted-secondary-text text-sm mb-4">For all inquiries, please reach out to the appropriate team.</p>
+                <div className="flex flex-col gap-3 text-sm">
+                    <a href="mailto:contact@exnus.xyz" className="flex items-center gap-2 text-muted-secondary-text hover:text-white transition-colors">
+                        <Mail className="w-4 h-4"/>
+                        <span>General Queries</span>
                     </a>
-                  </Button>
-                   <Button asChild variant="outline" size="icon" className="h-11 w-11">
-                     <a href="https://discord.gg/v8MpYYFdP8" target="_blank" rel="noopener noreferrer" className="text-muted-secondary-text hover:text-white transition-colors">
-                        <DiscordLogo />
+                     <a href="mailto:partnership@exnus.xyz" className="flex items-center gap-2 text-muted-secondary-text hover:text-white transition-colors">
+                        <Mail className="w-4 h-4"/>
+                        <span>Partnerships</span>
                     </a>
-                  </Button>
-                   <Button asChild variant="outline" size="icon" className="h-11 w-11">
-                    <a href="https://t.me/Exnusprotocol" target="_blank" rel="noopener noreferrer" className="text-muted-secondary-text hover:text-white transition-colors">
-                        <TelegramLogo />
+                     <a href="mailto:airdrop@exnus.xyz" className="flex items-center gap-2 text-muted-secondary-text hover:text-white transition-colors">
+                        <Mail className="w-4 h-4"/>
+                        <span>Airdrop Support</span>
                     </a>
-                  </Button>
                 </div>
             </div>
         </div>
