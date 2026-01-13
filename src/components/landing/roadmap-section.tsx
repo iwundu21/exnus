@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Section } from "./section";
@@ -82,7 +83,7 @@ export function RoadmapSection() {
     return (
         <Section id="roadmap">
             <div className="text-center mb-12">
-                <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 font-headline">Our Roadmap</h2>
+                <h2 className="text-3xl md:text-4xl font-bold mb-4 font-headline gradient-text bg-gradient-to-r from-teal-accent to-purple-accent">Our Roadmap</h2>
                 <p className="max-w-3xl mx-auto text-base text-primary-paragraph-text">
                     Follow our journey as we build the future of decentralized technology, one milestone at a time.
                 </p>
