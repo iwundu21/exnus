@@ -1,6 +1,5 @@
 import { PenSquare, Users } from "lucide-react";
 import { Section } from "./section";
-import Link from "next/link";
 
 const contributions = [
   {
@@ -34,7 +33,7 @@ export function ContributionSection() {
       </div>
       <div className="grid md:grid-cols-3 gap-6">
         {contributions.map((item, index) => (
-          <Link href={item.href} key={index} className="block">
+          <a href={item.href} key={index} className="block">
             <div className="bg-card p-6 h-full rounded-2xl border border-border flex flex-col items-start gap-4 transition-all duration-300 hover:-translate-y-2 hover:border-purple-accent/40">
               <div className="bg-card-background p-3 rounded-full">
                 {item.icon}
@@ -42,7 +41,7 @@ export function ContributionSection() {
               <h3 className="text-xl font-semibold text-white">{item.title}</h3>
               <p className="text-primary-paragraph-text">{item.description}</p>
             </div>
-          </Link>
+          </a>
         ))}
       </div>
     </Section>

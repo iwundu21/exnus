@@ -48,27 +48,27 @@ export function Footer() {
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-12">
             <div className="lg:col-span-2">
-                 <Link href="/#home" className="flex items-center gap-2 text-xl font-bold mb-4">
+                 <a href="/#home" className="flex items-center gap-2 text-xl font-bold mb-4">
                     <Gem className="h-6 w-6 text-logo-gold" />
                     <span className="text-foreground">Exnus</span>
-                </Link>
+                </a>
                 <p className="text-muted-secondary-text">Decentralizing collaboration, together.</p>
             </div>
              <div>
                 <h3 className="text-lg font-semibold text-white mb-4">Protocol</h3>
                 <div className="flex flex-col gap-2 text-sm">
-                    <Link href="/protocol-doc" className="text-muted-secondary-text hover:text-white transition-colors">Documentation</Link>
-                    <Link href="/roadmap" className="text-muted-secondary-text hover:text-white transition-colors">Roadmap</Link>
-                    <Link href="/tokenomics" className="text-muted-secondary-text hover:text-white transition-colors">Tokenomics</Link>
+                    <a href="/protocol-doc" className="text-muted-secondary-text hover:text-white transition-colors">Documentation</a>
+                    <a href="/roadmap" className="text-muted-secondary-text hover:text-white transition-colors">Roadmap</a>
+                    <a href="/tokenomics" className="text-muted-secondary-text hover:text-white transition-colors">Tokenomics</a>
                 </div>
             </div>
             <div>
                 <h3 className="text-lg font-semibold text-white mb-4">Market</h3>
                 <div className="flex flex-col gap-2 text-sm">
-                    <Link href="/market" className="text-muted-secondary-text hover:text-white transition-colors flex items-center gap-2">
+                    <a href="/market" className="text-muted-secondary-text hover:text-white transition-colors flex items-center gap-2">
                         <CandlestickChart className="w-4 h-4" />
                         Live Market
-                    </Link>
+                    </a>
                 </div>
             </div>
              <div>

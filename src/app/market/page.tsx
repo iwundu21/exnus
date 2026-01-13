@@ -4,7 +4,6 @@ import { useState, useEffect, useMemo, useCallback } from 'react';
 import { Header } from "@/components/landing/header";
 import { Footer } from "@/components/landing/footer";
 import { Button } from "@/components/ui/button";
-import Link from "next/link";
 import { ArrowLeft, Search, Star, MoreHorizontal, ArrowUp, ArrowDown, ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
 import { Section } from "@/components/landing/section";
 import { Input } from '@/components/ui/input';
@@ -199,10 +198,10 @@ export default function MarketPage() {
               variant="outline"
               className="mb-8 rounded-full border-border text-muted-secondary-text hover:bg-accent hover:text-foreground hover:border-border/60"
             >
-              <Link href="/">
+              <a href="/">
                 <ArrowLeft className="mr-2 h-4 w-4" />
                 Go Back
-              </Link>
+              </a>
             </Button>
             
             <h1 className="text-3xl md:text-4xl font-bold text-white mb-4 font-headline">Crypto Market</h1>
@@ -300,9 +299,9 @@ export default function MarketPage() {
                           </div>
                       </div>
                       <Button asChild className="w-full mt-6 bg-primary/90 hover:bg-primary">
-                        <Link href={`https://jup.ag/swap/USDC-${selectedCoin.symbol.toUpperCase()}`} target="_blank" rel="noopener noreferrer">
+                        <a href={`https://jup.ag/swap/USDC-${selectedCoin.symbol.toUpperCase()}`} target="_blank" rel="noopener noreferrer">
                             Trade {selectedCoin.symbol.toUpperCase()}
-                        </Link>
+                        </a>
                       </Button>
                     </>
                   ) : (

@@ -4,7 +4,6 @@
 import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { ArrowRight, BookOpen, Map, Circle, CandlestickChart } from "lucide-react";
-import Link from 'next/link';
 import { WorldNetworkAnimation } from "./world-network-animation";
 import { ComingSoonDialog } from './coming-soon-dialog';
 
@@ -27,28 +26,28 @@ export function HeroSection() {
           
           <div className="flex flex-wrap justify-center gap-2 mt-4 sm:mt-0">
                 <Button variant="outline" className="rounded-full border-border/60 bg-card-background/50 hover:bg-accent/50" asChild>
-                    <Link href="/protocol-doc">
+                    <a href="/protocol-doc">
                         <BookOpen className="mr-2" />
                         Docs
-                    </Link>
+                    </a>
                 </Button>
                 <Button variant="outline" className="rounded-full border-border/60 bg-card-background/50 hover:bg-accent/50" asChild>
-                    <Link href="/roadmap">
+                    <a href="/roadmap">
                         <Map className="mr-2" />
                         Roadmap
-                    </Link>
+                    </a>
                 </Button>
                  <Button variant="outline" className="rounded-full border-border/60 bg-card-background/50 hover:bg-accent/50" asChild>
-                    <Link href="/tokenomics">
+                    <a href="/tokenomics">
                         <Circle className="mr-2" />
                         Tokenomics
-                    </Link>
+                    </a>
                 </Button>
                  <Button variant="outline" className="rounded-full border-border/60 bg-card-background/50 hover:bg-accent/50" asChild>
-                    <Link href="/market">
+                    <a href="/market">
                         <CandlestickChart className="mr-2" />
                         Market
-                    </Link>
+                    </a>
                 </Button>
             </div>
         </div>

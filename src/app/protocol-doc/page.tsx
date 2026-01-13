@@ -1,7 +1,6 @@
 import { Header } from "@/components/landing/header";
 import { Footer } from "@/components/landing/footer";
 import { Button } from "@/components/ui/button";
-import Link from "next/link";
 import { ArrowLeft, Check, Shield, Layers, Database, Network, GitCommit, Users, Vote as VoteIcon, Lock, Award, BookOpen as DocsIcon, BrainCircuit } from "lucide-react";
 import { Section } from "@/components/landing/section";
 
@@ -17,10 +16,10 @@ export default function ProtocolDocPage() {
               variant="outline"
               className="mb-8 rounded-full border-border text-muted-secondary-text hover:bg-accent hover:text-foreground hover:border-border/60"
             >
-              <Link href="/">
+              <a href="/">
                 <ArrowLeft className="mr-2 h-4 w-4" />
                 Go Back
-              </Link>
+              </a>
             </Button>
             <div className="prose prose-invert max-w-none">
                 <h1 className="text-3xl md:text-4xl font-bold text-white mb-8 font-headline">Exnus Protocol Documentation</h1>
