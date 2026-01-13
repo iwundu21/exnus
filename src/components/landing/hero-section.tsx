@@ -3,7 +3,7 @@
 
 import { useState } from 'react';
 import { Button } from "@/components/ui/button";
-import { ArrowRight, BookOpen, Map, Circle } from "lucide-react";
+import { ArrowRight, BookOpen, Map, Circle, CandlestickChart } from "lucide-react";
 import Link from 'next/link';
 import { WorldNetworkAnimation } from "./world-network-animation";
 import { ComingSoonDialog } from './coming-soon-dialog';
@@ -34,6 +34,32 @@ export function HeroSection() {
               <ArrowRight className="ml-2 h-5 w-5" />
             </a>
           </Button>
+          <div className="flex flex-wrap justify-center gap-2 mt-4 sm:mt-0">
+                <Button variant="outline" className="rounded-full border-border/60 bg-card-background/50 hover:bg-accent/50" asChild>
+                    <Link href="/protocol-doc">
+                        <BookOpen className="mr-2" />
+                        Docs
+                    </Link>
+                </Button>
+                <Button variant="outline" className="rounded-full border-border/60 bg-card-background/50 hover:bg-accent/50" asChild>
+                    <Link href="/roadmap">
+                        <Map className="mr-2" />
+                        Roadmap
+                    </Link>
+                </Button>
+                 <Button variant="outline" className="rounded-full border-border/60 bg-card-background/50 hover:bg-accent/50" asChild>
+                    <Link href="/tokenomics">
+                        <Circle className="mr-2" />
+                        Tokenomics
+                    </Link>
+                </Button>
+                 <Button variant="outline" className="rounded-full border-border/60 bg-card-background/50 hover:bg-accent/50" asChild>
+                    <Link href="/market">
+                        <CandlestickChart className="mr-2" />
+                        Market
+                    </Link>
+                </Button>
+            </div>
         </div>
       </div>
       <ComingSoonDialog open={isDialogOpen} onOpenChange={setIsDialogOpen} />
