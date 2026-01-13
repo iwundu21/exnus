@@ -4,10 +4,10 @@
 
 @layer base {
   :root {
-    --background: 222 41% 5%; /* #05070f */
+    --background: 222 41% 15%;
     --foreground: 215 14% 91%; /* #E5E7EB */
     
-    --card: 222 37% 14%; /* #181e33 */
+    --card: 222 37% 24%;
     --card-foreground: 215 14% 91%;
     
     --popover: 222 41% 5%;
@@ -33,8 +33,8 @@
     --ring: 215 91% 65%;
 
     /* Custom colors from the image palette */
-    --page-background: 222 41% 5%; /* #05070f */
-    --card-background: 222 37% 14%; /* #181e33 */
+    --page-background: 222 41% 15%;
+    --card-background: 222 37% 24%;
     --white-text: 0 0% 100%;
     --primary-paragraph-text: 217 19% 75%; /* #B0B6BF */
     --muted-secondary-text: 220 13% 56%; /* #828893 */
