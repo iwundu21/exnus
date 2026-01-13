@@ -6,6 +6,8 @@ import Link from "next/link";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { useToast } from "@/hooks/use-toast";
+import { addSubscriber } from "@/firebase/db";
+import { useFirestore } from "@/firebase";
 
 // X logo SVG component
 const XLogo = () => (
@@ -45,15 +47,27 @@ const TelegramLogo = () => (
 export function Footer() {
   const [email, setEmail] = useState('');
   const { toast } = useToast();
+  const firestore = useFirestore();
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (email) {
-      toast({
-        title: "Subscribed!",
-        description: "You've been added to our mailing list.",
-      });
-      setEmail(''); // Clear the input
+    if (email && firestore) {
+      addSubscriber(firestore, { email })
+        .then(() => {
+          toast({
+            title: "Subscribed!",
+            description: "You've been added to our mailing list.",
+          });
+          setEmail('');
+        })
+        .catch((error) => {
+          console.error("Subscription error:", error);
+          toast({
+            variant: "destructive",
+            title: "Error",
+            description: "Could not subscribe. Please try again.",
+          });
+        });
     } else {
       toast({
         variant: "destructive",
