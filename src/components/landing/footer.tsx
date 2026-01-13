@@ -1,6 +1,7 @@
+
 'use client';
 
-import { CandlestickChart, Send, BookOpen, Map, Circle, Mail } from "lucide-react";
+import { CandlestickChart, Send, BookOpen, Map, Circle, Mail, Gem } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -47,7 +48,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-12">
             <div className="lg:col-span-2">
                  <a href="/#home" className="flex items-center gap-2 text-xl font-bold mb-4">
-                    <Image src="/logo.png" alt="Exnus Logo" width={32} height={32} />
+                    <Gem className="h-6 w-6 text-logo-gold" />
                     <span className="text-foreground">Exnus Protocol</span>
                 </a>
                 <p className="text-muted-secondary-text">Decentralizing collaboration, together.</p>
