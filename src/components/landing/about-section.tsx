@@ -21,7 +21,7 @@ export function AboutSection() {
             </div>
           </div>
         </div>
-        <div className="relative h-[400px] hidden md:block">
+        <div className="relative h-[300px] md:h-[400px]">
            <NetworkAnimation />
         </div>
       </div>

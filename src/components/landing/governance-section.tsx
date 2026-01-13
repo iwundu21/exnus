@@ -29,9 +29,6 @@ export function GovernanceSection() {
           <p className="text-base text-primary-paragraph-text">
             Exnus is governed by its community. We believe that those who contribute the most value should have the greatest say in the protocol's direction. Our governance model is designed to be fair, transparent, and resilient.
           </p>
-           <div className="relative h-[300px] mt-4 md:hidden">
-              <GovernanceAnimation />
-            </div>
           <div className="flex flex-col gap-6 mt-4">
             {governanceFeatures.map((feature, index) => (
               <div key={index} className="flex items-start gap-4 p-4 rounded-lg bg-card border border-transparent hover:border-border transition-colors">
@@ -46,7 +43,7 @@ export function GovernanceSection() {
             ))}
           </div>
         </div>
-        <div className="relative h-[500px] hidden md:block">
+        <div className="relative h-[300px] md:h-[500px]">
             <GovernanceAnimation />
         </div>
       </div>
