@@ -1,4 +1,4 @@
-import { PenSquare, Users } from "lucide-react";
+import { PenSquare } from "lucide-react";
 import { Section } from "./section";
 
 const contributions = [
@@ -9,7 +9,7 @@ const contributions = [
     href: "#governance",
   },
   {
-    icon: <Users className="w-8 h-8 text-purple-accent" />,
+    icon: <div className="w-8 h-8" />,
     title: "Community & Rewards",
     description: "Grow the Exnus ecosystem by contributing to the network and earning rewards for your impact.",
     href: "#rewards",

@@ -1,7 +1,7 @@
 import { Header } from "@/components/landing/header";
 import { Footer } from "@/components/landing/footer";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Check, Shield, Layers, Database, Network, Users, Vote as VoteIcon, Lock, Award, BookOpen as DocsIcon, BrainCircuit } from "lucide-react";
+import { ArrowLeft, Check, Shield, Layers, Database, Network, Vote as VoteIcon, Lock, Award, BookOpen as DocsIcon, BrainCircuit } from "lucide-react";
 import { Section } from "@/components/landing/section";
 
 export default function ProtocolDocPage() {
@@ -214,7 +214,7 @@ export default function ProtocolDocPage() {
                       <h5 className="font-semibold text-white text-xs">Development</h5>
                     </div>
                     <div className="flex flex-col items-center gap-2 p-2 bg-card-background/50 rounded-lg border border-border/50">
-                      <Users className="w-5 h-5 text-purple-accent"/>
+                      
                       <h5 className="font-semibold text-white text-xs">Community</h5>
                     </div>
                     <div className="flex flex-col items-center gap-2 p-2 bg-card-background/50 rounded-lg border border-border/50">
