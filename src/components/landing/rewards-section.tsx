@@ -28,7 +28,7 @@ export function RewardsSection() {
                     <div className="bg-card p-6 rounded-2xl border border-border">
                          <div className="flex items-center gap-4 mb-3">
                             <div className="bg-card-background p-3 rounded-full">
-                               <Award className="w-7 h-7 text-lavender-accent" />
+                               
                             </div>
                             <h3 className="text-xl font-semibold text-white">Reputation Score</h3>
                         </div>
