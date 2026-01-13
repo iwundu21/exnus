@@ -8,12 +8,7 @@ import { Star, MoreHorizontal, ArrowUp, ArrowDown, ChevronLeft, ChevronRight, Lo
 import { Section } from "@/components/landing/section";
 import { Input } from '@/components/ui/input';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import {
-  ChartContainer,
-} from "@/components/ui/chart"
-import { Area, AreaChart, CartesianGrid, XAxis, YAxis, ResponsiveContainer, Tooltip } from "recharts"
 import { cn } from '@/lib/utils';
-import { Badge } from '@/components/ui/badge';
 import Image from 'next/image';
 
 type CryptoData = {
@@ -28,9 +23,6 @@ type CryptoData = {
   market_cap_rank: number;
 };
 
-type ChartDataResponse = {
-    prices: [number, number][];
-}
 
 const formatCurrency = (value: number) => {
     if (value === null || value === undefined) return '$0.00';
@@ -57,9 +49,7 @@ export default function MarketPage() {
   const [debouncedSearchQuery, setDebouncedSearchQuery] = useState('');
   const [coins, setCoins] = useState<CryptoData[]>([]);
   const [selectedCoin, setSelectedCoin] = useState<CryptoData | null>(null);
-  const [chartData, setChartData] = useState<{time: string, value: number}[]>([]);
   const [loading, setLoading] = useState(true);
-  const [chartLoading, setChartLoading] = useState(false);
   const [page, setPage] = useState(1);
   const [error, setError] = useState<string | null>(null);
 
@@ -128,58 +118,9 @@ export default function MarketPage() {
     fetchData();
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearchQuery, page]);
-
-
-  // Chart data fetching effect
-  useEffect(() => {
-    if (!selectedCoin?.id) {
-      setChartData([]);
-      return;
-    }
-
-    const fetchChartData = async (coinId: string) => {
-      setChartLoading(true);
-      try {
-        // Using a direct fetch here to avoid creating another server endpoint for this specific call.
-        // It's also better to include an API key if CoinGecko requires it.
-        const response = await fetch(`https://api.coingecko.com/api/v3/coins/${coinId}/market_chart?vs_currency=usd&days=30&interval=daily`, {
-            headers: {
-                'Accept': 'application/json',
-                // Add API key header if you have one from CoinGecko
-                // 'x-cg-demo-api-key': 'YOUR_COINGECKO_API_KEY'
-            }
-        });
-         if (!response.ok) {
-          throw new Error('Failed to fetch chart data');
-        }
-        const data: ChartDataResponse = await response.json();
-        const formattedChartData = data.prices.map(price => ({
-          time: new Date(price[0]).toLocaleDateString(),
-          value: price[1]
-        }));
-        setChartData(formattedChartData);
-      } catch (error) {
-        console.error(error);
-        setChartData([]);
-      } finally {
-        setChartLoading(false);
-      }
-    };
-    
-    fetchChartData(selectedCoin.id);
-  }, [selectedCoin?.id]);
-
-
-  const chartConfig = useMemo(() => selectedCoin ? {
-    price: {
-      label: selectedCoin.symbol.toUpperCase(),
-      color: "hsl(var(--primary))",
-    },
-  } : {}, [selectedCoin]);
   
   const handleCoinSelect = useCallback((coin: CryptoData) => {
     setSelectedCoin(coin);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
   
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -193,122 +134,44 @@ export default function MarketPage() {
       <main className="flex-1 py-12">
         <Section id="market-page">
           <div className="container mx-auto px-4 max-w-7xl">
-            <h1 className="text-3xl md:text-4xl font-bold text-white mb-4 font-headline">Crypto Market</h1>
-            <p className="text-primary-paragraph-text mb-8">Live prices and market data for top cryptocurrencies.</p>
-
-            <div className="grid md:grid-cols-2 gap-8 mb-8">
-                <div className="bg-card p-6 rounded-2xl border border-border min-h-[400px]">
-                  {loading && !selectedCoin ? (
-                    <div className="w-full h-full flex items-center justify-center">
-                      <Loader2 className="h-8 w-8 animate-spin text-primary" />
-                    </div>
-                  ) : selectedCoin ? (
-                    <>
-                      <div className="flex flex-wrap justify-between items-center mb-4 gap-4">
-                          <div className="flex items-center gap-4">
-                              <Image src={selectedCoin.image} alt={selectedCoin.name} width={32} height={32} />
-                              <div>
-                                <h2 className="text-2xl font-bold text-white">{selectedCoin.name}</h2>
-                                <span className="text-sm text-muted-secondary-text">{selectedCoin.symbol.toUpperCase()}</span>
-                              </div>
-                          </div>
-                          <div className="text-right">
-                             <p className="text-2xl font-bold text-white">{formatCurrency(selectedCoin.current_price)}</p>
-                             <div className={cn("flex items-center justify-end gap-1 text-sm", selectedCoin.price_change_percentage_24h >= 0 ? 'text-teal-accent' : 'text-destructive')}>
-                                  {selectedCoin.price_change_percentage_24h >= 0 ? <ArrowUp className="h-4 w-4" /> : <ArrowDown className="h-4 w-4" />}
-                                  {Math.abs(selectedCoin.price_change_percentage_24h).toFixed(2)}%
-                              </div>
-                          </div>
-                      </div>
-                      {chartLoading ? (
-                          <div className="w-full h-[300px] flex items-center justify-center">
-                              <Loader2 className="h-8 w-8 animate-spin text-primary" />
-                          </div>
-                      ) : (
-                          <ChartContainer config={chartConfig} className="w-full h-[300px]">
-                              <ResponsiveContainer>
-                                  <AreaChart data={chartData} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
-                                      <defs>
-                                          <linearGradient id="chart-gradient" x1="0" y1="0" x2="0" y2="1">
-                                          <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.8}/>
-                                          <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0}/>
-                                          </linearGradient>
-                                      </defs>
-                                      <CartesianGrid vertical={false} stroke="hsl(var(--border))" strokeDasharray="3 3"/>
-                                      <XAxis dataKey="time" stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} />
-                                      <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `$${Number(value).toFixed(0)}`} domain={['dataMin', 'dataMax']} />
-                                      <Tooltip
-                                          content={({ active, payload, label }) =>
-                                          active && payload && payload.length ? (
-                                              <div className="rounded-lg border bg-card p-2 shadow-sm">
-                                              <div className="grid grid-cols-1 gap-2">
-                                                  <div className="flex flex-col">
-                                                  <span className="text-[0.70rem] uppercase text-muted-foreground">{label}</span>
-                                                  <span className="font-bold text-foreground">
-                                                      {formatCurrency(payload[0].value as number)}
-                                                  </span>
-                                                  </div>
-                                              </div>
-                                              </div>
-                                          ) : null
-                                          }
-                                      />
-                                      <Area type="monotone" dataKey="value" stroke="hsl(var(--primary))" fillOpacity={1} fill="url(#chart-gradient)" />
-                                  </AreaChart>
-                              </ResponsiveContainer>
-                          </ChartContainer>
-                      )}
-                    </>
-                  ) : (
-                     <div className="w-full h-full flex items-center justify-center">
-                       <p>No coin selected.</p>
-                    </div>
-                  )}
+            
+            {loading && !selectedCoin ? (
+                <div className="bg-card p-6 rounded-2xl border border-border flex items-center justify-center min-h-[140px]">
+                    <Loader2 className="h-8 w-8 animate-spin text-primary" />
                 </div>
-                <div className="bg-card p-6 rounded-2xl border border-border flex flex-col justify-between min-h-[400px]">
-                  {loading && !selectedCoin ? (
-                     <div className="w-full h-full flex items-center justify-center">
-                       <Loader2 className="h-8 w-8 animate-spin text-primary" />
+            ) : selectedCoin ? (
+                <div className="bg-card p-4 sm:p-6 rounded-2xl border border-border">
+                    <div className="flex flex-wrap justify-between items-center gap-4">
+                        <div className="flex items-center gap-4">
+                            <Image src={selectedCoin.image} alt={selectedCoin.name} width={40} height={40} className="hidden sm:block" />
+                            <Image src={selectedCoin.image} alt={selectedCoin.name} width={32} height={32} className="sm:hidden" />
+                            <div>
+                                <h2 className="text-xl sm:text-2xl font-bold text-white">{selectedCoin.name}</h2>
+                                <span className="text-sm text-muted-secondary-text">{selectedCoin.symbol.toUpperCase()}</span>
+                            </div>
+                        </div>
+                        <div className="text-right">
+                           <p className="text-xl sm:text-2xl font-bold text-white">{formatCurrency(selectedCoin.current_price)}</p>
+                           <div className={cn("flex items-center justify-end gap-1 text-sm", selectedCoin.price_change_percentage_24h >= 0 ? 'text-teal-accent' : 'text-destructive')}>
+                                {selectedCoin.price_change_percentage_24h >= 0 ? <ArrowUp className="h-4 w-4" /> : <ArrowDown className="h-4 w-4" />}
+                                {Math.abs(selectedCoin.price_change_percentage_24h).toFixed(2)}%
+                            </div>
+                        </div>
                     </div>
-                  ) : selectedCoin ? (
-                    <>
-                      <h3 className="text-xl font-semibold text-white mb-4">Market Stats</h3>
-                      <div className="space-y-4 text-sm">
-                          <div className="flex justify-between items-center">
-                              <span className="text-muted-secondary-text">Market Cap</span>
-                              <span className="font-medium text-white text-right">{formatLargeNumber(selectedCoin.market_cap)}</span>
-                          </div>
-                          <div className="flex justify-between items-center">
-                              <span className="text-muted-secondary-text">24h Volume</span>
-                              <span className="font-medium text-white text-right">{formatLargeNumber(selectedCoin.total_volume)}</span>
-                          </div>
-                          <div className="flex justify-between items-center">
-                              <span className="text-muted-secondary-text">24h Change</span>
-                              <span className={cn("font-medium text-right", selectedCoin.price_change_percentage_24h >= 0 ? 'text-teal-accent' : 'text-destructive')}>
-                                  {selectedCoin.price_change_percentage_24h.toFixed(2)}%
-                              </span>
-                          </div>
-                          <div className="flex justify-between items-center">
-                              <span className="text-muted-secondary-text">Symbol</span>
-                              <span className="font-medium text-white text-right">{selectedCoin.symbol.toUpperCase()}</span>
-                          </div>
-                      </div>
-                      <Button asChild className="w-full mt-6 bg-primary/90 hover:bg-primary">
+                     <Button asChild className="w-full mt-6 bg-primary/90 hover:bg-primary">
                         <a href={`https://jup.ag/swap/USDC-${selectedCoin.symbol.toUpperCase()}`} target="_blank" rel="noopener noreferrer">
                             Trade {selectedCoin.symbol.toUpperCase()}
                         </a>
                       </Button>
-                    </>
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center">
-                       <p>No stats available.</p>
-                    </div>
-                  )}
                 </div>
-            </div>
+            ) : (
+                <div className="bg-card p-6 rounded-2xl border border-border flex items-center justify-center min-h-[140px]">
+                    <p>No coin selected.</p>
+                </div>
+            )}
+            
 
-
-            <div className="relative mb-4">
+            <div className="relative my-8">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                 <Input 
                     type="text"
@@ -319,18 +182,18 @@ export default function MarketPage() {
                 />
             </div>
 
-            <div className="overflow-x-auto">
+            <div>
                 <Table>
                 <TableHeader>
                     <TableRow className="border-b-border hover:bg-transparent">
                     <TableHead className="w-[50px] pl-4"></TableHead>
                     <TableHead>#</TableHead>
                     <TableHead>Coin</TableHead>
-                    <TableHead className="text-right">Price</TableHead>
-                    <TableHead className="text-right">24h %</TableHead>
-                    <TableHead className="text-right">24h Volume</TableHead>
-                    <TableHead className="text-right">Market Cap</TableHead>
-                    <TableHead className="text-right w-[50px] pr-4"></TableHead>
+                    <TableHead className="text-right hidden md:table-cell">Price</TableHead>
+                    <TableHead className="text-right hidden md:table-cell">24h %</TableHead>
+                    <TableHead className="text-right hidden lg:table-cell">24h Volume</TableHead>
+                    <TableHead className="text-right hidden lg:table-cell">Market Cap</TableHead>
+                    <TableHead className="text-right w-[50px] pr-4 hidden sm:table-cell"></TableHead>
                     </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -370,16 +233,16 @@ export default function MarketPage() {
                             <div className="text-sm text-muted-secondary-text">{coin.symbol.toUpperCase()}</div>
                         </div>
                         </TableCell>
-                        <TableCell className="text-right font-medium text-white">{formatCurrency(coin.current_price)}</TableCell>
-                        <TableCell className="text-right">
+                        <TableCell className="text-right font-medium text-white hidden md:table-cell">{formatCurrency(coin.current_price)}</TableCell>
+                        <TableCell className="text-right hidden md:table-cell">
                             <span className={cn(coin.price_change_percentage_24h >= 0 ? 'text-teal-accent' : 'text-destructive', 'flex items-center justify-end gap-1')}>
                                 {coin.price_change_percentage_24h >= 0 ? <ArrowUp className="h-3 w-3" /> : <ArrowDown className="h-3 w-3" />}
                                 {Math.abs(coin.price_change_percentage_24h).toFixed(2)}%
                             </span>
                         </TableCell>
-                        <TableCell className="text-right text-white">{formatLargeNumber(coin.total_volume)}</TableCell>
-                        <TableCell className="text-right text-white">{formatLargeNumber(coin.market_cap)}</TableCell>
-                         <TableCell className="pr-4">
+                        <TableCell className="text-right text-white hidden lg:table-cell">{formatLargeNumber(coin.total_volume)}</TableCell>
+                        <TableCell className="text-right text-white hidden lg:table-cell">{formatLargeNumber(coin.market_cap)}</TableCell>
+                         <TableCell className="pr-4 hidden sm:table-cell">
                             <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full">
                                 <MoreHorizontal className="h-4 w-4 text-muted-foreground" />
                             </Button>
