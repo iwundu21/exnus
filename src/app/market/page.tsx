@@ -34,6 +34,7 @@ type ChartDataResponse = {
 }
 
 const formatCurrency = (value: number) => {
+    if (value === null || value === undefined) return '$0.00';
     return new Intl.NumberFormat('en-US', {
       style: 'currency',
       currency: 'USD',
@@ -85,12 +86,20 @@ export default function MarketPage() {
         const params = new URLSearchParams({
             page: String(page),
             limit: String(COINS_PER_PAGE),
-            query: debouncedSearchQuery
         });
+
+        if (debouncedSearchQuery) {
+            params.set('query', debouncedSearchQuery);
+        }
 
         const response = await fetch(`/api/coins?${params.toString()}`);
         if (!response.ok) {
-            const errorData = await response.json();
+            let errorData = { error: 'Failed to fetch coin data.' };
+            try {
+                errorData = await response.json();
+            } catch(e) {
+                // Ignore if response is not JSON
+            }
             throw new Error(errorData.error || 'Failed to fetch coin data.');
         }
 
@@ -132,7 +141,15 @@ export default function MarketPage() {
     const fetchChartData = async (coinId: string) => {
       setChartLoading(true);
       try {
-        const response = await fetch(`https://api.coingecko.com/api/v3/coins/${coinId}/market_chart?vs_currency=usd&days=30&interval=daily`);
+        // Using a direct fetch here to avoid creating another server endpoint for this specific call.
+        // It's also better to include an API key if CoinGecko requires it.
+        const response = await fetch(`https://api.coingecko.com/api/v3/coins/${coinId}/market_chart?vs_currency=usd&days=30&interval=daily`, {
+            headers: {
+                'Accept': 'application/json',
+                // Add API key header if you have one from CoinGecko
+                // 'x-cg-demo-api-key': 'YOUR_COINGECKO_API_KEY'
+            }
+        });
          if (!response.ok) {
           throw new Error('Failed to fetch chart data');
         }
@@ -326,8 +343,8 @@ export default function MarketPage() {
                     {loading ? (
                         Array.from({ length: 10 }).map((_, index) => (
                             <TableRow key={index} className="border-b-border/50 h-[68px]">
-                                <TableCell colSpan={8}>
-                                    {index === 4 && <Loader2 className="mx-auto h-6 w-6 animate-spin text-primary" />}
+                                <TableCell colSpan={8} className="p-0">
+                                    {index === 4 && <div className="flex justify-center"><Loader2 className="h-6 w-6 animate-spin text-primary" /></div>}
                                 </TableCell>
                             </TableRow>
                         ))
