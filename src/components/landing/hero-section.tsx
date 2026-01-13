@@ -11,7 +11,7 @@ export function HeroSection() {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
   return (
-    <section id="home" className="relative flex items-center justify-center pt-0 pb-24 text-center overflow-hidden min-h-[50vh] md:min-h-[60vh]">
+    <section id="home" className="relative flex items-center justify-center pt-0 pb-24 text-center overflow-hidden min-h-[40vh] md:min-h-[50vh]">
       
       <video
         autoPlay
