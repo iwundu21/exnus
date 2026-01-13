@@ -1,10 +1,10 @@
-import { GitFork, PenSquare, Users } from "lucide-react";
+import { PenSquare, Users } from "lucide-react";
 import { Section } from "./section";
 import Link from "next/link";
 
 const contributions = [
   {
-    icon: <GitFork className="w-8 h-8 text-white" />,
+    icon: <div className="w-8 h-8"></div>,
     title: "Protocol Design",
     description: "Participate in discussions, propose improvements, and help shape the future of the Exnus architecture.",
     href: "#governance",
