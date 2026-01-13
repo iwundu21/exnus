@@ -1,6 +1,6 @@
 'use client';
 
-import { CandlestickChart, Gem, Github, Send, BookOpen, Map, Circle } from "lucide-react";
+import { CandlestickChart, Gem, Send, BookOpen, Map, Circle } from "lucide-react";
 import Link from "next/link";
 import { Button } from "../ui/button";
 
@@ -111,9 +111,6 @@ export function Footer() {
             </a>
             <a href="https://t.me/Exnusprotocol" target="_blank" rel="noopener noreferrer" className="text-muted-secondary-text hover:text-white transition-colors">
                 <TelegramLogo />
-            </a>
-            <a href="#" target="_blank" rel="noopener noreferrer" className="text-muted-secondary-text hover:text-white transition-colors">
-              <Github className="h-5 w-5" />
             </a>
           </div>
         </div>
