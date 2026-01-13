@@ -75,7 +75,7 @@ export async function POST(request: NextRequest) {
     // 4. Send Emails via Resend
     const emailsToSend = subscribers.map(subscriber => ({
         to: subscriber.email,
-        from: 'Exnus Protocol <noreply@exnus.com>', // IMPORTANT: Replace with a domain you have verified with Resend
+        from: 'Exnus Protocol <contact@exnus.xyz>', // IMPORTANT: Replace with a domain you have verified with Resend
         subject: campaignData.subject,
         html: fullHtmlBody,
     }));
