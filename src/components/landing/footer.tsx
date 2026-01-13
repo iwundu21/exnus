@@ -1,10 +1,8 @@
-
 'use client';
 
-import { CandlestickChart, Gem, Send, BookOpen, Map, Circle, Mail } from "lucide-react";
+import { CandlestickChart, Send, BookOpen, Map, Circle, Mail } from "lucide-react";
 import Link from "next/link";
-import { Button } from "../ui/button";
-import { Input } from "../ui/input";
+import Image from "next/image";
 
 // X logo SVG component
 const XLogo = () => (
@@ -49,7 +47,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-12">
             <div className="lg:col-span-2">
                  <a href="/#home" className="flex items-center gap-2 text-xl font-bold mb-4">
-                    <Gem className="h-6 w-6 text-logo-gold" />
+                    <Image src="/logo.png" alt="Exnus Logo" width={24} height={24} />
                     <span className="text-foreground">Exnus</span>
                 </a>
                 <p className="text-muted-secondary-text">Decentralizing collaboration, together.</p>
