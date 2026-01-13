@@ -1,5 +1,5 @@
 import { Section } from "./section";
-import { Clock, Lock, Zap } from "lucide-react";
+import { Zap } from "lucide-react";
 import { StakingAnimation } from "./animations/staking-animation";
 
 export function StakingSection() {
