@@ -1,10 +1,17 @@
 'use client';
 
 import { Section } from "./section";
-import { CheckCircle2, Rocket } from "lucide-react";
+import { CheckCircle2, Rocket, PauseCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const roadmapPhases = [
+type RoadmapPhase = {
+    quarter: string;
+    title: string;
+    description: string;
+    status?: 'completed' | 'upcoming' | 'postponed';
+};
+
+const roadmapPhases: RoadmapPhase[] = [
   {
     quarter: "Q1 2025",
     title: "Project Kickstart & Core Development",
@@ -19,6 +26,12 @@ const roadmapPhases = [
     quarter: "Q3 2025",
     title: "Whitepaper Release & Airdrop System Launch",
     description: "Publication of the official whitepaper detailing the protocol's architecture and tokenomics, alongside the launch of the airdrop task system to begin community engagement.",
+  },
+  {
+    quarter: "Q4 2025",
+    title: "TGE & Listing",
+    description: "The Token Generation Event and exchange listings have been postponed to ensure product maturity and market readiness.",
+    status: 'postponed',
   },
   {
     quarter: "Q1 2026 - Q2 2026",
@@ -47,24 +60,25 @@ const roadmapPhases = [
   },
 ];
 
-// Helper function to get the end date of a quarter string (handles ranges like "Q1 - Q2 2026")
 const getQuarterEndDate = (quarterString: string): Date => {
     const parts = quarterString.split(' ');
     const year = parseInt(parts[parts.length - 1]);
-    const quarterPart = parts[0]; // e.g., "Q1", "Q4"
-    
-    // Get the numeric value of the last quarter in a range (e.g., Q2 from Q1-Q2)
+    const quarterPart = parts[0];
     const lastQuarter = quarterPart.includes('-') ? quarterPart.split('-')[1] : quarterPart;
     const quarterEndMonth = parseInt(lastQuarter.substring(1)) * 3;
-
-    // Day 0 of the next month gives the last day of the current month
     const date = new Date(year, quarterEndMonth, 0); 
     return date;
 }
 
-export function RoadmapSection() {
-    const currentDate = new Date();
+const getStatus = (phase: RoadmapPhase): 'completed' | 'upcoming' | 'postponed' => {
+    if (phase.status) {
+        return phase.status;
+    }
+    return getQuarterEndDate(phase.quarter) < new Date() ? 'completed' : 'upcoming';
+}
 
+
+export function RoadmapSection() {
     return (
         <Section id="roadmap">
             <div className="text-center mb-12">
@@ -77,22 +91,32 @@ export function RoadmapSection() {
                 <div className="absolute left-4 top-0 h-full w-0.5 bg-border -z-10" />
                 <div className="flex flex-col gap-12">
                     {roadmapPhases.map((phase, index) => {
-                        const isCompleted = getQuarterEndDate(phase.quarter) < currentDate;
+                        const status = getStatus(phase);
+                        const isCompleted = status === 'completed';
+                        const isPostponed = status === 'postponed';
+
                         return (
-                            <div key={index} className={cn("relative pl-16", isCompleted && "opacity-60")}>
+                            <div key={index} className={cn("relative pl-16", (isCompleted || isPostponed) && "opacity-60")}>
                                 <div className="absolute top-0 left-0 flex items-center justify-center h-full">
                                     <div className={cn(
                                         "h-8 w-8 rounded-full bg-card border-2 flex items-center justify-center",
-                                        isCompleted ? "border-teal-accent" : "border-primary"
+                                        isCompleted ? "border-teal-accent" :
+                                        isPostponed ? "border-logo-gold" : "border-primary"
                                     )}>
                                         {isCompleted ? (
                                             <CheckCircle2 className="w-4 h-4 text-teal-accent" />
+                                        ) : isPostponed ? (
+                                            <PauseCircle className="w-4 h-4 text-logo-gold" />
                                         ) : (
                                             <Rocket className="w-4 h-4 text-primary" />
                                         )}
                                     </div>
                                 </div>
-                                <p className={cn("text-sm font-semibold mb-1", isCompleted ? "text-teal-accent" : "text-primary")}>{phase.quarter}</p>
+                                <p className={cn(
+                                    "text-sm font-semibold mb-1", 
+                                    isCompleted ? "text-teal-accent" : 
+                                    isPostponed ? "text-logo-gold" : "text-primary"
+                                )}>{phase.quarter} {isPostponed && '(Postponed)'}</p>
                                 <h3 className="text-xl font-semibold text-white mb-2">{phase.title}</h3>
                                 <p className="text-muted-secondary-text">{phase.description}</p>
                             </div>
