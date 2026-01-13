@@ -18,7 +18,7 @@ export function HeroSection() {
         loop
         muted
         playsInline
-        className="absolute top-0 left-0 w-full h-full object-cover object-top -z-10"
+        className="absolute top-1/2 left-1/2 w-auto min-w-full min-h-full max-w-none -translate-x-1/2 -translate-y-1/2 object-cover object-top -z-10"
       >
         <source src="/world-4.mp4" type="video/mp4" />
       </video>
