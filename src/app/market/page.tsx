@@ -182,80 +182,82 @@ export default function MarketPage() {
                 />
             </div>
 
-            <Table>
-            <TableHeader>
-                <TableRow className="border-b-border hover:bg-transparent">
-                <TableHead className="w-[50px] pl-4"></TableHead>
-                <TableHead>#</TableHead>
-                <TableHead>Coin</TableHead>
-                <TableHead className="text-right hidden md:table-cell">Price</TableHead>
-                <TableHead className="text-right hidden md:table-cell">24h %</TableHead>
-                <TableHead className="text-right">24h Volume</TableHead>
-                <TableHead className="text-right">Market Cap</TableHead>
-                <TableHead className="text-right w-[50px] pr-4 hidden sm:table-cell"></TableHead>
-                </TableRow>
-            </TableHeader>
-            <TableBody>
-                {loading ? (
-                    Array.from({ length: 10 }).map((_, index) => (
-                        <TableRow key={index} className="border-b-border/50 h-[68px]">
-                            <TableCell colSpan={8} className="p-0">
-                                {index === 4 && <div className="flex justify-center"><Loader2 className="h-6 w-6 animate-spin text-primary" /></div>}
+            <div className="w-full overflow-x-auto">
+                <Table>
+                <TableHeader>
+                    <TableRow className="border-b-border hover:bg-transparent">
+                    <TableHead className="w-[50px] pl-4"></TableHead>
+                    <TableHead>#</TableHead>
+                    <TableHead>Coin</TableHead>
+                    <TableHead className="text-right hidden md:table-cell">Price</TableHead>
+                    <TableHead className="text-right hidden md:table-cell">24h %</TableHead>
+                    <TableHead className="text-right">24h Volume</TableHead>
+                    <TableHead className="text-right">Market Cap</TableHead>
+                    <TableHead className="text-right w-[50px] pr-4 hidden sm:table-cell"></TableHead>
+                    </TableRow>
+                </TableHeader>
+                <TableBody>
+                    {loading ? (
+                        Array.from({ length: 10 }).map((_, index) => (
+                            <TableRow key={index} className="border-b-border/50 h-[68px]">
+                                <TableCell colSpan={8} className="p-0">
+                                    {index === 4 && <div className="flex justify-center"><Loader2 className="h-6 w-6 animate-spin text-primary" /></div>}
+                                </TableCell>
+                            </TableRow>
+                        ))
+                    ) : error ? (
+                        <TableRow>
+                            <TableCell colSpan={8} className="text-center h-24 text-destructive">
+                                {error}
                             </TableCell>
                         </TableRow>
-                    ))
-                ) : error ? (
-                     <TableRow>
-                        <TableCell colSpan={8} className="text-center h-24 text-destructive">
-                            {error}
+                    ) : coins.length > 0 ? coins.map((coin) => (
+                    <TableRow 
+                        key={coin.id} 
+                        className={cn(
+                            "cursor-pointer border-b-border/50 transition-colors",
+                            selectedCoin?.id === coin.id ? "bg-accent/50" : "hover:bg-accent/20"
+                        )}
+                        onClick={() => handleCoinSelect(coin)}
+                    >
+                        <TableCell className="pl-4">
+                            <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full">
+                                <Star className="h-4 w-4 text-muted-foreground" />
+                            </Button>
+                        </TableCell>
+                        <TableCell className="font-medium text-muted-secondary-text">{coin.market_cap_rank || '-'}</TableCell>
+                        <TableCell>
+                        <div className="flex items-center gap-3">
+                            <Image src={coin.image} alt={coin.name} width={24} height={24} />
+                            <div className="font-bold text-white whitespace-nowrap">{coin.name}</div>
+                            <div className="text-sm text-muted-secondary-text">{coin.symbol.toUpperCase()}</div>
+                        </div>
+                        </TableCell>
+                        <TableCell className="text-right font-medium text-white hidden md:table-cell">{formatCurrency(coin.current_price)}</TableCell>
+                        <TableCell className="text-right hidden md:table-cell">
+                            <span className={cn(coin.price_change_percentage_24h >= 0 ? 'text-teal-accent' : 'text-destructive', 'flex items-center justify-end gap-1')}>
+                                {coin.price_change_percentage_24h >= 0 ? <ArrowUp className="h-3 w-3" /> : <ArrowDown className="h-3 w-3" />}
+                                {Math.abs(coin.price_change_percentage_24h).toFixed(2)}%
+                            </span>
+                        </TableCell>
+                        <TableCell className="text-right text-white">{formatLargeNumber(coin.total_volume)}</TableCell>
+                        <TableCell className="text-right text-white">{formatLargeNumber(coin.market_cap)}</TableCell>
+                        <TableCell className="pr-4 hidden sm:table-cell">
+                            <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full">
+                                <MoreHorizontal className="h-4 w-4 text-muted-foreground" />
+                            </Button>
                         </TableCell>
                     </TableRow>
-                ) : coins.length > 0 ? coins.map((coin) => (
-                <TableRow 
-                    key={coin.id} 
-                    className={cn(
-                        "cursor-pointer border-b-border/50 transition-colors",
-                        selectedCoin?.id === coin.id ? "bg-accent/50" : "hover:bg-accent/20"
+                    )) : (
+                        <TableRow>
+                            <TableCell colSpan={8} className="text-center h-24 text-muted-foreground">
+                                No coins found for your search.
+                            </TableCell>
+                        </TableRow>
                     )}
-                    onClick={() => handleCoinSelect(coin)}
-                >
-                    <TableCell className="pl-4">
-                        <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full">
-                            <Star className="h-4 w-4 text-muted-foreground" />
-                        </Button>
-                    </TableCell>
-                    <TableCell className="font-medium text-muted-secondary-text">{coin.market_cap_rank || '-'}</TableCell>
-                    <TableCell>
-                    <div className="flex items-center gap-3">
-                        <Image src={coin.image} alt={coin.name} width={24} height={24} />
-                        <div className="font-bold text-white whitespace-nowrap">{coin.name}</div>
-                        <div className="text-sm text-muted-secondary-text">{coin.symbol.toUpperCase()}</div>
-                    </div>
-                    </TableCell>
-                    <TableCell className="text-right font-medium text-white hidden md:table-cell">{formatCurrency(coin.current_price)}</TableCell>
-                    <TableCell className="text-right hidden md:table-cell">
-                        <span className={cn(coin.price_change_percentage_24h >= 0 ? 'text-teal-accent' : 'text-destructive', 'flex items-center justify-end gap-1')}>
-                            {coin.price_change_percentage_24h >= 0 ? <ArrowUp className="h-3 w-3" /> : <ArrowDown className="h-3 w-3" />}
-                            {Math.abs(coin.price_change_percentage_24h).toFixed(2)}%
-                        </span>
-                    </TableCell>
-                    <TableCell className="text-right text-white">{formatLargeNumber(coin.total_volume)}</TableCell>
-                    <TableCell className="text-right text-white">{formatLargeNumber(coin.market_cap)}</TableCell>
-                     <TableCell className="pr-4 hidden sm:table-cell">
-                        <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full">
-                            <MoreHorizontal className="h-4 w-4 text-muted-foreground" />
-                        </Button>
-                    </TableCell>
-                </TableRow>
-                )) : (
-                    <TableRow>
-                        <TableCell colSpan={8} className="text-center h-24 text-muted-foreground">
-                            No coins found for your search.
-                        </TableCell>
-                    </TableRow>
-                )}
-            </TableBody>
-            </Table>
+                </TableBody>
+                </Table>
+            </div>
              <div className="flex justify-center items-center gap-4 mt-8">
                 <Button variant="outline" onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page === 1 || !!debouncedSearchQuery || loading}>
                     <ChevronLeft className="h-4 w-4 mr-2" />
