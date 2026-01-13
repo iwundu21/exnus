@@ -4,12 +4,13 @@ import { useState, useEffect } from 'react';
 import { useUser } from '@/firebase/provider';
 import { useAuth } from '@/firebase';
 import { useRouter } from 'next/navigation';
-import { signInWithEmailAndPassword } from 'firebase/auth';
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from 'firebase/auth';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2 } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import type { FirebaseError } from 'firebase/app';
 
 export default function AdminLogin() {
   const { user, isUserLoading } = useUser();
@@ -38,12 +39,32 @@ export default function AdminLogin() {
       });
       router.push('/admin');
     } catch (error) {
-      console.error('Login error:', error);
-      toast({
-        variant: 'destructive',
-        title: 'Login Failed',
-        description: 'Invalid email or password. Please try again.',
-      });
+        const firebaseError = error as FirebaseError;
+        if (firebaseError.code === 'auth/user-not-found') {
+            // If user does not exist, try to create a new one
+            try {
+                await createUserWithEmailAndPassword(auth, email, password);
+                toast({
+                    title: 'Account Created & Logged In',
+                    description: 'Redirecting to dashboard...',
+                });
+                router.push('/admin');
+            } catch (creationError) {
+                console.error('Account creation error:', creationError);
+                toast({
+                    variant: 'destructive',
+                    title: 'Creation Failed',
+                    description: 'Could not create a new admin account.',
+                });
+            }
+        } else {
+            console.error('Login error:', error);
+            toast({
+                variant: 'destructive',
+                title: 'Login Failed',
+                description: 'Invalid credentials or another error occurred.',
+            });
+        }
     } finally {
       setIsLoading(false);
     }

@@ -1,8 +1,8 @@
 /**
  * Core Philosophy: This ruleset implements a "Public Subscription, Locked Admin" security model.
  * It allows any user, authenticated or not, to subscribe by creating a document.
- * However, all administrative functionalities are locked down and accessible only to authenticated
- * users who are verified as administrators via a helper function.
+ * However, all administrative functionalities are locked down and accessible only to a specific
+ * administrator email address.
  *
  * Data Structure:
  * - /subscribers/{subscriberId}: Stores public submissions for newsletter subscriptions.
@@ -10,12 +10,11 @@
  *
  * Key Security Decisions:
  * - Public Subscription: Anyone can create a record in `/subscribers`.
- * - Subscriber Privacy: Reading, listing, updating, or deleting subscriber documents is forbidden for all users to protect privacy.
+ * - Subscriber Privacy: Reading, listing, updating, or deleting subscriber documents is forbidden for all users except the admin to protect privacy.
  * - Admin-Only Access: All operations on `email_campaigns` and `admin_dashboard` collections are restricted to users who pass the `isAdmin()` check.
  *
- * Admin Identification: The `isAdmin()` function is a critical security gate. It should be implemented
- * using a secure mechanism like Firebase Authentication custom claims, which are set on the server-side
- * and cannot be tampered with by clients.
+ * Admin Identification: The `isAdmin()` function is a critical security gate. It now checks
+ * for a specific email address ('Mikeebube14@gmail.com'). This is a secure method for single-admin setups.
  */
 rules_version = '2';
 service cloud.firestore {
@@ -34,14 +33,10 @@ service cloud.firestore {
 
     /**
      * CRITICAL: Verifies if the authenticated user has admin privileges.
-     * This implementation checks for a custom claim `isAdmin` set to `true`.
-     * Custom claims MUST be set securely via a server-side process (e.g., a Cloud Function)
-     * and should NEVER be managed from the client.
-     * `return request.auth.token.isAdmin == true;`
-     * For now, we will allow any authenticated user to be an admin for development purposes.
+     * This implementation checks for a specific email address.
      */
     function isAdmin() {
-      return isSignedIn();
+      return isSignedIn() && request.auth.token.email == 'Mikeebube14@gmail.com';
     }
 
     // ----------------------------------------------------------------------
@@ -50,7 +45,7 @@ service cloud.firestore {
 
     /**
      * @description Allows any user (authenticated or anonymous) to create a subscription.
-     *   All other access is denied to protect subscriber privacy.
+     *   All other access is denied to protect subscriber privacy, except for the admin.
      */
     match /subscribers/{subscriberId} {
       allow get: if isAdmin();
