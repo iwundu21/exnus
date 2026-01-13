@@ -35,11 +35,7 @@ export function Header() {
         </a>
 
         <div>
-             <Button asChild>
-                <a href="https://presale.exnus.xyz/">
-                    Join Presale
-                </a>
-            </Button>
+           
         </div>
       </div>
     </header>

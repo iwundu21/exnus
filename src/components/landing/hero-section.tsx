@@ -24,16 +24,7 @@ export function HeroSection() {
           A new paradigm for decentralized collaboration, rewarding contribution and fostering collective intelligence on-chain.
         </p>
         <div className="flex flex-wrap justify-center gap-4 mt-2">
-          <Button 
-            size="lg" 
-            className="text-white bg-primary hover:bg-primary/90"
-            asChild
-          >
-            <a href="https://presale.exnus.xyz/">
-              Join Presale
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </a>
-          </Button>
+          
           <div className="flex flex-wrap justify-center gap-2 mt-4 sm:mt-0">
                 <Button variant="outline" className="rounded-full border-border/60 bg-card-background/50 hover:bg-accent/50" asChild>
                     <Link href="/protocol-doc">

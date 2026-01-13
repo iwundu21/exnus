@@ -44,7 +44,7 @@ export function Footer() {
   return (
     <footer id="join" className="border-t border-border py-16">
       <div className="container mx-auto px-4">
-        <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-12 mb-12">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
             <div>
                  <Link href="/#home" className="flex items-center gap-2 text-xl font-bold mb-4">
                     <Gem className="h-6 w-6 text-logo-gold" />
@@ -73,24 +73,6 @@ export function Footer() {
                 <h3 className="text-lg font-semibold text-white mb-4">Exnus (EXN) Price</h3>
                 <div className="flex flex-col gap-2 text-sm">
                     <p className="text-muted-secondary-text">Coming Soon</p>
-                </div>
-            </div>
-             <div>
-                <h3 className="text-lg font-semibold text-white mb-4">Contact Us</h3>
-                 <p className="text-muted-secondary-text text-sm mb-4">For all inquiries, please reach out to the appropriate team.</p>
-                <div className="flex flex-col gap-3 text-sm">
-                    <a href="mailto:contact@exnus.xyz" className="flex items-center gap-2 text-muted-secondary-text hover:text-white transition-colors">
-                        <Mail className="w-4 h-4"/>
-                        <span>General Queries</span>
-                    </a>
-                     <a href="mailto:partnership@exnus.xyz" className="flex items-center gap-2 text-muted-secondary-text hover:text-white transition-colors">
-                        <Mail className="w-4 h-4"/>
-                        <span>Partnerships</span>
-                    </a>
-                     <a href="mailto:airdrop@exnus.xyz" className="flex items-center gap-2 text-muted-secondary-text hover:text-white transition-colors">
-                        <Mail className="w-4 h-4"/>
-                        <span>Airdrop Support</span>
-                    </a>
                 </div>
             </div>
         </div>
