@@ -9,7 +9,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useCollection } from '@/firebase/firestore/use-collection';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, LogOut, Send, Trash2, Users } from 'lucide-react';
+import { Loader2, LogOut, Send, Trash2, Users, Image as ImageIcon } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { format } from 'date-fns';
@@ -23,13 +23,15 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/components/ui/alert-dialog"
+} from "@/components/ui/alert-dialog";
+import Image from 'next/image';
 
 type Campaign = {
   id: string;
   title: string;
   subject: string;
   body: string;
+  bannerImageUrl?: string;
   createdAt: { toDate: () => Date };
   sentAt: { toDate: () => Date } | null;
 };
@@ -49,6 +51,7 @@ export default function AdminDashboard() {
   const [title, setTitle] = useState('');
   const [subject, setSubject] = useState('');
   const [body, setBody] = useState('');
+  const [bannerImage, setBannerImage] = useState<string | null>(null);
   const [isSending, setIsSending] = useState(false);
 
   const campaignsRef = useMemoFirebase(() => firestore && user ? collection(firestore, 'email_campaigns') : null, [firestore, user]);
@@ -63,10 +66,22 @@ export default function AdminDashboard() {
       router.push('/admin/login');
     }
   }, [user, isUserLoading, router]);
+  
+  const handleBannerImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+            setBannerImage(reader.result as string);
+        };
+        reader.readAsDataURL(file);
+    }
+  }
+
 
   const handleSendCampaign = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!firestore || !campaignsRef) return;
+    if (!firestore || !campaignsRef || !user) return;
     setIsSending(true);
 
     try {
@@ -74,6 +89,7 @@ export default function AdminDashboard() {
         title,
         subject,
         body,
+        bannerImageUrl: bannerImage,
         createdAt: serverTimestamp(),
         sentAt: null,
       };
@@ -82,7 +98,7 @@ export default function AdminDashboard() {
       const docRef = await addDoc(campaignsRef, newCampaign);
 
       // 2. Trigger the API to "send" the email
-      const idToken = await user?.getIdToken();
+      const idToken = await user.getIdToken();
       const response = await fetch('/api/send-campaign', {
           method: 'POST',
           headers: { 
@@ -105,6 +121,7 @@ export default function AdminDashboard() {
       setTitle('');
       setSubject('');
       setBody('');
+      setBannerImage(null);
 
     } catch (error: any) {
       console.error('Error sending campaign:', error);
@@ -174,6 +191,25 @@ export default function AdminDashboard() {
                         required
                         className="bg-background"
                         />
+
+                        <div>
+                            <label htmlFor="banner-upload" className="block text-sm font-medium text-muted-foreground mb-2">Banner Image (Optional)</label>
+                            <Input
+                                id="banner-upload"
+                                type="file"
+                                accept="image/*"
+                                onChange={handleBannerImageUpload}
+                                className="bg-background file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-primary/10 file:text-primary hover:file:bg-primary/20"
+                            />
+                        </div>
+                        
+                        {bannerImage && (
+                            <div className="mt-4">
+                                <p className="text-sm font-medium text-muted-foreground mb-2">Image Preview:</p>
+                                <Image src={bannerImage} alt="Banner preview" width={500} height={200} className="rounded-lg object-cover w-full" />
+                            </div>
+                        )}
+
                         <Textarea
                         placeholder="Email Body (HTML is supported)"
                         value={body}

@@ -49,6 +49,11 @@
           "type": "string",
           "description": "HTML content of the email."
         },
+        "bannerImageUrl": {
+          "type": "string",
+          "description": "URL of the banner image for the email campaign (can be a data URI).",
+          "format": "uri"
+        },
         "createdAt": {
           "type": "string",
           "description": "Timestamp indicating when the campaign was created.",

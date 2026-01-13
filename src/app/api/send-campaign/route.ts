@@ -65,13 +65,19 @@ export async function POST(request: NextRequest) {
         await db.collection('email_campaigns').doc(campaignId).update({ sentAt: new Date(), status: 'completed_no_subscribers' });
         return NextResponse.json({ message: 'Campaign processed, but no subscribers to email.' });
     }
+
+    // Construct the full HTML body with the banner
+    let fullHtmlBody = campaignData.body;
+    if (campaignData.bannerImageUrl) {
+        fullHtmlBody = `<img src="${campaignData.bannerImageUrl}" alt="Campaign Banner" style="width: 100%; max-width: 600px; height: auto; margin-bottom: 20px;" /><br>${fullHtmlBody}`;
+    }
     
     // 4. Send Emails via Resend
     const emailsToSend = subscribers.map(subscriber => ({
         to: subscriber.email,
         from: 'Exnus Protocol <noreply@exnus.com>', // IMPORTANT: Replace with a domain you have verified with Resend
         subject: campaignData.subject,
-        html: campaignData.body,
+        html: fullHtmlBody,
     }));
 
     const { data, error } = await resend.emails.batch(emailsToSend);
