@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { useAuth, useFirebase } from '@/firebase/provider';
+import { useState, useEffect, useMemo } from 'react';
+import { useAuth, useFirebase, useMemoFirebase } from '@/firebase/provider';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -51,10 +51,10 @@ export default function AdminDashboard() {
   const [body, setBody] = useState('');
   const [isSending, setIsSending] = useState(false);
 
-  const campaignsRef = firestore ? collection(firestore, 'email_campaigns') : null;
+  const campaignsRef = useMemoFirebase(() => firestore ? collection(firestore, 'email_campaigns') : null, [firestore]);
   const { data: campaigns, isLoading: campaignsLoading } = useCollection<Campaign>(campaignsRef);
 
-  const subscribersRef = firestore ? collection(firestore, 'subscribers') : null;
+  const subscribersRef = useMemoFirebase(() => firestore ? collection(firestore, 'subscribers') : null, [firestore]);
   const { data: subscribers, isLoading: subscribersLoading } = useCollection<Subscriber>(subscribersRef);
 
 
@@ -82,9 +82,13 @@ export default function AdminDashboard() {
       const docRef = await addDoc(campaignsRef, newCampaign);
 
       // 2. Trigger the API to "send" the email
+      const idToken = await user?.getIdToken();
       const response = await fetch('/api/send-campaign', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${idToken}`
+          },
           body: JSON.stringify({ campaignId: docRef.id }),
       });
 
