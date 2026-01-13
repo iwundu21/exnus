@@ -40,21 +40,23 @@ export default function AdminLogin() {
       router.push('/admin');
     } catch (error) {
         const firebaseError = error as FirebaseError;
-        if (firebaseError.code === 'auth/user-not-found') {
-            // If user does not exist, try to create a new one
+        // Handle cases where the user does not exist by creating a new one.
+        // 'auth/invalid-credential' can be returned for non-existent users.
+        if (firebaseError.code === 'auth/user-not-found' || firebaseError.code === 'auth/invalid-credential') {
             try {
                 await createUserWithEmailAndPassword(auth, email, password);
                 toast({
-                    title: 'Account Created & Logged In',
-                    description: 'Redirecting to dashboard...',
+                    title: 'Admin Account Created',
+                    description: 'You are now logged in. Redirecting to dashboard...',
                 });
                 router.push('/admin');
             } catch (creationError) {
-                console.error('Account creation error:', creationError);
+                const creationFirebaseError = creationError as FirebaseError;
+                console.error('Account creation error:', creationFirebaseError);
                 toast({
                     variant: 'destructive',
                     title: 'Creation Failed',
-                    description: 'Could not create a new admin account.',
+                    description: creationFirebaseError.message || 'Could not create a new admin account.',
                 });
             }
         } else {
@@ -62,7 +64,7 @@ export default function AdminLogin() {
             toast({
                 variant: 'destructive',
                 title: 'Login Failed',
-                description: 'Invalid credentials or another error occurred.',
+                description: firebaseError.message || 'An unexpected error occurred.',
             });
         }
     } finally {
