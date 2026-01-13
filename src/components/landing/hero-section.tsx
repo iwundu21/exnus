@@ -27,28 +27,12 @@ export function HeroSection() {
           <Button 
             size="lg" 
             className="text-white bg-primary hover:bg-primary/90"
-            onClick={() => setIsDialogOpen(true)}
+            asChild
           >
-            Explore Protocol
-            <ArrowRight className="ml-2 h-5 w-5" />
-          </Button>
-           <Button size="lg" variant="outline" asChild className="rounded-full border-border text-muted-secondary-text hover:bg-accent hover:text-foreground hover:border-border/60">
-            <Link href="/roadmap">
-              View Roadmap
-              <Map className="ml-2 h-5 w-5" />
-            </Link>
-          </Button>
-          <Button size="lg" variant="outline" asChild className="rounded-full border-border text-muted-secondary-text hover:bg-accent hover:text-foreground hover:border-border/60">
-            <Link href="/protocol-doc">
-              Protocol Doc
-              <BookOpen className="ml-2 h-5 w-5" />
-            </Link>
-          </Button>
-           <Button size="lg" variant="outline" asChild className="rounded-full border-border text-muted-secondary-text hover:bg-accent hover:text-foreground hover:border-border/60">
-            <Link href="/tokenomics">
-              Tokenomics
-              <Circle className="ml-2 h-5 w-5" />
-            </Link>
+            <a href="https://presale.exnus.xyz/">
+              Join Presale
+              <ArrowRight className="ml-2 h-5 w-5" />
+            </a>
           </Button>
         </div>
       </div>
