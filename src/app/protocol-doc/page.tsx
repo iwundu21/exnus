@@ -2,14 +2,13 @@ import { Header } from "@/components/landing/header";
 import { Footer } from "@/components/landing/footer";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Check, Shield, Layers, Database, Network, Vote as VoteIcon, Lock, Award, BookOpen as DocsIcon, BrainCircuit } from "lucide-react";
-import { Section } from "@/components/landing/section";
 
 export default function ProtocolDocPage() {
   return (
     <div className="flex flex-col min-h-dvh">
       <Header />
-      <main className="flex-1 py-12">
-        <Section id="protocol-doc-page">
+      <main className="flex-1 pb-12">
+        <div id="protocol-doc-page">
           <div className="container mx-auto px-4 max-w-4xl">
             <Button
               asChild
@@ -297,7 +296,7 @@ export default function ProtocolDocPage() {
 
             </div>
           </div>
-        </Section>
+        </div>
       </main>
       <Footer />
     </div>
