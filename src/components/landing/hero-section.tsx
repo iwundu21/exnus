@@ -11,7 +11,7 @@ export function HeroSection() {
 
   return (
     <section id="home" className="relative flex items-center justify-center pt-16 pb-24 text-center px-4 overflow-hidden min-h-[60vh] md:min-h-[80vh]">
-      <div className="absolute top-0 left-0 w-full h-full bg-black/60 z-0"></div>
+      
       <video 
         autoPlay 
         loop 
@@ -22,6 +22,7 @@ export function HeroSection() {
         <source src="/videos/world-4.mp4" type="video/mp4" />
         Your browser does not support the video tag.
       </video>
+      <div className="absolute top-0 left-0 w-full h-full bg-black/60 -z-10"></div>
       <div className="z-10 flex flex-col items-center gap-4">
         <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white font-headline">
           The Incentive Layer for a<br/>
