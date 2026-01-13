@@ -71,9 +71,30 @@ export function Footer() {
                 </div>
             </div>
             <div>
-                <h3 className="text-lg font-semibold text-white mb-4">Exnus (EXN) Price</h3>
-                <div className="flex flex-col gap-2 text-sm">
-                    <p className="text-muted-secondary-text">Coming Soon</p>
+                <h3 className="text-lg font-semibold text-white mb-4">Contact Us</h3>
+                <p className="text-sm text-muted-secondary-text mb-4">For inquiries, please reach out to the appropriate team. We will get back to you as soon as possible.</p>
+                <div className="flex flex-col gap-3 text-sm">
+                    <a href="mailto:contact@exnus.xyz" className="group flex items-center gap-2">
+                        <Mail className="w-4 h-4 text-primary-paragraph-text group-hover:text-white transition-colors" />
+                        <div className="flex flex-col">
+                            <span className="text-white font-medium">General Queries</span>
+                            <span className="text-muted-secondary-text group-hover:text-white transition-colors">contact@exnus.xyz</span>
+                        </div>
+                    </a>
+                     <a href="mailto:partnership@exnus.xyz" className="group flex items-center gap-2">
+                        <Mail className="w-4 h-4 text-primary-paragraph-text group-hover:text-white transition-colors" />
+                        <div className="flex flex-col">
+                            <span className="text-white font-medium">Partnerships</span>
+                            <span className="text-muted-secondary-text group-hover:text-white transition-colors">partnership@exnus.xyz</span>
+                        </div>
+                    </a>
+                     <a href="mailto:airdrop@exnus.xyz" className="group flex items-center gap-2">
+                        <Mail className="w-4 h-4 text-primary-paragraph-text group-hover:text-white transition-colors" />
+                        <div className="flex flex-col">
+                            <span className="text-white font-medium">Airdrop Support</span>
+                            <span className="text-muted-secondary-text group-hover:text-white transition-colors">airdrop@exnus.xyz</span>
+                        </div>
+                    </a>
                 </div>
             </div>
         </div>
