@@ -42,7 +42,7 @@ export default function Home() {
         </MotionDiv>
         <MotionDiv>
             <FaqSection />
-        </MotioneDiv>
+        </MotionDiv>
       </main>
       <Footer />
     </div>
