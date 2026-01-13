@@ -29,7 +29,7 @@ const adminAuth = getAuth();
 export async function POST(request: NextRequest) {
   if (!process.env.RESEND_API_KEY) {
     console.error('RESEND_API_KEY is not set in environment variables.');
-    return NextResponse.json({ error: 'Server configuration error: Email service is not configured.' }, { status: 500 });
+    return NextResponse.json({ error: 'Server configuration error: RESEND_API_KEY is not set. Please contact support.' }, { status: 500 });
   }
 
   try {

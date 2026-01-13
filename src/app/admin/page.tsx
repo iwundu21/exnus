@@ -110,6 +110,9 @@ export default function AdminDashboard() {
 
       if (!response.ok) {
         const errorData = await response.json();
+         if (response.status === 500 && errorData.error?.includes('RESEND_API_KEY is not set')) {
+            throw new Error('Email sending failed: The RESEND_API_KEY is missing on the server. Please configure it.');
+        }
         throw new Error(errorData.error || 'Failed to send campaign');
       }
 
