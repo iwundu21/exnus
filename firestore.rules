@@ -1,0 +1,116 @@
+/**
+ * Core Philosophy: This ruleset implements a "Public Subscription, Locked Admin" security model.
+ * It allows any user, authenticated or not, to subscribe to a newsletter by creating a document.
+ * However, all administrative functionalities, such as managing email campaigns and the dashboard, are
+ * completely locked down by default. This is a critical security measure because a mechanism for
+ * identifying administrative users (e.g., custom claims) has not yet been defined.
+ *
+ * Data Structure: The data is organized into three distinct top-level collections:
+ * - /subscribers/{subscriberId}: Stores public submissions for newsletter subscriptions.
+ * - /email_campaigns/{emailCampaignId}: Intended to store admin-created email campaigns.
+ * - /admin_dashboard/dashboard: A singleton document for admin-level data.
+ *
+ * Key Security Decisions:
+ * - Public Subscription: Anyone can create a record in `/subscribers`. This is necessary for the core
+ *   subscription feature to work for all visitors.
+ * - Subscriber Privacy: To protect subscriber privacy, reading, listing, updating, or deleting
+ *   documents in the `/subscribers` collection is strictly forbidden.
+ * - Default Deny for Admins: All collections intended for administrative use (`email_campaigns`,
+ *   `admin_dashboard`) are locked. Access is denied for all operations until a proper admin
+ *   identification function (`isAdmin()`) is implemented. This prevents unauthorized access to
+ *   sensitive operations.
+ *
+ * Denormalization for Authorization: This ruleset does not currently require denormalization as
+ * the collections are independent. However, when implementing the `isAdmin()` check, a common pattern
+ * is to use custom claims on the user's auth token, which is a form of denormalization managed
+ * by Firebase Authentication.
+ *
+ * Structural Segregation: The data is properly segregated into separate collections for subscribers
+ * and administrative content, which simplifies the security rules and improves query performance.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ----------------------------------------------------------------------
+    // Helper Functions
+    // ----------------------------------------------------------------------
+
+    /**
+     * Checks if a user is signed in.
+     */
+    // function isSignedIn() {
+    //   return request.auth != null;
+    // }
+
+    /**
+     * CRITICAL: Placeholder for admin role verification.
+     * This function currently returns false, effectively locking all admin-only
+     * sections of the database.
+     * TODO: Implement a real admin check. A common and secure method is to use
+     * Firebase Authentication custom claims.
+     * Example implementation with custom claims:
+     * `return request.auth.token.isAdmin == true;`
+     */
+    function isAdmin() {
+      return false; // Locked by default for security.
+    }
+
+    // ----------------------------------------------------------------------
+    // Collection Rules
+    // ----------------------------------------------------------------------
+
+    /**
+     * @description Allows any user (authenticated or anonymous) to create a subscription.
+     *   All other access is denied to protect subscriber privacy.
+     * @path /subscribers/{subscriberId}
+     * @allow (create) An anonymous user subscribes with their email.
+     * @deny (list) A user attempts to list all subscriber emails.
+     * @deny (get) A user tries to read a specific subscriber's document.
+     * @principle Enables a public-facing feature (subscription) while enforcing strict privacy by denying any read or modification access.
+     */
+    match /subscribers/{subscriberId} {
+      allow get: if false;
+      allow list: if false;
+      allow create: if true;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    /**
+     * @description Manages email campaigns. Access is restricted to administrators.
+     *   CRITICAL: This entire collection is currently locked because the `isAdmin()`
+     *   function is set to return `false`.
+     * @path /email_campaigns/{emailCampaignId}
+     * @allow (get) An admin reads an email campaign draft. (DISABLED)
+     * @deny (create) A non-admin user attempts to create a spam email campaign.
+     * @deny (list) An anonymous user tries to see all past and future campaigns.
+     * @principle Enforces strict role-based access control for sensitive operations. All operations are denied until a proper admin verification mechanism is in place.
+     */
+    match /email_campaigns/{emailCampaignId} {
+      allow get: if isAdmin();
+      allow list: if isAdmin();
+      allow create: if isAdmin();
+      allow update: if isAdmin() && resource != null;
+      allow delete: if isAdmin() && resource != null;
+    }
+
+    /**
+     * @description A singleton document containing admin dashboard data.
+     *   Access is restricted to administrators.
+     *   CRITICAL: This document is currently locked because the `isAdmin()`
+     *   function is set to return `false`.
+     * @path /admin_dashboard/dashboard
+     * @allow (get) An admin loads the dashboard configuration. (DISABLED)
+     * @deny (update) A regular user attempts to modify the dashboard data.
+     * @principle Secures a singleton configuration document using role-based access. Access is denied by default until admin verification is implemented.
+     */
+    match /admin_dashboard/dashboard {
+      allow get: if isAdmin();
+      allow list: if false;
+      allow create: if isAdmin();
+      allow update: if isAdmin() && resource != null;
+      allow delete: if isAdmin() && resource != null;
+    }
+  }
+}
