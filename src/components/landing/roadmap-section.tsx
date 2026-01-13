@@ -21,11 +21,6 @@ const roadmapPhases = [
     description: "Publication of the official whitepaper detailing the protocol's architecture and tokenomics, alongside the launch of the airdrop task system to begin community engagement.",
   },
   {
-    quarter: "Q4 2025",
-    title: "Platform Development & Security Audits",
-    description: "Intensive development of the staking and rewards platform, along with rigorous security audits to ensure protocol integrity.",
-  },
-  {
     quarter: "Q1 2026 - Q2 2026",
     title: "TGE & Platform Launch",
     description: "The Token Generation Event (TGE), airdrop distribution, listings on major CEX/DEX platforms, and the launch of the staking rewards system.",
