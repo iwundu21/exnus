@@ -8,7 +8,7 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog"
-import { Lock, Rocket, Vote } from "lucide-react";
+import { Lock, Vote } from "lucide-react";
 
 export function ComingSoonDialog({ open, onOpenChange }: { open: boolean, onOpenChange: (open: boolean) => void }) {
   return (
@@ -16,7 +16,6 @@ export function ComingSoonDialog({ open, onOpenChange }: { open: boolean, onOpen
       <DialogContent className="sm:max-w-[425px] bg-card border-border text-foreground">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-2xl font-bold text-white">
-            <Rocket className="h-6 w-6 text-primary" />
             Under Construction!
           </DialogTitle>
           <DialogDescription className="text-primary-paragraph-text pt-2">
