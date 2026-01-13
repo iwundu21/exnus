@@ -19,11 +19,11 @@ export function Header() {
   return (
     <header
       className={cn(
-        'sticky top-0 z-50 w-full transition-all duration-300',
+        'sticky top-0 z-50 w-full transition-all duration-300 px-4',
         scrolled ? 'bg-background/80 backdrop-blur-lg border-b border-border' : 'bg-transparent'
       )}
     >
-      <div className="container mx-auto flex h-20 items-center justify-between px-0">
+      <div className="flex h-20 items-center justify-between">
         <a href="/#home" className="flex items-center text-xl font-bold">
           <Image src="/logo.png" alt="Exnus Protocol Logo" width={64} height={64} />
           <span className='font-headline text-foreground'>Exnus Protocol</span>
