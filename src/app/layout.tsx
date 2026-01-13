@@ -7,6 +7,9 @@ import { FirebaseClientProvider } from '@/firebase';
 export const metadata: Metadata = {
   title: 'Exnus Protocol',
   description: 'A new standard for decentralized collaboration, rewarding contribution and fostering collective intelligence on-chain.',
+  icons: {
+    icon: '/logo.png',
+  },
 };
 
 export default function RootLayout({
