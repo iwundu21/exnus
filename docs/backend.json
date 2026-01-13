@@ -1,37 +1,10 @@
 {
   "entities": {
-    "Subscriber": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Subscriber",
-      "type": "object",
-      "description": "Represents a user who has subscribed to receive email updates.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the subscriber."
-        },
-        "email": {
-          "type": "string",
-          "description": "The subscriber's email address.",
-          "format": "email"
-        },
-        "subscribedAt": {
-          "type": "string",
-          "description": "Timestamp indicating when the user subscribed.",
-          "format": "date-time"
-        }
-      },
-      "required": [
-        "id",
-        "email",
-        "subscribedAt"
-      ]
-    },
     "EmailCampaign": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "EmailCampaign",
       "type": "object",
-      "description": "Represents an email campaign created by an admin to be sent to subscribers.",
+      "description": "Represents an email campaign created by an admin.",
       "properties": {
         "id": {
           "type": "string",
@@ -77,7 +50,7 @@
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "AdminDashboard",
       "type": "object",
-      "description": "Represents the admin dashboard for managing the application, email campaigns, and subscribers.",
+      "description": "Represents the admin dashboard for managing the application and email campaigns.",
       "properties": {
         "id": {
           "type": "string",
@@ -86,13 +59,6 @@
         "emailCampaignIds": {
           "type": "array",
           "description": "List of references to email campaigns.",
-          "items": {
-            "type": "string"
-          }
-        },
-        "subscriberIds": {
-          "type": "array",
-          "description": "List of references to subscribers.",
           "items": {
             "type": "string"
           }
@@ -111,22 +77,6 @@
   },
   "firestore": {
     "structure": [
-      {
-        "path": "/subscribers/{subscriberId}",
-        "definition": {
-          "entityName": "Subscriber",
-          "schema": {
-            "$ref": "#/backend/entities/Subscriber"
-          },
-          "description": "Stores subscriber information.",
-          "params": [
-            {
-              "name": "subscriberId",
-              "description": "Unique identifier for the subscriber."
-            }
-          ]
-        }
-      },
       {
         "path": "/email_campaigns/{emailCampaignId}",
         "definition": {
@@ -155,6 +105,6 @@
         }
       }
     ],
-    "reasoning": "This Firestore data structure is designed to manage subscribers, email campaigns, and an admin dashboard for the Exnus Protocol Portal. It prioritizes authorization independence and supports secure list operations. The key structural decisions are:\n\n1.  **Subscribers:** Subscribers are stored in a top-level `subscribers` collection. This is a simple structure, as no ownership is required.\n2.  **Email Campaigns:** Email campaigns are stored in a top-level `email_campaigns` collection.  No ownership here either.\n3. **Admin Dashboard:** The admin dashboard data is stored in a singleton document within the `admin_dashboard` collection. This approach is chosen because there's likely only one dashboard instance.\n\nThis design achieves Authorization Independence as there are no dependencies between documents for authorization purposes.  The QAPs are supported by segregating the data into collections based on their function, with clear access control rules to be defined at each collection level."
+    "reasoning": "This Firestore data structure is designed to manage email campaigns and an admin dashboard for the Exnus Protocol Portal. Subscriber functionality has been removed. The key structural decisions are:\n\n1.  **Email Campaigns:** Email campaigns are stored in a top-level `email_campaigns` collection. No ownership here either.\n2. **Admin Dashboard:** The admin dashboard data is stored in a singleton document within the `admin_dashboard` collection. This approach is chosen because there's likely only one dashboard instance."
   }
 }

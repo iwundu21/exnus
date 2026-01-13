@@ -5,16 +5,14 @@
  * administrator email address.
  *
  * Data Structure:
- * - /subscribers/{subscriberId}: Stores public submissions for newsletter subscriptions.
  * - /email_campaigns/{emailCampaignId}: Stores admin-created email campaigns.
  *
  * Key Security Decisions:
- * - Public Subscription: Anyone can create a record in `/subscribers`.
- * - Subscriber Privacy: Reading, listing, updating, or deleting subscriber documents is forbidden for all users except the admin to protect privacy.
+ * - Subscriber functionality has been removed.
  * - Admin-Only Access: All operations on `email_campaigns` and `admin_dashboard` collections are restricted to users who pass the `isAdmin()` check.
  *
  * Admin Identification: The `isAdmin()` function is a critical security gate. It now checks
- * for a specific email address ('Mikeebube14@gmail.com'). This is a secure method for single-admin setups.
+ * for a specific email address ('mikeebube14@gmail.com'). This is a secure method for single-admin setups.
  */
 rules_version = '2';
 service cloud.firestore {
@@ -36,21 +34,12 @@ service cloud.firestore {
      * This implementation checks for a specific email address.
      */
     function isAdmin() {
-      return isSignedIn() && request.auth.token.email == 'mikeebube14@gmail.com';
+      return isSignedIn() && request.auth.token.email.lower() == 'mikeebube14@gmail.com';
     }
 
     // ----------------------------------------------------------------------
     // Collection Rules
     // ----------------------------------------------------------------------
-
-    /**
-     * @description Allows any user (authenticated or anonymous) to create a subscription.
-     *   All other access is denied to protect subscriber privacy, except for the admin.
-     */
-    match /subscribers/{subscriberId} {
-      allow read, write: if isAdmin();
-      allow create: if true;
-    }
 
     /**
      * @description Manages email campaigns. Access is restricted to administrators.

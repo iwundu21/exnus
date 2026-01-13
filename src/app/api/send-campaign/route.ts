@@ -51,48 +51,47 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Campaign ID is required' }, { status: 400 });
     }
     
-    // 3. Fetch Campaign and Subscribers from Firestore
+    // 3. Fetch Campaign from Firestore
     const campaignDoc = await db.collection('email_campaigns').doc(campaignId).get();
     if (!campaignDoc.exists) {
       return NextResponse.json({ error: 'Campaign not found' }, { status: 404 });
     }
     const campaignData = campaignDoc.data();
 
-    const subscribersSnapshot = await db.collection('subscribers').get();
-    const subscribers = subscribersSnapshot.docs.map(doc => doc.data());
-
-    if (!campaignData || subscribers.length === 0) {
-        await db.collection('email_campaigns').doc(campaignId).update({ sentAt: new Date(), status: 'completed_no_subscribers' });
-        return NextResponse.json({ message: 'Campaign processed, but no subscribers to email.' });
+    // Since subscriber functionality is removed, we'll simulate sending or just log it.
+    // In a real scenario without subscribers, this API might be used to simply mark a campaign as "sent".
+    if (!campaignData) {
+        await db.collection('email_campaigns').doc(campaignId).update({ sentAt: new Date(), status: 'processed_no_subscribers' });
+        return NextResponse.json({ message: 'Campaign processed.' });
     }
-
-    // Construct the full HTML body with the banner
+    
+    // NOTE: The following block for sending emails is commented out as there are no subscribers.
+    // You would need a recipient list to use Resend's batch sending feature.
+    /*
     let fullHtmlBody = campaignData.body;
     if (campaignData.bannerImageUrl) {
         fullHtmlBody = `<img src="${campaignData.bannerImageUrl}" alt="Campaign Banner" style="width: 100%; max-width: 600px; height: auto; margin-bottom: 20px;" /><br>${fullHtmlBody}`;
     }
     
-    // 4. Send Emails via Resend
-    const emailsToSend = subscribers.map(subscriber => ({
-        to: subscriber.email,
-        from: 'Exnus Protocol <contact@exnus.xyz>', // IMPORTANT: Replace with a domain you have verified with Resend
-        subject: campaignData.subject,
-        html: fullHtmlBody,
-    }));
+    // This requires a list of emails. Since we have no subscribers, this will fail.
+    const emailsToSend = [
+      // { to: 'example@email.com', from: '...', subject: '...', html: '...' }
+    ];
 
-    const { data, error } = await resend.emails.batch(emailsToSend);
-
-    if (error) {
-        console.error('Resend API Error:', error);
-        await db.collection('email_campaigns').doc(campaignId).update({ sentAt: new Date(), status: 'failed_sending', error: error.message });
-        return NextResponse.json({ error: 'Failed to send emails' }, { status: 500 });
+    if (emailsToSend.length > 0) {
+      const { data, error } = await resend.emails.batch(emailsToSend);
+      if (error) {
+          console.error('Resend API Error:', error);
+          await db.collection('email_campaigns').doc(campaignId).update({ sentAt: new Date(), status: 'failed_sending', error: error.message });
+          return NextResponse.json({ error: 'Failed to send emails' }, { status: 500 });
+      }
     }
+    */
 
-
-    // 5. Update Campaign Status
+    // 4. Update Campaign Status
     await db.collection('email_campaigns').doc(campaignId).update({ sentAt: new Date(), status: 'completed_sent' });
 
-    return NextResponse.json({ message: `Campaign sent successfully to ${subscribers.length} subscribers.`, data });
+    return NextResponse.json({ message: `Campaign '${campaignData.title}' processed successfully.` });
 
   } catch (error: any) {
     console.error('API Error sending campaign:', error);

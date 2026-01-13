@@ -1,13 +1,8 @@
 'use client';
 
-import { useState } from "react";
 import { CandlestickChart, Gem, Github, Send, BookOpen, Map, Circle } from "lucide-react";
 import Link from "next/link";
 import { Button } from "../ui/button";
-import { Input } from "../ui/input";
-import { useToast } from "@/hooks/use-toast";
-import { addSubscriber } from "@/firebase/db";
-import { useFirestore } from "@/firebase";
 
 // X logo SVG component
 const XLogo = () => (
@@ -45,38 +40,6 @@ const TelegramLogo = () => (
 
 
 export function Footer() {
-  const [email, setEmail] = useState('');
-  const { toast } = useToast();
-  const firestore = useFirestore();
-
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (email && firestore) {
-      addSubscriber(firestore, { email })
-        .then(() => {
-          toast({
-            title: "Subscribed!",
-            description: "You've been added to our mailing list.",
-          });
-          setEmail('');
-        })
-        .catch((error) => {
-          console.error("Subscription error:", error);
-          toast({
-            variant: "destructive",
-            title: "Subscription Failed",
-            description: error.message || "Could not subscribe. Please try again.",
-          });
-        });
-    } else {
-      toast({
-        variant: "destructive",
-        title: "Error",
-        description: "Please enter a valid email address.",
-      });
-    }
-  };
-
 
   return (
     <footer id="join" className="border-t border-border py-16">
@@ -114,19 +77,24 @@ export function Footer() {
             </div>
             <div>
                 <h3 className="text-lg font-semibold text-white mb-4">Join the Protocol</h3>
-                <p className="text-muted-secondary-text mb-4">Stay updated on the latest developments.</p>
-                <form className="flex w-full max-w-md items-center space-x-2" onSubmit={handleSubmit}>
-                    <Input 
-                        type="email" 
-                        placeholder="Email" 
-                        className="bg-card-background border-border h-11"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)} 
-                    />
-                    <Button type="submit" size="lg" className="rounded-lg bg-primary text-primary-foreground hover:bg-primary/90">
-                        <Send className="w-5 h-5"/>
-                    </Button>
-                </form>
+                <p className="text-muted-secondary-text mb-4">Stay updated by joining our community channels.</p>
+                <div className="flex items-center gap-2">
+                  <Button asChild variant="outline" size="icon" className="h-11 w-11">
+                     <a href="https://x.com/exnusprotocol" target="_blank" rel="noopener noreferrer" className="text-muted-secondary-text hover:text-white transition-colors">
+                      <XLogo />
+                    </a>
+                  </Button>
+                   <Button asChild variant="outline" size="icon" className="h-11 w-11">
+                     <a href="https://discord.gg/v8MpYYFdP8" target="_blank" rel="noopener noreferrer" className="text-muted-secondary-text hover:text-white transition-colors">
+                        <DiscordLogo />
+                    </a>
+                  </Button>
+                   <Button asChild variant="outline" size="icon" className="h-11 w-11">
+                    <a href="https://t.me/Exnusprotocol" target="_blank" rel="noopener noreferrer" className="text-muted-secondary-text hover:text-white transition-colors">
+                        <TelegramLogo />
+                    </a>
+                  </Button>
+                </div>
             </div>
         </div>
 

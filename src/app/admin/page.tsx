@@ -36,12 +36,6 @@ type Campaign = {
   sentAt: { toDate: () => Date } | null;
 };
 
-type Subscriber = {
-    id: string;
-    email: string;
-    subscribedAt: { toDate: () => Date };
-}
-
 export default function AdminDashboard() {
   const { user, isUserLoading } = useUser();
   const { firestore, auth } = useFirebase();
@@ -56,9 +50,6 @@ export default function AdminDashboard() {
 
   const campaignsRef = useMemoFirebase(() => firestore && user ? collection(firestore, 'email_campaigns') : null, [firestore, user]);
   const { data: campaigns, isLoading: campaignsLoading } = useCollection<Campaign>(campaignsRef);
-
-  const subscribersRef = useMemoFirebase(() => firestore && user ? collection(firestore, 'subscribers') : null, [firestore, user]);
-  const { data: subscribers, isLoading: subscribersLoading } = useCollection<Subscriber>(subscribersRef);
 
 
   useEffect(() => {
@@ -94,10 +85,8 @@ export default function AdminDashboard() {
         sentAt: null,
       };
       
-      // 1. Save the campaign to Firestore
       const docRef = await addDoc(campaignsRef, newCampaign);
 
-      // 2. Trigger the API to "send" the email
       const idToken = await user.getIdToken();
       const response = await fetch('/api/send-campaign', {
           method: 'POST',
@@ -117,8 +106,8 @@ export default function AdminDashboard() {
       }
 
       toast({
-        title: 'Campaign Sent!',
-        description: 'Your email campaign has been successfully queued for sending.',
+        title: 'Campaign Created!',
+        description: 'Your email campaign has been successfully saved.',
       });
 
       setTitle('');
@@ -127,11 +116,11 @@ export default function AdminDashboard() {
       setBannerImage(null);
 
     } catch (error: any) {
-      console.error('Error sending campaign:', error);
+      console.error('Error creating campaign:', error);
       toast({
         variant: 'destructive',
         title: 'Error',
-        description: error.message || 'There was a problem sending the campaign.',
+        description: error.message || 'There was a problem creating the campaign.',
       });
     } finally {
       setIsSending(false);
@@ -169,8 +158,8 @@ export default function AdminDashboard() {
         </div>
       </header>
       
-      <main className="container mx-auto p-4 md:p-8 grid gap-8 md:grid-cols-3">
-        <div className="md:col-span-2 space-y-8">
+      <main className="container mx-auto p-4 md:p-8">
+        <div className="space-y-8">
             <Card>
                 <CardHeader>
                     <CardTitle>Create New Email Campaign</CardTitle>
@@ -226,7 +215,7 @@ export default function AdminDashboard() {
                         ) : (
                             <Send className="mr-2 h-4 w-4" />
                         )}
-                        Send Campaign
+                        Create & Send Campaign
                         </Button>
                     </form>
                 </CardContent>
@@ -261,44 +250,6 @@ export default function AdminDashboard() {
                             )}
                         </TableBody>
                     </Table>
-                </CardContent>
-            </Card>
-        </div>
-
-        <div>
-            <Card>
-                <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                        <Users className="w-5 h-5"/>
-                        Subscribers
-                    </CardTitle>
-                     <CardDescription>Total: {subscribers?.length ?? 0}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                     <div className="max-h-96 overflow-y-auto">
-                        <Table>
-                            <TableHeader>
-                                <TableRow>
-                                    <TableHead>Email</TableHead>
-                                    <TableHead>Subscribed</TableHead>
-                                </TableRow>
-                            </TableHeader>
-                            <TableBody>
-                                {subscribersLoading ? (
-                                    <TableRow><TableCell colSpan={2} className="text-center"><Loader2 className="mx-auto h-6 w-6 animate-spin" /></TableCell></TableRow>
-                                ) : subscribers && subscribers.length > 0 ? (
-                                    subscribers.map(subscriber => (
-                                        <TableRow key={subscriber.id}>
-                                            <TableCell className="font-medium">{subscriber.email}</TableCell>
-                                            <TableCell className="text-sm text-muted-foreground">{formatDate(subscriber.subscribedAt)}</TableCell>
-                                        </TableRow>
-                                    ))
-                                ) : (
-                                    <TableRow><TableCell colSpan={2} className="text-center">No subscribers yet.</TableCell></TableRow>
-                                )}
-                            </TableBody>
-                        </Table>
-                    </div>
                 </CardContent>
             </Card>
         </div>
