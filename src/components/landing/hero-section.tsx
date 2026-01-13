@@ -11,14 +11,14 @@ export function HeroSection() {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
   return (
-    <section id="home" className="relative flex items-center justify-center pb-24 text-center px-4 overflow-hidden min-h-[60vh] md:min-h-[80vh]">
+    <section id="home" className="relative flex items-center justify-center pt-0 pb-24 text-center overflow-hidden min-h-[50vh] md:min-h-[60vh]">
       
       <video
         autoPlay
         loop
         muted
         playsInline
-        className="absolute top-0 left-0 w-full h-full object-cover -z-10"
+        className="absolute top-0 left-0 w-full h-full object-cover object-top -z-10"
       >
         <source src="/world-4.mp4" type="video/mp4" />
       </video>
