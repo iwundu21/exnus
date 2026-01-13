@@ -9,6 +9,7 @@ import { HeroSection } from "@/components/landing/hero-section";
 import { RewardsSection } from "@/components/landing/rewards-section";
 import { StakingSection } from "@/components/landing/staking-section";
 import { TokenModelSection } from "@/components/landing/token-model-section";
+import { CoinMarquee } from "@/components/landing/coin-marquee";
 
 export default function Home() {
   return (
@@ -16,6 +17,7 @@ export default function Home() {
       <Header />
       <main className="flex-1">
         <HeroSection />
+        <CoinMarquee />
         <AboutSection />
         <ContributionSection />
         <GovernanceSection />
