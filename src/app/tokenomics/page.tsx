@@ -144,10 +144,11 @@ export default function TokenomicsPage() {
                     <li><strong>Linear Vesting:</strong> After the lock-up, the tokens will be released gradually on a monthly basis over the subsequent 18 months.</li>
                 </ul>
 
-                <h2 className="text-2xl font-semibold text-white mt-12 mb-4">Staking Reward & Ecosystem Grant Distribution</h2>
-                <p className="text-sm text-primary-paragraph-text leading-relaxed">The 1,453,000,000 tokens for Staking Rewards and 82,000,000 tokens for Ecosystem Grants are subject to a long-term, linear release to ensure network health and sustainable growth.</p>
+                <h2 className="text-2xl font-semibold text-white mt-12 mb-4">Staking Rewards Distribution</h2>
+                <p className="text-sm text-primary-paragraph-text leading-relaxed">
+                    The 1,453,000,000 EXNUS tokens allocated for staking rewards are subject to a long-term, linear release over 10 years to ensure network health and provide sustainable incentives for participants. This equates to a monthly distribution of approximately 12,108,333 EXNUS to the staking rewards pool.
+                </p>
                 
-                <h4 className="text-lg font-semibold text-center text-white mt-8 mb-4">Staking Rewards Distribution Flow</h4>
                 <div className="my-8 p-6 bg-card border border-border rounded-2xl not-prose">
                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center text-center">
                         <div className="flex flex-col items-center gap-2">
@@ -170,12 +171,10 @@ export default function TokenomicsPage() {
                    </div>
                    <p className="text-xs text-center text-primary-paragraph-text mt-8">This ensures long-term, sustainable rewards for community participation.</p>
                 </div>
-                <ul className="list-disc pl-5 space-y-2 text-primary-paragraph-text text-sm">
-                    <li><strong>Total Vesting Period:</strong> 10 years (120 months) for both Staking Rewards and Ecosystem Grants.</li>
-                    <li><strong>Distribution:</strong> Tokens will be released linearly over the vesting period to their respective pools.</li>
-                </ul>
-                <p className="text-sm text-primary-paragraph-text leading-relaxed mt-4">
-                This linear distribution model is designed to create a predictable and sustainable rewards flow, preventing market inflation while consistently incentivizing long-term stakers and ecosystem developers.
+
+                <h2 className="text-2xl font-semibold text-white mt-12 mb-4">Ecosystem Grant Distribution</h2>
+                 <p className="text-sm text-primary-paragraph-text leading-relaxed">
+                    The 82,000,000 EXNUS tokens for Ecosystem Grants will be released linearly over 10 years. These grants are designed to support developers, strategic partners, and innovative projects that contribute to the growth and expansion of the Exnus ecosystem.
                 </p>
 
                  <h2 className="text-2xl font-semibold text-white mt-12 mb-4">Circulating Supply at TGE</h2>
@@ -190,5 +189,3 @@ export default function TokenomicsPage() {
     </div>
   );
 }
-
-    
