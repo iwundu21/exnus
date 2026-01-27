@@ -98,10 +98,10 @@ export default function TokenomicsPage() {
                 <ul className="list-disc pl-5 space-y-2 text-primary-paragraph-text text-sm">
                     <li><strong>Staking Rewards (58.12%):</strong> 1,453,000,000 Tokens. The largest portion of tokens is set aside for staking rewards, encouraging token holders to participate in network validation and governance while earning additional tokens.</li>
                     <li><strong>Private Investors (10%):</strong> 250,000,000 Tokens. This allocation is for our early strategic partners who have provided foundational support.</li>
-                    <li><strong>Liquidity Provision (10%):</strong> 250,000,000 Tokens. A substantial allocation to liquidity provision ensures that there will be sufficient tokens available in the market, enhancing trading efficiency and stability.</li>
+                    <li><strong>Liquidity Provision (10%):</strong> 250,000,000 Tokens. 100% unlocked at token launch, used for exchange liquidity and smooth trading.</li>
                     <li><strong>Team (6%):</strong> 150,000,000 Tokens. A small allocation to the team ensures that the core development group is incentivized and aligned with the long-term success of Exnus Protocol.</li>
                     <li><strong>Community Airdrop (6%):</strong> 150,000,000 Tokens. A significant portion of tokens is reserved for community engagement through airdrops, incentivizing early adopters and community members.</li>
-                    <li><strong>DAO Treasury (4%):</strong> 100,000,000 Tokens. The DAO treasury is designed to fund community-driven initiatives and governance proposals, fostering decentralization and community participation.</li>
+                    <li><strong>DAO Treasury (4%):</strong> 100,000,000 Tokens. Locked at token launch and released only through DAO governance decisions to fund community-driven initiatives.</li>
                     <li><strong>Ecosystem Grants (3.28%):</strong> 82,000,000 Tokens. This allocation is designated for grants to support and expand the broader ecosystem, fostering innovation and growth.</li>
                     <li><strong>Presale (1.8%):</strong> 45,000,000 Tokens. This allocation is for early supporters of the project through a presale event.</li>
                     <li><strong>Advisors (0.8%):</strong> 20,000,000 Tokens. This allocation rewards strategic advisors for their guidance and expertise in the project's development and market strategy.</li>
@@ -145,8 +145,8 @@ export default function TokenomicsPage() {
                 </ul>
 
                 <h2 className="text-2xl font-semibold text-white mt-12 mb-4">Staking Rewards Distribution</h2>
-                <p className="text-sm text-primary-paragraph-text leading-relaxed">
-                    The 1,453,000,000 EXNUS tokens allocated for staking rewards are subject to a long-term, linear release over 10 years to ensure network health and provide sustainable incentives for participants. This equates to a monthly distribution of approximately 12,108,333 EXNUS to the staking rewards pool.
+                 <p className="text-sm text-primary-paragraph-text leading-relaxed">
+                    The total allocation of 1,453,000,000 EXNUS for staking rewards will be held in a smart contract reward pool. These rewards will be distributed automatically and dynamically to active stakers on a monthly basis over a 10-year period to ensure long-term network health and provide sustainable incentives.
                 </p>
                 
                 <div className="my-8 p-6 bg-card border border-border rounded-2xl not-prose">
