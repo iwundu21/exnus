@@ -146,7 +146,7 @@ export default function TokenomicsPage() {
 
                 <h2 className="text-2xl font-semibold text-white mt-12 mb-4">Staking Rewards Distribution</h2>
                  <p className="text-sm text-primary-paragraph-text leading-relaxed">
-                    The total allocation of 1,453,000,000 EXNUS for staking rewards will be held in a smart contract reward pool. These rewards will be distributed automatically and dynamically to active stakers on a monthly basis over a 10-year period to ensure long-term network health and provide sustainable incentives.
+                    The total allocation of 1,453,000,000 EXNUS for staking rewards will be held in a smart contract reward pool. These rewards will be distributed automatically and dynamically to active stakers on a monthly basis over a 10-year period, equating to approximately 12,108,333 EXNUS per month, to ensure long-term network health and provide sustainable incentives.
                 </p>
                 
                 <div className="my-8 p-6 bg-card border border-border rounded-2xl not-prose">
