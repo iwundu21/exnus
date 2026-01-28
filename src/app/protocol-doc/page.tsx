@@ -26,10 +26,22 @@ export default function ProtocolDocPage() {
                 
                 <h2 className="text-2xl font-semibold text-white mt-8 mb-4">Introduction</h2>
                 <p className="text-sm text-primary-paragraph-text leading-relaxed">
-                The rapid evolution of decentralized technologies has transformed the way communities and networks operate, placing greater emphasis on user participation and shared governance. Within this landscape, the Exnus protocol introduces an innovative reward system designed to actively incentivize users to contribute meaningfully to the growth and development of the ecosystem. Unlike traditional models that often prioritize passive engagement, Exnus fosters a culture of collaboration and continuous improvement by recognizing and rewarding the diverse efforts of its community members.
+                Exnus Protocol is a Solana-based Web3 protocol focused on building a long-term sustainable reward and governance system designed to align incentives across participants within a decentralized ecosystem.
                 </p>
                 <p className="text-sm text-primary-paragraph-text leading-relaxed">
-                At its core, the Exnus protocol aims to cultivate a vibrant and inclusive environment where users feel a genuine sense of ownership and belonging. By aligning individual incentives with the collective success of the network, Exnus not only encourages sustained participation but also drives innovation that benefits all stakeholders. This white paper delves into the mechanisms, architecture, and strategic vision behind the protocol, outlining how Exnus stands poised to redefine user engagement within the Web3 space, leveraging the power and scalability of the Solana blockchain. Through this comprehensive exploration, presale investors, community members, and ecosystem participants will gain insight into the unique value proposition of Exnus, its technical foundations, and the roadmap that will guide its evolution into a cornerstone of the ecosystem’s future.
+                The protocol is built around the idea that staking rewards and governance should function as a single, unified system, rather than as disconnected mechanisms. In many Web3 ecosystems, staking is treated primarily as a yield-generating activity, while governance participation is optional and often weakly incentivized. Exnus Protocol seeks to address this structural misalignment by ensuring that participants who receive rewards are also directly involved in decision-making and long-term protocol stewardship.
+                </p>
+                <p className="text-sm text-primary-paragraph-text leading-relaxed">
+                At its core, Exnus Protocol introduces a framework where staking participation serves both as an economic commitment and a governance signal. Users who stake within the protocol are not only eligible for rewards, but also gain proportional influence over governance decisions, encouraging long-term engagement, accountability, and alignment between economic benefit and responsibility.
+                </p>
+                <p className="text-sm text-primary-paragraph-text leading-relaxed">
+                Exnus Protocol is designed with sustainability as a foundational principle. Rather than relying on aggressive or inflationary token emissions, the protocol aims to implement controlled reward mechanisms that prioritize durability and ecosystem health. Governance decisions play a key role in adjusting parameters over time, allowing the protocol to adapt as usage and participation evolve.
+                </p>
+                <p className="text-sm text-primary-paragraph-text leading-relaxed">
+                Built natively on Solana, Exnus Protocol leverages the network’s high throughput, low transaction costs, and scalability to support frequent on-chain interactions, governance participation, and future integrations. The protocol is designed to be modular and extensible, enabling potential collaboration with other Solana-native applications and infrastructure projects.
+                </p>
+                <p className="text-sm text-primary-paragraph-text leading-relaxed">
+                Exnus Protocol is currently in the development phase, with work focused on protocol architecture, smart contract design, and governance structure. Future phases include smart contract deployment, security audits, and gradual ecosystem expansion. The long-term goal is to establish Exnus Protocol as a reliable incentive and governance layer that supports sustainable growth within the Solana ecosystem.
                 </p>
 
                 <h2 className="text-2xl font-semibold text-white mt-8 mb-4">Market Analysis</h2>
@@ -303,5 +315,4 @@ export default function ProtocolDocPage() {
     </div>
   );
 }
-
     
